@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emission Factor Explorer</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f0f2f5; --text: #1b1f24; --muted: #5d6673;
+  --border: #d9dee5; --accent: #0b6e4f; --accent-soft: #e2f3ec; --warn: #9a5b00; --warn-soft: #fff3df;
+  --row-hover: #f3f7f5; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+  --badge-l: 42%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #191d23; --surface-2: #20252d; --text: #e6e9ed; --muted: #9aa4b1;
+    --border: #2d343e; --accent: #4cc493; --accent-soft: #173328; --warn: #f0b45a; --warn-soft: #3a2a10;
+    --row-hover: #1f2730; --shadow: 0 1px 2px rgba(0,0,0,.4); --badge-l: 34%;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #191d23; --surface-2: #20252d; --text: #e6e9ed; --muted: #9aa4b1;
+  --border: #2d343e; --accent: #4cc493; --accent-soft: #173328; --warn: #f0b45a; --warn-soft: #3a2a10;
+  --row-hover: #1f2730; --shadow: 0 1px 2px rgba(0,0,0,.4); --badge-l: 34%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+header { padding: 18px 24px 0; max-width: 1560px; margin: 0 auto; }
+header h1 { font-size: 22px; margin: 0 0 4px; }
+header p { margin: 0; color: var(--muted); }
+.topbar { display: flex; gap: 12px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.tabs { display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; font: inherit; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--accent); font-weight: 600; }
+main { max-width: 1560px; margin: 0 auto; padding: 16px 24px 40px; }
+.panel[hidden] { display: none; }
+.layout { display: grid; grid-template-columns: 330px 1fr; gap: 16px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); min-width: 0; }
+.filters { padding: 14px; position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; }
+.filters h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; display: flex; align-items: center; gap: 8px; }
+.filters h3:first-child { margin-top: 0; }
+.filters h3 .tools { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+button.link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; font-size: 12px; }
+input[type=search], input[type=text], input[type=number], select {
+  width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--text); font: inherit; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.checks label, .tree label { display: flex; align-items: flex-start; gap: 7px; padding: 3px 0; cursor: pointer; }
+.n { margin-left: auto; padding-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; margin-top: 4px; }
+.tree details { border-bottom: 1px solid var(--border); }
+.tree summary { list-style: none; display: flex; align-items: flex-start; gap: 6px; padding: 5px 0; cursor: pointer; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary .caret { width: 12px; flex: none; color: var(--muted); transition: transform .12s; margin-top: 1px; }
+.tree details[open] > summary .caret { transform: rotate(90deg); }
+.tree summary label { padding: 0; flex: 1; }
+.tree .code { font-weight: 650; font-variant-numeric: tabular-nums; min-width: 22px; }
+.tree .divs { padding: 0 0 6px 30px; font-size: 13px; }
+.tree .zero { opacity: .45; }
+.ttl::first-letter { text-transform: uppercase; }
+button.btn { padding: 7px 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 7px; font: inherit; cursor: pointer; }
+button.btn:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.summary { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.summary .count { font-size: 18px; font-weight: 650; }
+.summary .spacer { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; }
+.chip button { background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; font-size: 14px; line-height: 1; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; cursor: pointer; user-select: none; background: var(--surface); }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th[aria-sort="ascending"]::after { content: " ▲"; } th[aria-sort="descending"]::after { content: " ▼"; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--row-hover); }
+td.act { max-width: 360px; } td.cat { max-width: 240px; color: var(--muted); font-size: 13px; }
+td.nace { max-width: 200px; font-size: 13px; }
+td.nace b { font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; border: 1px solid var(--border); white-space: nowrap; }
+.topic-badge { color: #fff; border: 0; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; padding: 10px 14px; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(580px, 100%); background: var(--surface); border-left: 1px solid var(--border);
+  box-shadow: -8px 0 30px rgba(0,0,0,.18); transform: translateX(100%); transition: transform .18s ease; overflow: auto; z-index: 20; padding: 20px 22px 40px; }
+.drawer.open { transform: none; }
+.drawer h2 { font-size: 18px; margin: 8px 0 10px; padding-right: 30px; }
+.drawer h3 { font-size: 14px; margin: 18px 0 4px; }
+.drawer .close { position: absolute; top: 14px; right: 14px; }
+.big { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+dl.kv { display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px; margin: 10px 0; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; word-break: break-word; }
+.calc { background: var(--accent-soft); border-radius: 10px; padding: 12px; margin: 14px 0; }
+.calc .row2 { align-items: end; }
+.note { background: var(--warn-soft); color: var(--text); border-left: 3px solid var(--warn); padding: 8px 10px; border-radius: 6px; font-size: 13px; margin: 10px 0; }
+.status-parsed { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.status-downloaded { background: var(--surface-2); }
+.status-manual, .status-opt-in { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.about { padding: 18px 22px; max-width: 920px; }
+.about h2 { font-size: 17px; margin-top: 22px; } .about h2:first-child { margin-top: 0; }
+.sources-tools { display: flex; gap: 10px; padding: 12px 14px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.sources-tools > * { width: auto; min-width: 180px; }
+#themeBtn { margin-bottom: 4px; }
+@media (max-width: 900px) {
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .layout { grid-template-columns: 1fr; }
+  .filters { position: static; max-height: none; }
+  td.cat, th.cat, td.src, th.src, td.meth, th.meth { display: none; }
+  dl.kv { grid-template-columns: 1fr; }
+  .sources-tools > * { min-width: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>Emission Factor Explorer</h1>
+      <p id="subtitle"></p>
+    </div>
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">◐ Theme</button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="factors">Factors</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sources">Sources</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="about">How to read this</button>
+  </nav>
+</header>
+
+<main>
+  <section class="panel" id="panel-factors">
+    <div class="layout">
+      <aside class="card filters" aria-label="Filters">
+        <h3>Search</h3>
+        <input type="search" id="q" placeholder="e.g. diesel, flour, steel, hotel, NACE 24.1…">
+        <h3>Sector (NACE)
+          <span class="tools"><button class="link" type="button" id="naceAll">all</button> · <button class="link" type="button" id="naceNone">none</button></span></h3>
+        <select id="naceVer" aria-label="NACE version" style="margin-bottom:6px" hidden>
+          <option value="2.1">NACE Rev. 2.1 (EU, from 2025)</option>
+          <option value="2">NACE Rev. 2 (until 2024)</option>
+        </select>
+        <div class="tree" id="naceTree"></div>
+        <h3>Activity type
+          <span class="tools"><button class="link" type="button" id="topicAll">all</button> · <button class="link" type="button" id="topicNone">none</button></span></h3>
+        <div class="checks" id="topicChecks"></div>
+        <h3>Method</h3>
+        <select id="method"></select>
+        <h3>Source</h3>
+        <select id="source"></select>
+        <h3>Region</h3>
+        <input type="text" id="region" list="regionList" placeholder="Any region (type to search)">
+        <datalist id="regionList"></datalist>
+        <h3>Year</h3>
+        <div class="row2"><select id="yearFrom"></select><select id="yearTo"></select></div>
+        <div class="checks" style="margin-top:6px"><label><input type="checkbox" id="latestOnly"> Latest year per series only</label></div>
+        <h3>Scope</h3>
+        <select id="scope"></select>
+        <h3>Unit contains</h3>
+        <input type="text" id="unit" placeholder="e.g. kWh, litre, kg, USD, km">
+        <div id="cedaBox" hidden>
+          <h3>Open CEDA currency</h3>
+          <select id="cedaCur"></select>
+          <p class="muted" style="font-size:12px;margin:4px 0 0">Shows Open CEDA factors per unit of this currency, with Watershed's exchange rate for each row's price year.</p>
+        </div>
+        <h3>Factor value (kg CO₂e per unit)</h3>
+        <div class="row2"><input type="number" id="vmin" placeholder="min" step="any"><input type="number" id="vmax" placeholder="max" step="any"></div>
+        <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="reset" type="button">Reset all filters</button></div>
+      </aside>
+
+      <div class="card">
+        <div class="summary">
+          <span class="count" id="count"></span><span class="muted" id="countNote"></span>
+          <span class="spacer"></span>
+          <label class="muted">Rows per page
+            <select id="pageSize" style="width:auto;display:inline-block;margin-left:6px"><option>25</option><option selected>50</option><option>100</option><option>250</option></select>
+          </label>
+          <button class="btn primary" id="export" type="button">Export CSV</button>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr>
+              <th data-k="nace" id="naceHead">NACE sector</th>
+              <th data-k="topic">Activity type</th>
+              <th data-k="activity">Activity</th>
+              <th data-k="category" class="cat">Publisher's category</th>
+              <th data-k="region">Region</th>
+              <th data-k="year" class="num">Year</th>
+              <th data-k="value" class="num">kg CO₂e</th>
+              <th data-k="unit">per unit</th>
+              <th data-k="method" class="meth">Method</th>
+              <th data-k="src" class="src">Source</th>
+            </tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button class="btn" id="prev" type="button">‹ Prev</button>
+          <span class="muted" id="pageInfo"></span>
+          <button class="btn" id="next" type="button">Next ›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-sources" hidden>
+    <div class="card">
+      <div class="sources-tools">
+        <input type="search" id="sq" placeholder="Search sources…">
+        <select id="sstatus">
+          <option value="">All statuses</option>
+          <option value="parsed">Parsed into factors</option>
+          <option value="downloaded">Downloaded, not parsed</option>
+          <option value="opt-in">Direct download, opt-in</option>
+          <option value="manual">Needs a person (registration, form, API)</option>
+        </select>
+        <select id="sgroup">
+          <option value="">Governments and open data</option>
+          <option value="government">Governments and agencies</option>
+          <option value="open_data">Research, NGO and open data</option>
+        </select>
+        <span class="muted" id="scount" style="align-self:center"></span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Dataset</th><th>Publisher</th><th>Region</th><th>Licence</th><th>Status</th><th class="num">Factors</th></tr></thead>
+          <tbody id="stbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-about" hidden>
+    <div class="card about">
+      <h2>What one row means</h2>
+      <p>Each row is one <b>emission factor</b>: the kg of CO₂-equivalent caused by one unit of an activity.
+        Emissions are the activity amount times the factor, so 100 litres of diesel at 2.58 kg CO₂e per litre is 258 kg CO₂e.
+        Click a row to see its details and try the calculation.</p>
+      <h2>Sector and activity type</h2>
+      <ul>
+        <li><b>Sector (NACE)</b> is the EU's classification of economic activities. The page shows either version, both from Eurostat's own files:
+          <b>NACE Rev. 2.1</b>, which the EU uses from 2025 (22 sections A to V, 87 divisions), or <b>NACE Rev. 2</b>, used until 2024 (21 sections A to U, 88 divisions).
+          Every factor is first placed in a Rev. 2 division, and Eurostat's correspondence table gives its Rev. 2.1 division. Most divisions keep their number.
+          Division 45 (sale and repair of motor vehicles) no longer exists in Rev. 2.1: its repair factors move to 95, dealers to 47 and wholesale to 46,
+          and mixed ones go to 46. 32 other divisions send a few of their classes elsewhere; the details panel lists them.
+          Section letters differ from J on, because Rev. 2.1 split the old section J (information and communication) into J and K.
+          Each factor sits in the division of the industry that supplies or performs the activity: a litre of diesel → C19 (refined petroleum),
+          a kWh of grid power → D35, a hotel night → I55, a kg of flour → C10, a tonne of steel → C24, a flight → H51.
+          Factors that come with an industry code are mapped exactly through it: US NAICS and BEA codes, EXIOBASE's NACE 1.1 codes,
+          UK SIC codes, Eurostat's NACE codes and the Japanese input-output codes. Farm-gate FAOSTAT factors sit in A01 and plant-level
+          factors in the division of the plant (a cement plant in C23, a coal mine in B05).
+          Activity-based factors are mapped by keyword rules in several languages. Generic factors, such as territorial statistics,
+          mixed ratios and section totals, stay "not mapped".</li>
+        <li><b>Activity type</b> says what the factor measures (fuel burned, electricity, passenger or freight transport, food, materials, waste…), whatever the industry.
+          Diesel burned in your van is <i>Fuels (combustion)</i> in NACE C19; extracting and refining that diesel is <i>Fuel upstream (well-to-tank)</i>, also in C19.</li>
+      </ul>
+      <h2>Other filters</h2>
+      <ul>
+        <li><b>Method</b>: <i>Activity-based</i> (per litre, kWh, km, kg, head of livestock…), <i>Life-cycle (LCA)</i> (the whole life of a product, e.g. food at the shop, or a building material cradle-to-gate), <i>Spend-based</i> (per currency unit spent in an industry, supply chain included), <i>Grid intensity</i> (per kWh of electricity in a country, zone, supplier or single power plant) or <i>Intensity per value added</i> (Eurostat: an industry's own emissions per euro of value added, without its supply chain).</li>
+        <li><b>Plant-level factors</b> (eGRID, Climate TRACE, Australia's CER) describe one power plant, cement plant, mine or refinery. Use them when you buy from that site; otherwise use a country or grid average.</li>
+        <li><b>Scope</b> appears where the publisher states it. Spend-based factors are for Scope 3 purchases and grid factors for Scope 2.</li>
+        <li><b>Latest year per series</b> keeps only the newest year of each activity and region, which helps with long time series such as Ember, JRC and UBA. For Open CEDA it keeps the newest price year.</li>
+        <li><b>Open CEDA price years and currency.</b> Watershed publishes each Open CEDA factor per US dollar of one year (2023 for CEDA 2025, 2022 for CEDA 2024).
+          Its workbook converts a factor to another price year with U.S. BEA sector price indices and to another currency with its own exchange-rate table.
+          The explorer does the same: every country factor also has a row for each other price year in the workbook (2018 to 2025, or 2018 to 2024), at producer and purchaser prices,
+          and the <i>Open CEDA currency</i> switch shows all Open CEDA rows in any of the workbook's 107 currencies. Pick the price year of your spending.
+          These rows convert the same numbers; they are not new measurements. The regional averages stay at 2023 prices, as in the workbook.</li>
+      </ul>
+      <h2>Before comparing two numbers</h2>
+      <ul>
+        <li><b>Same unit?</b> Per mile ≠ per km, per USD ≠ per EUR, and per tonne = 1,000 × per kg.</li>
+        <li><b>Same boundary?</b> Combustion only, well-to-tank and full life cycle give different numbers for the same fuel. Ember's grid numbers are life-cycle, UK DESNZ Scope 2 is generation only, and AIB mixes, Japanese supplier factors, SmartWay and fueleconomy.gov figures are CO₂ only.</li>
+        <li><b>Same price basis?</b> Spend-based factors differ by currency, price year and price type: producer or basic prices exclude trade and transport margins, purchaser prices include them (Open CEDA lists both).</li>
+        <li><b>Same method?</b> Spend-based factors are rough averages. Use them to find the big items, then replace those with activity data.</li>
+        <li><b>Same year and region?</b> Grids change every year and differ up to 20× between countries.</li>
+      </ul>
+      <h2>Where the data comes from</h2>
+      <p>Every value was read from the publisher's own file, downloaded into <code>data/raw/</code> by
+        <code>scripts/download_free_sources.py</code> and converted by <code>scripts/build_factor_explorer.py</code>.
+        Tables from PDF reports were extracted into <code>data/free_sources/curated/</code> with their page numbers.
+        Every factor records the file, sheet and row its value was read from: open a factor to see it under "Read from",
+        and the CSV export has it in the columns <code>source_file</code>, <code>source_table</code> and <code>source_row</code>.
+        Values are shown as published, with one exception: Open CEDA's rows for other price years and its currency switch apply Watershed's own price indices and exchange rates (see above).
+        Check each source's licence before commercial use or redistribution.</p>
+      <div id="errors"></div>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Factor details" aria-hidden="true">
+  <button class="btn close" id="closeDrawer" type="button" aria-label="Close">✕</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script>
+// The factor table is embedded gzip-compressed (base64) to keep the file small; the browser unpacks it.
+const DATA_GZ = "/*__DATA_GZ__*/";
+async function loadData() {
+  const bin = atob(DATA_GZ), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(stream).text());
+}
+(async function () {
+  "use strict";
+  let DATA;
+  try {
+    DATA = await loadData();
+  } catch (e) {
+    document.body.insertAdjacentHTML("afterbegin", `<div class="note" style="margin:16px">Could not unpack the embedded data (${String(e)}). Open the file in a current browser (Chrome, Edge, Firefox or Safari from 2023 on).</div>`);
+    return;
+  }
+  // Payload row layout: [src, nace, category, activity, region, year, unit, value, scope, method, detail, topic,
+  // nace21, file, table, row]. nace is the NACE Rev. 2 division and nace21 the Rev. 2.1 division (pages built since
+  // 2026-12-08). file, table and row say where the value sits in the source file (pages built since 2026-12-08,
+  // DECISIONS.md D-008): the file's path, the sheet (or JSON path, or "" for a CSV file) and the row number a
+  // spreadsheet program shows (CSV: the line number; 0 when not known).
+  // Text fields (activity too) are indexes into DATA.dicts; detail is 0 or a JSON text "[schema, value, ...]"
+  // decoded only when the detail panel opens (see detailOf). The rows are moved into typed columns (C), which
+  // needs about a third of the memory of one array per row; ROW(i) rebuilds one row in the old layout.
+  const D = DATA.dicts, SRC = Object.fromEntries(DATA.sources.map(s => [s.id, s]));
+  let N = DATA.rows.length;  // grows when the Open CEDA price-year rows are made (below)
+  const C = {
+    src: new Int32Array(N), nace: new Int32Array(N), category: new Int32Array(N), activity: new Int32Array(N),
+    region: new Int32Array(N), year: new Int32Array(N), unit: new Int32Array(N), value: new Float64Array(N),
+    scope: new Int32Array(N), method: new Int32Array(N), topic: new Int32Array(N), nace21: new Int32Array(N),
+    file: new Int32Array(N), table: new Int32Array(N), line: new Int32Array(N),
+  };
+  const DET = new Array(N);
+  DATA.rows.forEach((r, i) => {
+    C.src[i] = r[0]; C.nace[i] = r[1]; C.category[i] = r[2]; C.activity[i] = r[3]; C.region[i] = r[4];
+    C.year[i] = r[5] ?? 0; C.unit[i] = r[6]; C.value[i] = r[7]; C.scope[i] = r[8]; C.method[i] = r[9];
+    DET[i] = r[10] || 0; C.topic[i] = r[11]; C.nace21[i] = r[12] ?? -1;
+    C.file[i] = r[13] ?? -1; C.table[i] = r[14] ?? -1; C.line[i] = r[15] || 0;
+  });
+  DATA.rows = null;
+  const ROW = i => [C.src[i], C.nace[i], C.category[i], C.activity[i], C.region[i], C.year[i] || null, C.unit[i],
+    C.value[i], C.scope[i], C.method[i], DET[i], C.topic[i], C.nace21[i], C.file[i], C.table[i], C.line[i]];
+  const DS = DATA.ds || [], DD = DATA.dd || [];
+  const detailOf = r => {
+    let d = r[10];
+    if (!d) return null;
+    if (typeof d === "number") return detailOf(ROW(-d - 1));  // a price-year row: the published row's detail
+    if (typeof d === "string") d = JSON.parse(d);
+    if (!Array.isArray(d)) return d;
+    const out = {}, sch = DS[d[0]];
+    for (let i = 0; i < sch.length; i++) out[sch[i][0]] = sch[i][1] ? DD[d[i + 1]] : d[i + 1];
+    return out;
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = v => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "";
+    const a = Math.abs(v);
+    if (a !== 0 && (a < 0.001 || a >= 1e7)) return v.toExponential(3);
+    return v.toLocaleString(undefined, { maximumSignificantDigits: 4 });
+  };
+
+  // NACE lookups for both versions: Rev. 2 (DATA.nace) and Rev. 2.1 (DATA.nace21, in pages built since 2026-12-08).
+  // NV() is the version the filter, table and sorting use; the details panel and the CSV export show both.
+  const naceLookup = tree => {
+    const title = {}, section = {};
+    (tree || []).forEach(s => { title[s.code] = s.title; s.divisions.forEach(d => { title[d.code] = d.title; section[d.code] = s.code; }); });
+    return { title, section };
+  };
+  const HAS21 = Array.isArray(D.nace21) && Array.isArray(DATA.nace21);
+  const NACE = {
+    "2": { tree: DATA.nace, dict: D.nace, col: "nace", label: "NACE Rev. 2", ...naceLookup(DATA.nace) },
+    "2.1": HAS21 ? { tree: DATA.nace21, dict: D.nace21, col: "nace21", label: "NACE Rev. 2.1", ...naceLookup(DATA.nace21) } : null,
+  };
+  const NACE_ALSO = DATA.nace21_map || {};  // Rev. 2 division -> every Rev. 2.1 division it sends classes to
+  let naceVer = HAS21 ? "2.1" : "2";
+  const NV = () => NACE[naceVer];
+  const TOPICS = DATA.topics.filter(t => D.topic.includes(t));
+  const TOPIC_COLOR = Object.fromEntries(TOPICS.map((t, i) => [t, `hsl(${Math.round(i * 360 / TOPICS.length)} 55% var(--badge-l))`]));
+
+  const get = {
+    src: r => D.src[r[0]], nace: r => D.nace[r[1]], category: r => D.category[r[2]], activity: r => D.activity[r[3]],
+    region: r => D.region[r[4]], year: r => r[5], unit: r => D.unit[r[6]], value: r => r[7],
+    scope: r => D.scope[r[8]], method: r => D.method[r[9]], detail: r => detailOf(r), topic: r => D.topic[r[11]],
+    nace21: r => (HAS21 && r[12] >= 0 ? D.nace21[r[12]] : ""),
+    file: r => (D.file && r[13] >= 0 ? D.file[r[13]] || "" : ""),
+    table: r => (D.table && r[14] >= 0 ? D.table[r[14]] || "" : ""),
+    line: r => r[15] || "",
+  };
+  // Where a value sits in its file, in words: sheet "CO2", row 14 (workbooks), line 14 (CSV files) or the JSON path
+  // and record number (D-008).
+  const placeOf = r => {
+    const file = get.file(r), table = get.table(r), line = get.line(r);
+    if (!file) return "";
+    const name = file.split("!").pop(), data = /\.(csv|tsv|txt|json|html?|parquet|xml)$/i.test(name);
+    const parts = [];
+    if (table) parts.push(data ? table : `sheet "${table}"`);
+    if (line) parts.push(/\.(csv|tsv|txt)$/i.test(name) ? `line ${line}` : table && /\.json$/i.test(name) ? `record ${line}` : `row ${line}`);
+    return parts.join(", ");
+  };
+  const naceOf = r => (naceVer === "2.1" ? get.nace21(r) : get.nace(r));  // division code in the version shown
+  const srcName = id => (SRC[id] && SRC[id].publisher ? SRC[id].publisher.split(/[(,;–]/)[0].trim() : id);
+
+  // Search text per row, built once (includes the NACE codes + titles of both versions, so "24.1" or "basic metals"
+  // works). Rows that differ only by region or year share one string, which keeps memory low for big sources.
+  const searchCache = new Map();
+  const SEARCH = new Array(N);
+  const N2 = NACE["2"], N21 = NACE["2.1"];
+  for (let i = 0; i < N; i++) {
+    const key = C.activity[i] + "|" + C.category[i] + "|" + C.src[i] + "|" + C.nace[i] + "|" + C.topic[i] + "|" + C.nace21[i];
+    let s = searchCache.get(key);
+    if (s === undefined) {
+      const n = D.nace[C.nace[i]], src = D.src[C.src[i]], n21 = HAS21 && C.nace21[i] >= 0 ? D.nace21[C.nace21[i]] : "";
+      s = (D.activity[C.activity[i]] + " " + D.category[C.category[i]] + " " + src + " " + srcName(src) + " " +
+        (N2.section[n] || "") + n + " " + (N2.title[n] || "") + " " +
+        (N21 && n21 ? (N21.section[n21] || "") + n21 + " " + (N21.title[n21] || "") + " " : "") + D.topic[C.topic[i]]).toLowerCase();
+      searchCache.set(key, s);
+    }
+    SEARCH[i] = s;
+  }
+  searchCache.clear();
+
+  // ── Open CEDA price years and currencies ──
+  // Watershed's CEDA 2025 workbook (GHG_t sheet) turns a published factor into another price year and currency:
+  //   factor × sector price index[base year] / index[price year] / (currency units per USD in the price year).
+  // The file carries the published rows and Watershed's tables (U.S. BEA sector price indices, exchange rates from
+  // Openexchangerates.org); the rows for the other price years are made here. Such a row keeps -(published row + 1)
+  // in DET. Currencies are a switch, not rows: 107 currencies × every row would be far too many.
+  const VT = DATA.variants || {}, VSRC = [], USD = "US Dollar";
+  for (const [src, t] of Object.entries(VT)) {
+    t.bi = t.years.indexOf(t.base_year);
+    t.code = new Map(t.act);  // activity index -> sector code
+    t.fy0 = Math.min(...t.fx_years);
+    t.yix = new Int16Array(Math.max(...t.fx_years) - t.fy0 + 1).fill(-1);
+    t.fx_years.forEach((y, k) => { t.yix[y - t.fy0] = k; });
+    VSRC[D.src.indexOf(src)] = t;
+  }
+  {
+    const each = fn => {
+      for (const t of Object.values(VT)) for (const [a, b] of t.ranges) for (let i = a; i < b; i++) {
+        const p = t.pi[t.code.get(C.activity[i])];
+        if (!p || !(p[t.bi] > 0)) continue;
+        for (let k = 0; k < t.years.length; k++) if (k !== t.bi && p[k] > 0) fn(t, p, i, k);
+      }
+    };
+    let add = 0;
+    each(() => add++);
+    if (add) {
+      for (const k of Object.keys(C)) { const b = new C[k].constructor(N + add); b.set(C[k]); C[k] = b; }
+      const { src, nace, category, activity, region, year, unit, value, scope, method, topic, nace21, file, table, line } = C;
+      let j = N;
+      each((t, p, i, k) => {
+        src[j] = src[i]; nace[j] = nace[i]; category[j] = category[i]; activity[j] = activity[i]; region[j] = region[i];
+        unit[j] = unit[i]; scope[j] = scope[i]; method[j] = method[i]; topic[j] = topic[i]; nace21[j] = nace21[i];
+        file[j] = file[i]; table[j] = table[i]; line[j] = line[i];  // the published row it is computed from
+        year[j] = t.years[k];
+        value[j] = value[i] * p[t.bi] / p[k];
+        DET[j] = -(i + 1); SEARCH[j] = SEARCH[i];
+        j++;
+      });
+      N = j;
+    }
+  }
+  const rateOf = (t, cur, y) => {
+    if (cur === USD) return 1;
+    const o = y - t.fy0, k = o >= 0 && o < t.yix.length ? t.yix[o] : -1;
+    return k >= 0 && t.fx[cur] ? t.fx[cur][k] : NaN;
+  };
+  // Published USD values of every Open CEDA row, in row order, so the switch always converts from the original.
+  let cedaN = 0;
+  for (let i = 0; i < N; i++) if (VSRC[C.src[i]]) cedaN++;
+  const USDV = new Float64Array(cedaN), PT = [];  // PT: unit index -> "producer" | "purchaser"
+  for (let i = 0, k = 0; i < N; i++) if (VSRC[C.src[i]]) {
+    USDV[k++] = C.value[i];
+    if (PT[C.unit[i]] === undefined) PT[C.unit[i]] = /purchaser/i.test(D.unit[C.unit[i]]) ? "purchaser" : "producer";
+  }
+  const unitIdx = new Map(D.unit.map((u, i) => [u, i]));
+  const unitFor = (cur, pt) => {
+    const label = cur === USD ? `USD (${pt} price)` : `${cur} (${pt} price)`;
+    let u = unitIdx.get(label);
+    if (u === undefined) {
+      u = D.unit.length; D.unit.push(label); unitIdx.set(label, u);
+      unitLower.push(label.toLowerCase()); delete RANKS.unit;
+    }
+    PT[u] = pt;
+    return u;
+  };
+  let cedaCur = USD;
+  function setCedaCurrency(cur) {
+    if (cur === cedaCur) return;
+    const uProd = unitFor(cur, "producer"), uPurch = unitFor(cur, "purchaser");
+    for (let i = 0, k = 0; i < N; i++) {
+      const t = VSRC[C.src[i]];
+      if (!t) continue;
+      C.value[i] = cur === USD ? USDV[k] : USDV[k] / rateOf(t, cur, C.year[i]);
+      C.unit[i] = PT[C.unit[i]] === "purchaser" ? uPurch : uProd;
+      k++;
+    }
+    cedaCur = cur;
+  }
+  // Detail panel lines for an Open CEDA row: price year, published factor, index and exchange rate used.
+  function cedaDetail(i) {
+    const t = VSRC[C.src[i]];
+    if (!t) return "";
+    const d = DET[i], base = typeof d === "number" && d < 0 ? -d - 1 : i;
+    const y = C.year[i], by = C.year[base], rate = rateOf(t, cedaCur, y), p = t.pi[t.code.get(C.activity[base])];
+    const usd = C.value[base] * rateOf(t, cedaCur, by);
+    const ptype = PT[C.unit[i]] || "producer";
+    const lines = [["Price year", base === i ? `${y} (as published)` : String(y)]];
+    if (base !== i) {
+      lines.push([`Published factor (${by} USD, ${ptype} price)`, `${fmt(usd)} kg CO₂e/USD`]);
+      if (p) lines.push(["Sector price index (U.S. BEA)", `${p[t.bi]} in ${by}, ${p[t.years.indexOf(y)]} in ${y}`]);
+    }
+    if (cedaCur !== USD) {
+      lines.push(["Exchange rate", `${rate.toPrecision(6)} ${cedaCur} per USD in ${y}`]);
+      lines.push(["Same factor per USD", `${fmt(C.value[i] * rate)} kg CO₂e/USD (${y} price year)`]);
+    }
+    const how = base === i && cedaCur === USD ? "" :
+      "Watershed's own formula from the CEDA 2025 workbook (GHG_t sheet): published factor" +
+      (base !== i ? ` × the sector's price index in ${by} ÷ its index in ${y}` : "") +
+      (cedaCur !== USD ? ` ÷ ${cedaCur} per USD in ${y}` : "") +
+      ". Price indices from U.S. BEA, exchange rates from Openexchangerates.org, both as listed in the Open CEDA workbook." +
+      (D.src[C.src[i]] === "open_ceda_2024" ? " The CEDA 2024 workbook ships the same tables without the formula." : "");
+    if (how) lines.push(["How it was made", how]);
+    lines.push(["Attribution", "CEDA by Watershed (CC BY-SA 4.0)"]);
+    return `<h3>Price year and currency</h3><dl class="kv">${lines.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+  }
+
+  // ── Theme ──
+  try { const t = localStorage.getItem("fe-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  $("themeBtn").onclick = () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("fe-theme", next); } catch (e) {}
+  };
+
+  // ── Tabs ──
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== "panel-" + b.dataset.tab);
+  });
+
+  // ── Filter controls ──
+  const parsedCount = DATA.sources.filter(s => s.status === "parsed").length;
+  $("subtitle").textContent = `${N.toLocaleString()} emission factors · ${parsedCount} sources parsed · ` +
+    `${DATA.sources.filter(s => s.downloaded).length} files downloaded · ${DATA.sources.length} free sources catalogued`;
+
+  const opt = (v, label) => `<option value="${esc(v)}">${esc(label)}</option>`;
+  $("method").innerHTML = opt("", "All methods") + D.method.filter(Boolean).sort().map(m => opt(m, m)).join("");
+  $("scope").innerHTML = opt("", "Any scope") + D.scope.filter(Boolean).sort().map(m => opt(m, "Scope " + m)).join("");
+  const srcCounts = {}; for (let i = 0; i < N; i++) srcCounts[C.src[i]] = (srcCounts[C.src[i]] || 0) + 1;
+  $("source").innerHTML = opt("", "All sources") + D.src.map((s, i) => [s, i])
+    .sort((a, b) => (SRC[a[0]]?.name || a[0]).localeCompare(SRC[b[0]]?.name || b[0]))
+    .map(([s, i]) => opt(i, `${SRC[s]?.name || s} (${srcCounts[i].toLocaleString()})`)).join("");
+  $("regionList").innerHTML = D.region.slice().sort((a, b) => a.localeCompare(b)).map(r => `<option value="${esc(r)}">`).join("");
+  if (cedaN) {
+    const curs = [...new Set(Object.values(VT).flatMap(t => Object.keys(t.fx)))].filter(c => c !== USD)
+      .sort((a, b) => a.localeCompare(b));
+    $("cedaCur").innerHTML = opt(USD, "US Dollar (as published)") + curs.map(c => opt(c, c)).join("");
+    $("cedaBox").hidden = false;
+  }
+  const years = [...new Set(C.year)].filter(Boolean).sort((a, b) => a - b);
+  $("yearFrom").innerHTML = opt("", "From any") + years.map(y => opt(y, y)).join("");
+  $("yearTo").innerHTML = opt("", "To any") + years.slice().reverse().map(y => opt(y, y)).join("");
+
+  // NACE tree of the version shown: sections (collapsible) -> divisions. A checkbox's value is the division's index
+  // in that version's dictionary (D.nace or D.nace21).
+  function buildNaceTree() {
+    const v = NV(), divIdx = code => v.dict.indexOf(code);
+    $("naceTree").innerHTML = v.tree.map(s => `
+    <details data-sec="${esc(s.code)}">
+      <summary><span class="caret">▸</span>
+        <label><input type="checkbox" class="sec" data-sec="${esc(s.code)}" checked>
+          <span class="code">${esc(s.code)}</span><span class="ttl">${esc(s.title)}</span><span class="n" data-secn="${esc(s.code)}"></span></label>
+      </summary>
+      <div class="divs">${s.divisions.map(d => `
+        <label data-divrow="${divIdx(d.code)}"><input type="checkbox" class="div" data-sec="${esc(s.code)}" value="${divIdx(d.code)}" checked>
+          <span class="code">${esc(d.code)}</span><span class="ttl">${esc(d.title)}</span><span class="n" data-divn="${divIdx(d.code)}"></span></label>`).join("")}
+      </div>
+    </details>`).join("");
+    // a click on the section checkbox must not toggle the <details>
+    $("naceTree").querySelectorAll("summary label").forEach(l => l.addEventListener("click", e => e.stopPropagation()));
+    $("naceHead").textContent = v.label;
+  }
+  buildNaceTree();
+  if (HAS21) {
+    $("naceVer").hidden = false;
+    $("naceVer").value = naceVer;
+    $("naceVer").addEventListener("change", () => { naceVer = $("naceVer").value; buildNaceTree(); apply(); });
+  }
+  $("naceTree").addEventListener("change", e => {
+    const t = e.target;
+    if (t.classList.contains("sec")) {
+      $("naceTree").querySelectorAll(`input.div[data-sec="${CSS.escape(t.dataset.sec)}"]`).forEach(x => x.checked = t.checked);
+    }
+    syncSections(); apply();
+  });
+  function syncSections() {
+    $("naceTree").querySelectorAll("input.sec").forEach(s => {
+      const divs = [...$("naceTree").querySelectorAll(`input.div[data-sec="${CSS.escape(s.dataset.sec)}"]`)];
+      const on = divs.filter(x => x.checked).length;
+      s.checked = on === divs.length; s.indeterminate = on > 0 && on < divs.length;
+    });
+  }
+  const setAllDivs = v => { $("naceTree").querySelectorAll("input.div").forEach(x => x.checked = v); syncSections(); apply(); };
+  $("naceAll").onclick = () => setAllDivs(true); $("naceNone").onclick = () => setAllDivs(false);
+
+  $("topicChecks").innerHTML = TOPICS.map(t =>
+    `<label><input type="checkbox" value="${D.topic.indexOf(t)}" checked><span class="dot" style="background:${TOPIC_COLOR[t]}"></span>${esc(t)}<span class="n" data-topn="${D.topic.indexOf(t)}"></span></label>`).join("");
+  const setAllTopics = v => { $("topicChecks").querySelectorAll("input").forEach(x => x.checked = v); apply(); };
+  $("topicAll").onclick = () => setAllTopics(true); $("topicNone").onclick = () => setAllTopics(false);
+
+  const state = { sort: { k: "nace", dir: 1 }, page: 0 };
+
+  function readFilters() {
+    return {
+      q: $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean),
+      divs: new Set([...$("naceTree").querySelectorAll("input.div:checked")].map(x => +x.value)),
+      topics: new Set([...$("topicChecks").querySelectorAll("input:checked")].map(x => +x.value)),
+      method: $("method").value === "" ? -1 : D.method.indexOf($("method").value),
+      src: $("source").value === "" ? -1 : +$("source").value,
+      region: $("region").value.trim().toLowerCase(),
+      y0: +$("yearFrom").value || -Infinity, y1: +$("yearTo").value || Infinity,
+      scope: $("scope").value === "" ? -1 : D.scope.indexOf($("scope").value),
+      unit: $("unit").value.trim().toLowerCase(),
+      vmin: $("vmin").value === "" ? -Infinity : +$("vmin").value,
+      vmax: $("vmax").value === "" ? Infinity : +$("vmax").value,
+      latest: $("latestOnly").checked,
+    };
+  }
+
+  const regionLower = D.region.map(r => r.toLowerCase()), unitLower = D.unit.map(u => u.toLowerCase());
+  function matchesOther(i, f) {   // every filter except NACE and activity type
+    if (f.method >= 0 && C.method[i] !== f.method) return false;
+    if (f.src >= 0 && C.src[i] !== f.src) return false;
+    if (f.scope >= 0 && C.scope[i] !== f.scope) return false;
+    if (f.region && !regionLower[C.region[i]].includes(f.region)) return false;
+    if (f.unit && !unitLower[C.unit[i]].includes(f.unit)) return false;
+    const y = C.year[i];  // 0 = no year
+    if ((f.y0 > -Infinity || f.y1 < Infinity) && (!y || y < f.y0 || y > f.y1)) return false;
+    const v = C.value[i];
+    if (v < f.vmin || v > f.vmax) return false;
+    if (f.q.length) { const s = SEARCH[i]; for (const w of f.q) if (!s.includes(w)) return false; }
+    return true;
+  }
+
+  let current = [];
+  function apply() {
+    const f = readFilters();
+    const divCounts = new Map(), topicCounts = new Map(), naceCol = C[NV().col];
+    let idx = [];
+    for (let i = 0; i < N; i++) {
+      if (!matchesOther(i, f)) continue;
+      const nc = naceCol[i], tp = C.topic[i], inDiv = f.divs.has(nc), inTopic = f.topics.has(tp);
+      if (inTopic) divCounts.set(nc, (divCounts.get(nc) || 0) + 1);
+      if (inDiv) topicCounts.set(tp, (topicCounts.get(tp) || 0) + 1);
+      if (inDiv && inTopic) idx.push(i);
+    }
+    if (f.latest) {
+      // one map per source; a numeric key (activity, region, unit, scope) when it fits in 53 bits, much faster than text
+      const pow = n => 2 ** Math.max(1, Math.ceil(Math.log2(n + 1)));
+      const R = pow(D.region.length), U = pow(D.unit.length + 256), S = pow(D.scope.length);
+      const numeric = Math.log2(pow(D.activity.length) * R * U * S) <= 53;
+      const best = new Map();
+      for (const i of idx) {
+        let m = best.get(C.src[i]);
+        if (!m) best.set(C.src[i], m = new Map());
+        const key = numeric ? ((C.activity[i] * R + C.region[i]) * U + C.unit[i]) * S + C.scope[i]
+          : C.activity[i] + "|" + C.region[i] + "|" + C.unit[i] + "|" + C.scope[i];
+        const b = m.get(key);
+        if (b === undefined || C.year[i] > C.year[b]) m.set(key, i);
+      }
+      idx = [];
+      for (const m of best.values()) for (const i of m.values()) idx.push(i);
+    }
+    // counts in the tree
+    const secCounts = {};
+    $("naceTree").querySelectorAll("[data-divn]").forEach(el => {
+      const d = +el.dataset.divn, n = divCounts.get(d) || 0;
+      el.textContent = n.toLocaleString();
+      el.closest("label").classList.toggle("zero", n === 0);
+      const sec = NV().section[NV().dict[d]] || "–";
+      secCounts[sec] = (secCounts[sec] || 0) + n;
+    });
+    $("naceTree").querySelectorAll("[data-secn]").forEach(el => {
+      const n = secCounts[el.dataset.secn] || 0;
+      el.textContent = n.toLocaleString();
+      el.closest("summary").classList.toggle("zero", n === 0);
+    });
+    $("topicChecks").querySelectorAll("[data-topn]").forEach(el => {
+      const n = topicCounts.get(+el.dataset.topn) || 0;
+      el.textContent = n.toLocaleString();
+      el.closest("label").classList.toggle("zero", n === 0);
+    });
+    current = idx;
+    sortCurrent();
+    state.page = 0;
+    renderChips(f);
+    render();
+  }
+
+  // Sorting compares precomputed ranks of the dictionary texts, so even all rows sort in a moment.
+  const collator = new Intl.Collator(), RANKS = {};
+  function rankOf(field) {
+    if (!RANKS[field]) {
+      const words = D[field], order = words.map((_, i) => i).sort((a, b) => collator.compare(String(words[a]), String(words[b])));
+      const rank = new Int32Array(words.length);
+      order.forEach((code, pos) => { rank[code] = pos; });
+      RANKS[field] = rank;
+    }
+    return RANKS[field];
+  }
+  function sortCurrent() {
+    const { k, dir } = state.sort;
+    if (k === "value" || k === "year") {
+      const col = C[k];  // a missing year is 0, so it sorts first, as before
+      current.sort((a, b) => (col[a] - col[b]) * dir);
+    } else {
+      const field = k === "nace" ? NV().col : k;  // the NACE column sorts by the version shown
+      const col = C[field], rank = rankOf(field), act = rankOf("activity");
+      current.sort((a, b) => (rank[col[a]] - rank[col[b]]) * dir || act[C.activity[a]] - act[C.activity[b]]);
+    }
+    document.querySelectorAll("th[data-k]").forEach(th =>
+      th.setAttribute("aria-sort", th.dataset.k === k ? (dir > 0 ? "ascending" : "descending") : "none"));
+  }
+
+  function topicBadge(t) { return `<span class="badge topic-badge" style="background:${TOPIC_COLOR[t]}">${esc(t)}</span>`; }
+
+  function render() {
+    const size = +$("pageSize").value, pages = Math.max(1, Math.ceil(current.length / size));
+    state.page = Math.min(state.page, pages - 1);
+    const start = state.page * size, slice = current.slice(start, start + size);
+    $("count").textContent = current.length.toLocaleString() + " factors";
+    $("countNote").textContent = current.length === N ? "" : `of ${N.toLocaleString()}`;
+    $("tbody").innerHTML = slice.map(i => {
+      const r = ROW(i), n = naceOf(r), v = NV();
+      return `<tr data-i="${i}">
+        <td class="nace">${!n || n === "–" ? `<span class="muted">not mapped</span>` : `<b>${esc((v.section[n] || "") + n)}</b> <span class="ttl muted">${esc(v.title[n] || "")}</span>`}</td>
+        <td>${topicBadge(get.topic(r))}</td>
+        <td class="act">${esc(get.activity(r))}</td>
+        <td class="cat">${esc(get.category(r))}</td>
+        <td>${esc(get.region(r))}</td>
+        <td class="num">${r[5] ?? ""}</td>
+        <td class="num"><b>${fmt(r[7])}</b></td>
+        <td>${esc(get.unit(r))}</td>
+        <td class="meth"><span class="badge">${esc(get.method(r))}</span></td>
+        <td class="src">${esc(srcName(get.src(r)))}</td></tr>`;
+    }).join("") || `<tr><td colspan="10" class="muted" style="padding:24px">No factors match these filters.</td></tr>`;
+    $("pageInfo").textContent = current.length ? `${(start + 1).toLocaleString()}-${Math.min(start + size, current.length).toLocaleString()} of ${current.length.toLocaleString()} · page ${state.page + 1} / ${pages}` : "";
+    $("prev").disabled = state.page === 0; $("next").disabled = state.page >= pages - 1;
+  }
+
+  function renderChips(f) {
+    const chips = [];
+    const add = (label, clear) => chips.push({ label, clear });
+    const totalDivs = $("naceTree").querySelectorAll("input.div").length;
+    if ($("q").value.trim()) add(`Search: “${$("q").value.trim()}”`, () => $("q").value = "");
+    if (f.divs.size !== totalDivs) {
+      const secs = [...$("naceTree").querySelectorAll("input.sec")].filter(s => s.checked || s.indeterminate).map(s => s.dataset.sec);
+      add(`${NV().label}: ${secs.length <= 4 ? secs.join(", ") : secs.length + " sections"} (${f.divs.size} divisions)`,
+        () => $("naceTree").querySelectorAll("input.div").forEach(x => x.checked = true));
+    }
+    if (f.topics.size !== TOPICS.length) add(`${f.topics.size} of ${TOPICS.length} activity types`, () => $("topicChecks").querySelectorAll("input").forEach(x => x.checked = true));
+    if ($("method").value) add($("method").value, () => $("method").value = "");
+    if ($("source").value) add(SRC[D.src[+$("source").value]]?.name || D.src[+$("source").value], () => $("source").value = "");
+    if ($("region").value.trim()) add(`Region: ${$("region").value.trim()}`, () => $("region").value = "");
+    if ($("yearFrom").value || $("yearTo").value) add(`Year ${$("yearFrom").value || "…"} to ${$("yearTo").value || "…"}`, () => { $("yearFrom").value = ""; $("yearTo").value = ""; });
+    if ($("latestOnly").checked) add("Latest year only", () => $("latestOnly").checked = false);
+    if ($("scope").value) add(`Scope ${$("scope").value}`, () => $("scope").value = "");
+    if ($("unit").value.trim()) add(`Unit: ${$("unit").value.trim()}`, () => $("unit").value = "");
+    if (cedaCur !== USD) add(`Open CEDA in ${cedaCur}`, () => { $("cedaCur").value = USD; setCedaCurrency(USD); });
+    if ($("vmin").value || $("vmax").value) add(`Value ${$("vmin").value || "…"} to ${$("vmax").value || "…"}`, () => { $("vmin").value = ""; $("vmax").value = ""; });
+    $("chips").innerHTML = chips.map((c, i) => `<span class="chip">${esc(c.label)}<button type="button" data-c="${i}" aria-label="Remove filter">×</button></span>`).join("");
+    $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { chips[+b.dataset.c].clear(); syncSections(); apply(); });
+  }
+
+  // ── Detail drawer ──
+  function openDetail(i) {
+    const r = ROW(i), src = SRC[get.src(r)] || {}, all = get.detail(r), unit = get.unit(r), n = get.nace(r);
+    const kv = (k, v) => v === "" || v === null || v === undefined ? "" : `<dt>${esc(k)}</dt><dd>${v}</dd>`;
+    // Notes the build adds (why a value is negative, how to report it, "use with care" warnings) are shown as
+    // boxes above the source's own details (scripts/negative_values.py, DECISIONS.md D-004).
+    const NOTE_KEYS = ["Use with care", "Negative value", "Reporting"];
+    const isNote = (k, v) => NOTE_KEYS.includes(k) || (k === "Data quality" && /^use with care/i.test(String(v)));
+    const entries = all ? Object.entries(all) : [];
+    const notes = entries.filter(([k, v]) => isNote(k, v)).map(([k, v]) => `<div class="note"><b>${esc(k)}:</b> ${esc(v)}</div>`).join("");
+    // "Source rows" (the rows a factor combines, e.g. one row per gas) goes to the Source block, next to "Read from"
+    const rest = entries.filter(([k, v]) => !isNote(k, v) && k !== "Source rows");
+    const det = rest.length ? Object.fromEntries(rest) : null;
+    const srcRows = (entries.find(([k]) => k === "Source rows") || [])[1];
+    const file = get.file(r), place = placeOf(r), computed = typeof r[10] === "number" && r[10] < 0;
+    // NACE in both versions; a Rev. 2 division that Eurostat splits also lists its other Rev. 2.1 divisions
+    const n21 = get.nace21(r), V2 = NACE["2"], V21 = NACE["2.1"];
+    const naceCell = (v, code) => !code || code === "–" ? "not mapped" :
+      `<b>${esc((v.section[code] || "") + code)}</b> <span class="ttl">${esc(v.title[code] || "")}</span>`;
+    const also = HAS21 && n !== "–" ? (NACE_ALSO[n] || []).filter(x => x !== n21) : [];
+    const alsoNote = also.length ? `<div class="muted" style="font-size:12px">Eurostat's correspondence also sends parts of NACE Rev. 2 division ${esc(n)} to ${also.map(esc).join(", ")}.</div>` : "";
+    $("drawerBody").innerHTML = `
+      ${topicBadge(get.topic(r))}
+      <h2>${esc(get.activity(r))}</h2>
+      <div class="big">${fmt(r[7])} <span style="font-size:15px;font-weight:500">kg CO₂e per ${esc(unit)}</span></div>
+      <div class="calc">
+        <div class="row2">
+          <label>Amount (${esc(unit)})<input type="number" id="calcQty" value="1" step="any"></label>
+          <div><div class="muted" style="font-size:12px">Emissions</div><div id="calcOut" style="font-size:18px;font-weight:650"></div></div>
+        </div>
+      </div>
+      ${notes}
+      <dl class="kv">
+        ${V21 ? kv("NACE Rev. 2.1", naceCell(V21, n21) + alsoNote) : ""}
+        ${kv("NACE Rev. 2", naceCell(V2, n))}
+        ${kv("Activity type", esc(get.topic(r)))}
+        ${kv("Publisher's category", esc(get.category(r)))}
+        ${kv("Region", esc(get.region(r)))}
+        ${kv("Year", esc(r[5] ?? ""))}
+        ${kv("Method", esc(get.method(r)))}
+        ${kv("Scope", esc(get.scope(r)))}
+      </dl>
+      ${det ? `<h3>Details from the source file</h3><dl class="kv">${Object.entries(det).map(([k, v]) =>
+        kv(k, /^https?:\/\//.test(String(v)) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(typeof v === "number" ? fmt(v) : v))).join("")}</dl>` : ""}
+      ${cedaDetail(i)}
+      <h3>Source</h3>
+      <dl class="kv">
+        ${kv("Dataset", esc(src.name || get.src(r)))}
+        ${kv("Publisher", esc(src.publisher))}
+        ${kv("Coverage", esc(src.coverage))}
+        ${kv("Licence", esc(src.license))}
+        ${kv("Read from", file ? `<code>${esc(file)}</code>${place ? `<div>${esc(place)}${computed ? " (the published factor this price year is computed from)" : ""}</div>` : ""}` : "")}
+        ${kv("Source rows", srcRows ? `${esc(srcRows)} <span class="muted">(every row this factor combines)</span>` : "")}
+        ${kv("Local file", !file && src.file ? `<code>${esc(src.file)}</code>` : "")}
+        ${kv("Web page", src.link ? `<a href="${esc(src.link)}" target="_blank" rel="noopener">${esc(src.link)}</a>` : "")}
+      </dl>
+      ${get.method(r) === "Spend-based" ? `<div class="note">Spend-based factor: multiply by money spent in this currency and price year. Rough by design; use it to screen, then replace big items with activity data.</div>` : ""}
+      ${/unknown/i.test(src.license || "") ? `<div class="note">The publisher states no licence for this dataset. Check before commercial use or redistribution.</div>` : ""}
+      ${n !== "–" && get.method(r) !== "Spend-based" ? `<p class="muted" style="font-size:12.5px">Keyword rules assigned this NACE division from the activity name. Spend-based factors are mapped exactly from their industry code.</p>` : ""}`;
+    const upd = () => {
+      const q = +$("calcQty").value || 0, kg = q * r[7];
+      $("calcOut").textContent = Math.abs(kg) >= 1000 ? `${fmt(kg / 1000)} t CO₂e` : `${fmt(kg)} kg CO₂e`;
+    };
+    $("calcQty").oninput = upd; upd();
+    $("drawer").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false");
+  }
+  const closeDrawer = () => { $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); };
+  $("closeDrawer").onclick = closeDrawer;
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  $("tbody").onclick = e => { const tr = e.target.closest("tr[data-i]"); if (tr) openDetail(+tr.dataset.i); };
+
+  // ── Export ──
+  $("export").onclick = () => {
+    const q = v => { const s = String(v ?? ""); return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const head = ["nace_rev2_1_section", "nace_rev2_1_division", "nace_rev2_1_title", "nace_rev2_section", "nace_rev2_division",
+      "nace_rev2_title", "activity_type", "activity", "publisher_category", "region", "year",
+      "kg_co2e_per_unit", "unit", "scope", "method", "source_id", "source_name", "licence",
+      "source_file", "source_table", "source_row"];
+    const lines = [head.join(",")];
+    const V2 = NACE["2"], V21 = NACE["2.1"] || { section: {}, title: {} };
+    for (const i of current) {
+      const r = ROW(i), s = SRC[get.src(r)] || {}, n = get.nace(r), n21 = get.nace21(r);
+      // 6 significant digits, like the published values in the file (converted Open CEDA values would show 16)
+      lines.push([V21.section[n21] || "", n21, V21.title[n21] || "", V2.section[n] || "", n, V2.title[n] || "",
+        get.topic(r), get.activity(r), get.category(r), get.region(r), r[5] ?? "",
+        Number.isFinite(r[7]) ? +r[7].toPrecision(6) : "", get.unit(r), get.scope(r), get.method(r), get.src(r), s.name, s.license,
+        get.file(r), get.table(r), get.line(r)].map(q).join(","));
+    }
+    const blob = new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "emission_factors_filtered.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  // ── Wiring ──
+  let t;
+  const debounced = () => { clearTimeout(t); t = setTimeout(apply, 180); };
+  ["q", "region", "unit", "vmin", "vmax"].forEach(id => $(id).addEventListener("input", debounced));
+  ["method", "source", "yearFrom", "yearTo", "scope", "latestOnly"].forEach(id => $(id).addEventListener("change", apply));
+  $("cedaCur").addEventListener("change", () => { setCedaCurrency($("cedaCur").value); apply(); });
+  $("topicChecks").addEventListener("change", apply);
+  $("pageSize").onchange = () => { state.page = 0; render(); };
+  $("prev").onclick = () => { state.page--; render(); };
+  $("next").onclick = () => { state.page++; render(); };
+  document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+    state.sort = { k: th.dataset.k, dir: state.sort.k === th.dataset.k ? -state.sort.dir : (th.dataset.k === "value" ? -1 : 1) };
+    sortCurrent(); state.page = 0; render();
+  });
+  $("reset").onclick = () => {
+    ["q", "region", "unit", "vmin", "vmax", "method", "source", "yearFrom", "yearTo", "scope"].forEach(id => $(id).value = "");
+    $("latestOnly").checked = false;
+    if (cedaN) { $("cedaCur").value = USD; setCedaCurrency(USD); }
+    document.querySelectorAll("#naceTree input, #topicChecks input").forEach(x => { x.checked = true; x.indeterminate = false; });
+    apply();
+  };
+
+  // ── Sources tab ──
+  const statusLabel = { parsed: "Parsed", downloaded: "Downloaded", "opt-in": "Opt-in", manual: "Manual" };
+  function renderSources() {
+    const q = $("sq").value.trim().toLowerCase(), st = $("sstatus").value, gr = $("sgroup").value;
+    const list = DATA.sources.filter(s =>
+      (!st || s.status === st) && (!gr || s.group === gr) &&
+      (!q || [s.name, s.publisher, s.region, s.coverage, s.id].join(" ").toLowerCase().includes(q)));
+    $("scount").textContent = `${list.length} of ${DATA.sources.length}`;
+    $("stbody").innerHTML = list.map(s => `<tr>
+      <td><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.name)}</a><div class="muted" style="font-size:12px">${esc(s.coverage)}</div></td>
+      <td>${esc(s.publisher)}</td><td>${esc(s.region)}</td><td>${esc(s.license)}</td>
+      <td><span class="badge status-${esc(s.status)}">${statusLabel[s.status] || s.status}</span>${s.file ? `<div class="muted" style="font-size:11.5px"><code>${esc(s.file)}</code></div>` : ""}</td>
+      <td class="num">${s.factors ? s.factors.toLocaleString() : ""}${s.factors && s.located !== undefined ?
+        `<div class="muted" style="font-size:11.5px" title="Factors whose place in the source file is recorded: file, sheet (or JSON path) and row (DECISIONS.md D-008)">${s.located === s.factors ? "all" : `${Math.floor(100 * s.located / s.factors)}%`} located</div>` : ""}</td></tr>`).join("");
+  }
+  ["sq", "sstatus", "sgroup"].forEach(id => $(id).addEventListener("input", renderSources));
+  renderSources();
+
+  if (DATA.errors && Object.keys(DATA.errors).length) {
+    $("errors").innerHTML = `<div class="note">Some parsers reported problems in this build: ${esc(Object.keys(DATA.errors).join(", "))}</div>`;
+  }
+  apply();
+})();
+</script>
+</body>
+</html>

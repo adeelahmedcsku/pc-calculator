@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.html
+!src/**/*.html
+!docs/**/*.html
+
+# Raw downloads from scripts/download_free_sources.py (large, re-downloadable)
+data/raw/
+!scripts/*.html

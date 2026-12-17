@@ -1,0 +1,1189 @@
+{
+ "description": "AIB European residual mixes: the default market-based Scope 2 factor where a record gives no certificates, contract or supplier rate (DECISIONS.md D-010). Made from the factor library by scripts/build_residual_mix_defaults.py; do not edit by hand.",
+ "activity": "Residual mix (market-based, no certificates)",
+ "unit": "kg CO2 per kWh",
+ "gas_basis": "CO2 only",
+ "sources": {
+  "aib_european_residual_mix_2022": {
+   "name": "AIB European Residual Mixes 2022 - calculation results",
+   "publisher": "Association of Issuing Bodies (AIB; members are national GO issuing bodies)",
+   "link": "https://www.aib-net.org/facts/european-residual-mix",
+   "url": "https://www.aib-net.org/sites/default/files/assets/facts/residual-mix/2022/2022%20Residual%20mix%20calculation%20results%20Tables.xlsx",
+   "license": "unknown",
+   "file": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx",
+   "sha256": "c46bcaa4e3ad5ab2bb921a8cc69e58a8e2203a1d514bce6f107a9ba04ee9f835"
+  },
+  "aib_european_residual_mix_2023": {
+   "name": "AIB European Residual Mixes 2023 - calculation results",
+   "publisher": "Association of Issuing Bodies (AIB; members are national GO issuing bodies)",
+   "link": "https://www.aib-net.org/facts/european-residual-mix",
+   "url": "https://www.aib-net.org/sites/default/files/assets/facts/residual-mix/2023/RM%20calculation%20results.xlsx",
+   "license": "unknown",
+   "file": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx",
+   "sha256": "aafba506afcc4ab33f04a556330b60beb54223ed8b18e2438b8bd0f13b1bcafe"
+  },
+  "aib_european_residual_mix_2024": {
+   "name": "AIB European Residual Mixes 2024 - calculation results",
+   "publisher": "Association of Issuing Bodies (AIB; members are national GO issuing bodies)",
+   "link": "https://www.aib-net.org/facts/european-residual-mix",
+   "url": "https://www.aib-net.org/sites/default/files/assets/eecs/Residual%20Mix/2024_Final%20_Residual%20mix%20calculation%20results_30052025.xlsx",
+   "license": "unknown",
+   "file": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx",
+   "sha256": "e7c828b5d947a28c4e96e8b6828d70aaeae3145683d0d1cab51dff8de52c697d"
+  },
+  "aib_european_residual_mix_2025": {
+   "name": "AIB European Residual Mixes 2025 – final calculation results",
+   "publisher": "Association of Issuing Bodies (AIB; members are national GO issuing bodies)",
+   "link": "https://www.aib-net.org/facts/european-residual-mix",
+   "url": "https://www.aib-net.org/sites/default/files/assets/eecs/Residual%20Mix/2025_Final%20_Residual%20mix%20calculation%20results_25052026.xlsx",
+   "license": "unknown",
+   "file": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx",
+   "sha256": "0933ebb4c348442a238ef7174fcb968516bf1ce7f4e94b0b8548149528fe20f2"
+  }
+ },
+ "factors": [
+  {
+   "id": "aib_european_residual_mix_2022:b83f70c20bfcfc50",
+   "source": "aib_european_residual_mix_2022",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.843935,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 3"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:cef3f93a3b4ffede",
+   "source": "aib_european_residual_mix_2023",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.719549,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 3"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:a21edcf5f970bfe6",
+   "source": "aib_european_residual_mix_2024",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.777024,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 3"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:a7cd84da7e4a95a4",
+   "source": "aib_european_residual_mix_2025",
+   "country": "BA",
+   "country_name": "Bosnia and Herzegovina",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.76097,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 3"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:db69f8f24c7cb52e",
+   "source": "aib_european_residual_mix_2022",
+   "country": "BE",
+   "country_name": "Belgium",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.144272,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 4"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:b8087d1cfd035aaf",
+   "source": "aib_european_residual_mix_2023",
+   "country": "BE",
+   "country_name": "Belgium",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.167489,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 4"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:f646e0b699fb6ce5",
+   "source": "aib_european_residual_mix_2024",
+   "country": "BE",
+   "country_name": "Belgium",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.131729,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 4"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:12f4ed1f36e28390",
+   "source": "aib_european_residual_mix_2025",
+   "country": "BE",
+   "country_name": "Belgium",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.17101,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 4"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:520d8f90a97ab053",
+   "source": "aib_european_residual_mix_2022",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.517054,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 5"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:2bf02a876786a5fe",
+   "source": "aib_european_residual_mix_2023",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.418703,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 5"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:c0289e94a80da968",
+   "source": "aib_european_residual_mix_2024",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.379527,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 5"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:a901a0e1b6ffc0a2",
+   "source": "aib_european_residual_mix_2025",
+   "country": "BG",
+   "country_name": "Bulgaria",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.37181,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 5"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:371809a0c88fc58e",
+   "source": "aib_european_residual_mix_2022",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.607402,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 7"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:9e14e3cbaf7c73d9",
+   "source": "aib_european_residual_mix_2023",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.595034,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 7"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:be4b409947d73ca9",
+   "source": "aib_european_residual_mix_2024",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.61308,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 7"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:22569688f691f027",
+   "source": "aib_european_residual_mix_2025",
+   "country": "CY",
+   "country_name": "Cyprus",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.50363,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 7"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:04c80ad756faecb6",
+   "source": "aib_european_residual_mix_2022",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.697212,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 8"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:d8a03dde0fb6f479",
+   "source": "aib_european_residual_mix_2023",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.658575,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 8"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:28ec91064ec41504",
+   "source": "aib_european_residual_mix_2024",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.584069,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 8"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:50e2e0148ce8b621",
+   "source": "aib_european_residual_mix_2025",
+   "country": "CZ",
+   "country_name": "Czechia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.58981,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 8"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:5aeac9f4a682ee8c",
+   "source": "aib_european_residual_mix_2022",
+   "country": "DE",
+   "country_name": "Germany",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.684028,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 9"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:d4f08a9e1a72a06b",
+   "source": "aib_european_residual_mix_2023",
+   "country": "DE",
+   "country_name": "Germany",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.719903,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 9"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:7b311244f6c024ca",
+   "source": "aib_european_residual_mix_2024",
+   "country": "DE",
+   "country_name": "Germany",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.724564,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 9"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:f8e184cb8810a195",
+   "source": "aib_european_residual_mix_2025",
+   "country": "DE",
+   "country_name": "Germany",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.70147,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 9"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:5a056d90d2928c21",
+   "source": "aib_european_residual_mix_2022",
+   "country": "DK",
+   "country_name": "Denmark",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.557395,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 10"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:72eb7ff301c4eff0",
+   "source": "aib_european_residual_mix_2023",
+   "country": "DK",
+   "country_name": "Denmark",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.582748,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 10"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:1ef5f7349e0f2010",
+   "source": "aib_european_residual_mix_2024",
+   "country": "DK",
+   "country_name": "Denmark",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.421893,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 10"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:ea9bc6ff152e4bcd",
+   "source": "aib_european_residual_mix_2025",
+   "country": "DK",
+   "country_name": "Denmark",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.4489,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 10"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:dcaffbc97c9b0ec5",
+   "source": "aib_european_residual_mix_2022",
+   "country": "EE",
+   "country_name": "Estonia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.715181,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 11"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:cc720966c746d83d",
+   "source": "aib_european_residual_mix_2023",
+   "country": "EE",
+   "country_name": "Estonia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.711658,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 11"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:5f4b71fa25866067",
+   "source": "aib_european_residual_mix_2024",
+   "country": "EE",
+   "country_name": "Estonia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.611962,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 11"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:ffb594c644f802d8",
+   "source": "aib_european_residual_mix_2025",
+   "country": "EE",
+   "country_name": "Estonia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.46735,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 11"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:49afefd9d27aa1f1",
+   "source": "aib_european_residual_mix_2022",
+   "country": "ES",
+   "country_name": "Spain",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.27511,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 12"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:ee69e188236a8c81",
+   "source": "aib_european_residual_mix_2023",
+   "country": "ES",
+   "country_name": "Spain",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.282448,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 12"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:cb565c0b43d96ef6",
+   "source": "aib_european_residual_mix_2024",
+   "country": "ES",
+   "country_name": "Spain",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.292196,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 12"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:0fa688bc60b4a00c",
+   "source": "aib_european_residual_mix_2025",
+   "country": "ES",
+   "country_name": "Spain",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.23828,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 12"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:8772228b847657b6",
+   "source": "aib_european_residual_mix_2022",
+   "country": "FI",
+   "country_name": "Finland",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.520769,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 13"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:1cdf98fd60fdf029",
+   "source": "aib_european_residual_mix_2023",
+   "country": "FI",
+   "country_name": "Finland",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.565305,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 13"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:745d57f4b3b85a9e",
+   "source": "aib_european_residual_mix_2024",
+   "country": "FI",
+   "country_name": "Finland",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.405592,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 13"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:eca7804dc4d66f3e",
+   "source": "aib_european_residual_mix_2025",
+   "country": "FI",
+   "country_name": "Finland",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.35245,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 13"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:83df520a208a0fb8",
+   "source": "aib_european_residual_mix_2022",
+   "country": "FR",
+   "country_name": "France",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.124955,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 14"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:a6cd239ccd3bb861",
+   "source": "aib_european_residual_mix_2023",
+   "country": "FR",
+   "country_name": "France",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.0407434,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 14"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:3613cd04077a78a4",
+   "source": "aib_european_residual_mix_2024",
+   "country": "FR",
+   "country_name": "France",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.0235196,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 14"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:771654cf84e29323",
+   "source": "aib_european_residual_mix_2025",
+   "country": "FR",
+   "country_name": "France",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.01711,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 14"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:76ec5942e73a8e21",
+   "source": "aib_european_residual_mix_2022",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.365148,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 15"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:bf6da250fcca0e87",
+   "source": "aib_european_residual_mix_2023",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.388404,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 15"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:75671d9e2943ef8e",
+   "source": "aib_european_residual_mix_2024",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.420757,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 15"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:3b2d43bede58c93a",
+   "source": "aib_european_residual_mix_2025",
+   "country": "GB",
+   "country_name": "United Kingdom",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.28064,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 15"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:d84bdf32c95287fa",
+   "source": "aib_european_residual_mix_2022",
+   "country": "GR",
+   "country_name": "Greece",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.531382,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 16"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:ddd1034a80ad4e13",
+   "source": "aib_european_residual_mix_2023",
+   "country": "GR",
+   "country_name": "Greece",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.491785,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 16"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:aa388a39243e9bf1",
+   "source": "aib_european_residual_mix_2024",
+   "country": "GR",
+   "country_name": "Greece",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.36707,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 16"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:6e3b19248b1ec100",
+   "source": "aib_european_residual_mix_2025",
+   "country": "GR",
+   "country_name": "Greece",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.3652,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 16"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:acf2d5c16fee76af",
+   "source": "aib_european_residual_mix_2022",
+   "country": "HR",
+   "country_name": "Croatia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.515064,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 17"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:6d7b43a4b9fb40f8",
+   "source": "aib_european_residual_mix_2023",
+   "country": "HR",
+   "country_name": "Croatia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.550155,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 17"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:e1de4f18f9c3a159",
+   "source": "aib_european_residual_mix_2024",
+   "country": "HR",
+   "country_name": "Croatia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.573174,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 17"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:d14528e92f2424d4",
+   "source": "aib_european_residual_mix_2025",
+   "country": "HR",
+   "country_name": "Croatia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.4324,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 17"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:74548cde1f206eea",
+   "source": "aib_european_residual_mix_2022",
+   "country": "HU",
+   "country_name": "Hungary",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.319962,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 18"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:a3b9b1c52abd23a8",
+   "source": "aib_european_residual_mix_2023",
+   "country": "HU",
+   "country_name": "Hungary",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.322634,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 18"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:4b6a24d3e41fddcc",
+   "source": "aib_european_residual_mix_2024",
+   "country": "HU",
+   "country_name": "Hungary",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.318643,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 18"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:ac6d3bbf395dd506",
+   "source": "aib_european_residual_mix_2025",
+   "country": "HU",
+   "country_name": "Hungary",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.4535,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 18"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:98ba4d0c2c38578d",
+   "source": "aib_european_residual_mix_2022",
+   "country": "IE",
+   "country_name": "Ireland",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.474837,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 19"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:c8052cfc8fa21102",
+   "source": "aib_european_residual_mix_2023",
+   "country": "IE",
+   "country_name": "Ireland",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.445495,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 19"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:83ac32d500e520a6",
+   "source": "aib_european_residual_mix_2024",
+   "country": "IE",
+   "country_name": "Ireland",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.36561,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 19"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:e76429868282ed68",
+   "source": "aib_european_residual_mix_2025",
+   "country": "IE",
+   "country_name": "Ireland",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.36874,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 19"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:b9664235297c44ac",
+   "source": "aib_european_residual_mix_2022",
+   "country": "IS",
+   "country_name": "Iceland",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.531292,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 20"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:89cfd36b90bb2292",
+   "source": "aib_european_residual_mix_2023",
+   "country": "IS",
+   "country_name": "Iceland",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.595529,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 20"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:9519d2f062bd2e5d",
+   "source": "aib_european_residual_mix_2024",
+   "country": "IS",
+   "country_name": "Iceland",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.505507,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 20"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:6f5b1a820a58151b",
+   "source": "aib_european_residual_mix_2025",
+   "country": "IS",
+   "country_name": "Iceland",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.45236,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 20"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:b61c67d40e01f397",
+   "source": "aib_european_residual_mix_2022",
+   "country": "IT",
+   "country_name": "Italy",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.457149,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 21"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:3de1c6d1c0738dd8",
+   "source": "aib_european_residual_mix_2023",
+   "country": "IT",
+   "country_name": "Italy",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.500566,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 21"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:311874dd4ff6de96",
+   "source": "aib_european_residual_mix_2024",
+   "country": "IT",
+   "country_name": "Italy",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.441195,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 21"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:7c39bd52539c066a",
+   "source": "aib_european_residual_mix_2025",
+   "country": "IT",
+   "country_name": "Italy",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.42778,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 21"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:c89a1d28066ef05e",
+   "source": "aib_european_residual_mix_2022",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.466364,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 22"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:0aa08ca12fd4b1dd",
+   "source": "aib_european_residual_mix_2023",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.583155,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 22"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:e811065cec95844e",
+   "source": "aib_european_residual_mix_2024",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.56791,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 22"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:71dc5a7b1ae0a227",
+   "source": "aib_european_residual_mix_2025",
+   "country": "LT",
+   "country_name": "Lithuania",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.55026,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 22"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:4c9b1fd6db978e07",
+   "source": "aib_european_residual_mix_2022",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.41968,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 23"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:c056bd508505a976",
+   "source": "aib_european_residual_mix_2023",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.357896,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 23"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:44e7cfd7244e6b59",
+   "source": "aib_european_residual_mix_2024",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.213072,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 23"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:7d331b72ab8e039d",
+   "source": "aib_european_residual_mix_2025",
+   "country": "LU",
+   "country_name": "Luxembourg",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.42228,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 23"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:1a0e36e3f053b15d",
+   "source": "aib_european_residual_mix_2022",
+   "country": "LV",
+   "country_name": "Latvia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.510708,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 24"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:570a69dbb191eb07",
+   "source": "aib_european_residual_mix_2023",
+   "country": "LV",
+   "country_name": "Latvia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.535365,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 24"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:7a380bfeb74436fb",
+   "source": "aib_european_residual_mix_2024",
+   "country": "LV",
+   "country_name": "Latvia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.504221,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 24"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:7f65093e0a8bf431",
+   "source": "aib_european_residual_mix_2025",
+   "country": "LV",
+   "country_name": "Latvia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.37151,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 24"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:b8f37c27861070b2",
+   "source": "aib_european_residual_mix_2022",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.538594,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 25"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:4bca474ab92f654c",
+   "source": "aib_european_residual_mix_2023",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.747731,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 25"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:c81cb9cb8edeb150",
+   "source": "aib_european_residual_mix_2024",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.622513,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 25"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:a207397741584c30",
+   "source": "aib_european_residual_mix_2025",
+   "country": "ME",
+   "country_name": "Montenegro",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.34329,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 25"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:78209b0264b935c1",
+   "source": "aib_european_residual_mix_2022",
+   "country": "MT",
+   "country_name": "Malta",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.404942,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 26"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:d0ede8ec6a211723",
+   "source": "aib_european_residual_mix_2023",
+   "country": "MT",
+   "country_name": "Malta",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.408225,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 26"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:7c282be90810c09e",
+   "source": "aib_european_residual_mix_2024",
+   "country": "MT",
+   "country_name": "Malta",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.398447,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 26"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:eec43ec67b7db768",
+   "source": "aib_european_residual_mix_2025",
+   "country": "MT",
+   "country_name": "Malta",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.42767,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 26"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:a73f611f5c37fb6b",
+   "source": "aib_european_residual_mix_2022",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.438971,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 27"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:0ed170e4b591b163",
+   "source": "aib_european_residual_mix_2023",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.379894,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 27"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:f0472c6142225540",
+   "source": "aib_european_residual_mix_2024",
+   "country": "NL",
+   "country_name": "Netherlands",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.382465,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 27"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:7ebce8f94bdbca28",
+   "source": "aib_european_residual_mix_2022",
+   "country": "NO",
+   "country_name": "Norway",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.502306,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 28"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:936e131ce4965bd0",
+   "source": "aib_european_residual_mix_2023",
+   "country": "NO",
+   "country_name": "Norway",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.598609,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 28"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:9cad3811a6a9c64e",
+   "source": "aib_european_residual_mix_2024",
+   "country": "NO",
+   "country_name": "Norway",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.53484,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 28"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:a2e0b404d97fe65c",
+   "source": "aib_european_residual_mix_2025",
+   "country": "NO",
+   "country_name": "Norway",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.43093,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 28"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:a7a6c23cc771dbf1",
+   "source": "aib_european_residual_mix_2022",
+   "country": "PL",
+   "country_name": "Poland",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.858119,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 29"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:3ba330145fbeb570",
+   "source": "aib_european_residual_mix_2023",
+   "country": "PL",
+   "country_name": "Poland",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.788244,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 29"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:fb52ac7adde086e7",
+   "source": "aib_european_residual_mix_2024",
+   "country": "PL",
+   "country_name": "Poland",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.8083,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 29"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:0d5cdb49ca5b5161",
+   "source": "aib_european_residual_mix_2025",
+   "country": "PL",
+   "country_name": "Poland",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.72696,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 29"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:3c9346741faa0d27",
+   "source": "aib_european_residual_mix_2022",
+   "country": "PT",
+   "country_name": "Portugal",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.445547,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 30"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:ee9aa4e26c6c3c8c",
+   "source": "aib_european_residual_mix_2023",
+   "country": "PT",
+   "country_name": "Portugal",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.539014,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 30"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:507d0eedb11b5ae9",
+   "source": "aib_european_residual_mix_2024",
+   "country": "PT",
+   "country_name": "Portugal",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.501761,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 30"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:8eb5f021763c58a6",
+   "source": "aib_european_residual_mix_2025",
+   "country": "PT",
+   "country_name": "Portugal",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.39286,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 30"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:dcb30de11e9fe424",
+   "source": "aib_european_residual_mix_2022",
+   "country": "RO",
+   "country_name": "Romania",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.275753,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 31"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:1d03dd0e6f800614",
+   "source": "aib_european_residual_mix_2023",
+   "country": "RO",
+   "country_name": "Romania",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.212537,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 31"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:0cca16ca8aa039c7",
+   "source": "aib_european_residual_mix_2024",
+   "country": "RO",
+   "country_name": "Romania",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.233022,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 31"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:85cda45431580ca6",
+   "source": "aib_european_residual_mix_2025",
+   "country": "RO",
+   "country_name": "Romania",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.24502,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 31"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:a3bea50caa549011",
+   "source": "aib_european_residual_mix_2022",
+   "country": "RS",
+   "country_name": "Serbia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.95421,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 32"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:12e9b474ca8b2969",
+   "source": "aib_european_residual_mix_2023",
+   "country": "RS",
+   "country_name": "Serbia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.966962,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 32"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:e205c2d592cc655f",
+   "source": "aib_european_residual_mix_2024",
+   "country": "RS",
+   "country_name": "Serbia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.895955,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 32"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:41a6b89414b4d5da",
+   "source": "aib_european_residual_mix_2025",
+   "country": "RS",
+   "country_name": "Serbia",
+   "year": 2025,
+   "kg_co2_per_kwh": 1.00153,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 32"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:1066fd6393eaff3a",
+   "source": "aib_european_residual_mix_2022",
+   "country": "SE",
+   "country_name": "Sweden",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.0389516,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 33"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:026c9295a45445cd",
+   "source": "aib_european_residual_mix_2023",
+   "country": "SE",
+   "country_name": "Sweden",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.0682347,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 33"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:21618add369add26",
+   "source": "aib_european_residual_mix_2024",
+   "country": "SE",
+   "country_name": "Sweden",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.085517,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 33"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:b6781ffe54bc2ad6",
+   "source": "aib_european_residual_mix_2025",
+   "country": "SE",
+   "country_name": "Sweden",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.20856,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 33"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:524f17aee7a9df66",
+   "source": "aib_european_residual_mix_2022",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.370804,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 34"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:a7999b6d52dfbf5e",
+   "source": "aib_european_residual_mix_2023",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.486762,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 34"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:24fb46b13897004c",
+   "source": "aib_european_residual_mix_2024",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.42945,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 34"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:7d6a0fcc7254bba9",
+   "source": "aib_european_residual_mix_2025",
+   "country": "SI",
+   "country_name": "Slovenia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.63445,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 34"
+  },
+  {
+   "id": "aib_european_residual_mix_2022:30572f95333e5093",
+   "source": "aib_european_residual_mix_2022",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "year": 2022,
+   "kg_co2_per_kwh": 0.186505,
+   "source_place": "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx, sheet \"Residual Mixes 2022\", row 35"
+  },
+  {
+   "id": "aib_european_residual_mix_2023:7c7f65eb4e79110f",
+   "source": "aib_european_residual_mix_2023",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "year": 2023,
+   "kg_co2_per_kwh": 0.357561,
+   "source_place": "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx, sheet \"Residual Mixes\", row 35"
+  },
+  {
+   "id": "aib_european_residual_mix_2024:2ed50758501dfcbc",
+   "source": "aib_european_residual_mix_2024",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "year": 2024,
+   "kg_co2_per_kwh": 0.334326,
+   "source_place": "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx, sheet \"CO2\", row 35"
+  },
+  {
+   "id": "aib_european_residual_mix_2025:d84fd4d115d79690",
+   "source": "aib_european_residual_mix_2025",
+   "country": "SK",
+   "country_name": "Slovakia",
+   "year": 2025,
+   "kg_co2_per_kwh": 0.3507,
+   "source_place": "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx, sheet \"CO2\", row 35"
+  }
+ ]
+}

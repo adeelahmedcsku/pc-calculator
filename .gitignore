@@ -1,0 +1,42 @@
+# What stays out of git, and why: DECISIONS.md, D-012.
+# ghg-calculator/.gitignore adds its own rules (generated HTML reports, data/raw/).
+
+# Python and tool caches
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Local Claude Code settings, and skills by PPWA (MIT) that are not part of this project
+/.claude/
+/claude-app-skills/
+
+# A separate repository: https://github.com/gwittebolle/claude-carbon
+/claude-carbon/
+
+# Downloads (39.7 GiB). scripts/download_free_sources.py fetches them again, and
+# data/factor_library/source_file_hashes.json checks they are the same files.
+/ghg-calculator/data/raw/
+
+# What scripts/build_factor_explorer.py makes from the downloads. Several files are
+# over GitHub's 100 MiB limit, and the data comes from sources with their own licences.
+/ghg-calculator/data/factor_csv/
+/ghg-calculator/data/factor_library/factors.sqlite
+/ghg-calculator/data/free_sources/factor_explorer.html
+/ghg-calculator/data/free_sources/derived/
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Tables typed in from PDF reports, which the explorer build reads. Their licences are
+# unknown (or IPCC copyright), so they stay out of a public repository.
+/ghg-calculator/data/free_sources/curated/
+
+# An export from another system's database; no code reads it
+/ghg-calculator/data/nacecode_*.csv
+
+# Someone else's publication: linked, not copied
+/ghg-calculator/docs/creea_booklet_web_highres_spreads.pdf
