@@ -10,8 +10,14 @@ __pycache__/
 .mypy_cache/
 *.egg-info/
 
-# Local Claude Code settings, and skills by PPWA (MIT) that are not part of this project
-/.claude/
+# Local Claude Code settings, and skills by PPWA (MIT) that are not part of this project.
+# Two parts of .claude/ do go in: Claude's memory notes for this project (a copy of
+# ~/.claude/projects/<project>/memory/) and the ghg-analyze skill.
+/.claude/*
+!/.claude/memory/
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/ghg-analyze/
 /claude-app-skills/
 
 # A separate repository: https://github.com/gwittebolle/claude-carbon

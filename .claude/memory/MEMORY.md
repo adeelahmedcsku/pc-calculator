@@ -1,0 +1,7 @@
+- [Subscription, not API](claude-subscription-not-api.md) — user never pays per token; "Cost" in claude-carbon etc. is only an API-price equivalent
+- [Decisions log](decisions-log.md) — DECISIONS.md in the project root is the living record of software decisions; record new ones there
+- [GWP configurable](gwp-configurable.md) — AR5/AR6 GWP100 editable in admin panel with defaults + explanations; keep gas masses unweighted
+- [CO2 vs CO2e](co2-vs-co2e.md) — every factor records its gas basis; check unit column; CO2-only handling configurable
+- [Keep derived data in sync](keep-derived-data-in-sync.md) — after any factor-data change, rebuild factor library + CSVs + row check (explorer build does it); parsers must record file/sheet/row (D-008)
+- [Guide has two versions](guide-two-versions.md) — every guide change goes into both CARBON_FOOTPRINT_GUIDE.md and carbon_footprint_guide.html
+- [Explorer build memory](explorer-build-memory.md) — full build peaks at ~3.5 GiB; MemoryMax=3000M gets OOM-killed, use 4500M

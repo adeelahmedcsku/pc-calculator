@@ -915,9 +915,25 @@ takes at most 2 GiB in one push and asks for repositories under 1 GB. Git LFS on
 is public, so data in it would be republished: 55 sources (38,795 factors) have no known licence, and
 2.2 million factors come from share-alike sources (CC BY-SA, ODbL).
 
-**Current state (2026-12-17)**
+**Added 2026-12-20: Claude's memory notes and the ghg-analyze skill** (the project owner asked for both to
+go into the project and onto GitHub)
 
-- First commit on `main`: 110 files, 2.9 MiB.
+- `.claude/memory/` is a copy of Claude Code's memory notes for this project: seven notes and the
+  `MEMORY.md` index. Claude Code keeps the live notes outside the project, in
+  `~/.claude/projects/<project>/memory/`, so this copy is a snapshot. On another machine, copy the files
+  into that machine's memory folder, or point `autoMemoryDirectory` (an absolute path) at this folder in
+  `.claude/settings.local.json` so the notes stay in the repository.
+- `.claude/skills/ghg-analyze/` holds the `/ghg-analyze` skill, which was only in `~/.claude/skills/`. As a
+  project skill it loads in any Claude Code session in this repository; where a personal skill has the
+  same name, the personal one runs. Its commands still use this machine's paths
+  (`/data/PersonalCarboncalculator/...`) and `xdg-open`.
+- The rest of `.claude/` stays out: `settings.local.json`, `launch.json` and the PPWA skills.
+- The repository is public, so these notes are public too.
+
+**Current state**
+
+- 2026-12-17: first commit on `main`, 110 files, 2.9 MiB.
+- 2026-12-20: second commit adds 9 files, Claude's memory notes and the ghg-analyze skill.
 
 **Open points**
 
