@@ -44,14 +44,9 @@ open report.html
 
 ## Claude Code Skill: `/ghg-analyze`
 
-The fastest way to calculate emissions for any scenario. Install once, use from any project:
+The fastest way to calculate emissions for any scenario. Claude Code loads the skill by itself in sessions started in this repository, at its root or in `ghg-calculator/`, on Linux, macOS and Windows (Bash or PowerShell). It needs `uv`. A copy in `~/.claude/skills/` also works, but only in sessions started in one of those two folders, because the skill looks for the calculator there.
 
-```bash
-# Install the skill globally
-cp -r .claude/skills/ghg-analyze ~/.claude/skills/
-```
-
-Then use natural language to analyze anything:
+Use natural language to analyze anything:
 
 ```
 /ghg-analyze hyperscaler data center buildout in Texas 2025

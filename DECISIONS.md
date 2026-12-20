@@ -925,15 +925,46 @@ go into the project and onto GitHub)
   `.claude/settings.local.json` so the notes stay in the repository.
 - `.claude/skills/ghg-analyze/` holds the `/ghg-analyze` skill, which was only in `~/.claude/skills/`. As a
   project skill it loads in any Claude Code session in this repository; where a personal skill has the
-  same name, the personal one runs. Its commands still use this machine's paths
-  (`/data/PersonalCarboncalculator/...`) and `xdg-open`.
+  same name, the personal one runs. Its commands first used this machine's paths; see the change below.
 - The rest of `.claude/` stays out: `settings.local.json`, `launch.json` and the PPWA skills.
 - The repository is public, so these notes are public too.
+
+**Changed 2026-12-20: the ghg-analyze skill works on Windows too** (the project owner is moving the project
+to Windows and asked for it)
+
+- Three files hold the skill, all the same: `.claude/skills/ghg-analyze/SKILL.md`,
+  `ghg-calculator/.claude/skills/ghg-analyze/SKILL.md` (the calculator's original copy, which Claude Code
+  offers as `ghg-calculator:ghg-analyze` for work inside `ghg-calculator/`) and the personal copy in
+  `~/.claude/skills/` on this machine. Before, they pointed at `/data/PersonalCarboncalculator/ghg-calculator`
+  or `~/ghg-calculator` and opened the report with `xdg-open` (Linux) or `open` (macOS).
+- The commands find the calculator at `${CLAUDE_PROJECT_DIR}/ghg-calculator`. Claude Code fills in the
+  folder the session started in; the skill says what to use when the session started inside
+  `ghg-calculator/` or elsewhere.
+- One command text works in Bash (Git Bash on Windows) and in PowerShell: `uv run --directory` replaces
+  `cd ... &&`, and the Python code in the commands has no double quotes, `$` or backticks. Claude Code on
+  Windows uses PowerShell when Git for Windows is missing, so `allowed-tools` lists `PowerShell` as well.
+- Python runs with `-X utf8`. Without UTF-8 mode, Python on Windows reads and writes files, and the text it
+  prints into a pipe, in the local code page (cp1252). The report holds `─`, which cp1252 lacks, so
+  `ghg report` stopped with UnicodeEncodeError and left an empty file. Checked here with a non-UTF-8
+  locale: the old command failed that way, the new one wrote the report.
+- The package now names UTF-8 itself wherever it reads or writes a text file: the activity JSON in
+  `ghg validate` and `ghg report`, the factor files, the report and the factor library's README; the tests
+  do the same. So `uv run ghg report` typed by hand works on Windows too. With a non-UTF-8 locale it now
+  writes the same report, byte for byte, as with UTF-8, and all 204 tests pass. `-X utf8` stays in the
+  skill because Claude Code reads the commands' printed output through a pipe.
+- `scripts/` (the downloads and the factor builds) still has 20 reads and writes without an encoding, so
+  those scripts would hit the same problem on Windows.
+- The report opens through Python's `webbrowser` module, which works on all three systems.
+- Tested on Linux only: the three commands ran from a folder outside the project, on input with accented
+  names. Claude Code documents `${CLAUDE_PROJECT_DIR}` for skill text, and version 2.1.321 on this machine
+  has the code for it; a running session keeps the skill text it read at start, so the new text loads in
+  the next session.
 
 **Current state**
 
 - 2026-12-17: first commit on `main`, 110 files, 2.9 MiB.
 - 2026-12-20: second commit adds 9 files, Claude's memory notes and the ghg-analyze skill.
+- 2026-12-20: third commit, 10 files: the ghg-analyze skill and the `ghg` package work on Windows.
 
 **Open points**
 

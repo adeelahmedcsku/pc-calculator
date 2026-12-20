@@ -418,7 +418,7 @@ def validate(
         console.print(f"[red]File not found: {file}[/red]")
         raise typer.Exit(1)
 
-    with open(file) as f:
+    with open(file, encoding="utf-8") as f:
         data = json.load(f)
 
     records = data if isinstance(data, list) else [data]
@@ -452,7 +452,7 @@ def report(
         console.print(f"[red]File not found: {file}[/red]")
         raise typer.Exit(1)
 
-    with open(file) as f:
+    with open(file, encoding="utf-8") as f:
         data = json.load(f)
 
     records = data if isinstance(data, list) else [data]

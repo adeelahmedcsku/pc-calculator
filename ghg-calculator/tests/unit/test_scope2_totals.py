@@ -160,7 +160,7 @@ class TestOutputs:
         assert list(fig.data[0].text) == [f"{LOCATION_KG / 1000:,.0f}"]  # 13 t, not 13 + 28
 
     def test_html_report_shows_both_totals(self, inventory, tmp_path):
-        html = ReportGenerator().generate(inventory, ReportConfig(title="Office"), tmp_path / "r.html").read_text()
+        html = ReportGenerator().generate(inventory, ReportConfig(title="Office"), tmp_path / "r.html").read_text(encoding="utf-8")
         assert "Total, location-based" in html
         assert "Total, market-based" in html
         assert "TOTAL (Market-based)" in html
@@ -170,6 +170,6 @@ class TestOutputs:
     def test_html_report_warns_when_coverage_differs(self, tmp_path):
         inv = InventoryResult()
         inv.add_result(_office(Scope2Method.LOCATION_BASED, LOCATION_KG))
-        html = ReportGenerator().generate(inv, ReportConfig(title="Office"), tmp_path / "r.html").read_text()
+        html = ReportGenerator().generate(inv, ReportConfig(title="Office"), tmp_path / "r.html").read_text(encoding="utf-8")
         assert 'class="cards-note warning"' in html
         assert "market-based Scope 2 covers nothing" in html

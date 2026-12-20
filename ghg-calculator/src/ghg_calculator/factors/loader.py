@@ -11,7 +11,7 @@ DATA_DIR = Path(__file__).parent / "data"
 
 def load_factor_file(path: Path) -> FactorVersion:
     """Load a single factor JSON file into a FactorVersion."""
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         raw = json.load(f)
 
     factors = [

@@ -121,7 +121,7 @@ class TestValidateCommand:
         data = [{"scope": "scope_1", "scope1_category": "stationary_combustion",
                  "fuel_type": "natural_gas", "quantity": 1000, "unit": "therm"}]
         f = tmp_path / "test.json"
-        f.write_text(json.dumps(data))
+        f.write_text(json.dumps(data), encoding="utf-8")
         result = runner.invoke(app, ["validate", str(f)])
         assert result.exit_code == 0
         assert "1 valid" in result.output
@@ -129,7 +129,7 @@ class TestValidateCommand:
     def test_invalid_file(self, tmp_path):
         data = [{"scope": "scope_1", "quantity": -5, "unit": "therm"}]
         f = tmp_path / "test.json"
-        f.write_text(json.dumps(data))
+        f.write_text(json.dumps(data), encoding="utf-8")
         result = runner.invoke(app, ["validate", str(f)])
         assert result.exit_code == 1
         assert "invalid" in result.output
@@ -150,12 +150,12 @@ class TestReportCommand:
              "unit": "USD", "custom_factor": 0.3},
         ]
         input_f = tmp_path / "activities.json"
-        input_f.write_text(json.dumps(data))
+        input_f.write_text(json.dumps(data), encoding="utf-8")
         output_f = tmp_path / "report.html"
 
         result = runner.invoke(app, ["report", str(input_f), "--output", str(output_f)])
         assert result.exit_code == 0
         assert output_f.exists()
-        html = output_f.read_text()
+        html = output_f.read_text(encoding="utf-8")
         assert "GHG Emissions" in html
         assert "Scope 1" in html

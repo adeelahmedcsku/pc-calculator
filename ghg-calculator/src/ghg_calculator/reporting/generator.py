@@ -801,5 +801,5 @@ class ReportGenerator:
         )
 
         output_path = Path(output_path)
-        output_path.write_text(html)
+        output_path.write_text(html, encoding="utf-8")
         return output_path

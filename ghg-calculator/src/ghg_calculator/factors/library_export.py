@@ -181,7 +181,7 @@ def export_csv(library: FactorLibrary, out_dir: Path, log: Callable[[str], None]
     summary = {"files": len(index_rows), "factors": total, "bytes": sum(r["bytes"] for r in index_rows),
                "seconds": round(time.time() - t0, 1), "index": index_rows,
                "nace_files": sorted(p.name for p in nace_written)}
-    (out_dir / "README.md").write_text(_readme(library, summary))
+    (out_dir / "README.md").write_text(_readme(library, summary), encoding="utf-8")
     return summary
 
 

@@ -2,7 +2,7 @@
 name: ghg-analyze
 description: Research and calculate GHG emissions for any scenario, industry, or project
 argument-hint: '"hyperscaler buildout in Texas 2025" or "my company fleet of 50 trucks"'
-allowed-tools: Bash, Read, Write, WebSearch, WebFetch, Glob, Grep, AskUserQuestion
+allowed-tools: Bash, PowerShell, Read, Write, WebSearch, WebFetch, Glob, Grep, AskUserQuestion
 ---
 
 # GHG Emissions Analyzer
@@ -18,6 +18,14 @@ You are a GHG Protocol emissions analyst. Given a scenario description, you will
 ## User's Scenario
 
 $ARGUMENTS
+
+## Where the calculator is
+
+The calculator is in `${CLAUDE_PROJECT_DIR}/ghg-calculator`: the `ghg-calculator` folder of the project this session started in. If the session started inside `ghg-calculator` itself, the calculator is `${CLAUDE_PROJECT_DIR}`. If neither folder holds the calculator's `pyproject.toml`, find the `ghg-calculator` folder or ask the user. Use the folder you settle on wherever the commands below say `${CLAUDE_PROJECT_DIR}/ghg-calculator`.
+
+The commands below work in Bash (Linux, macOS, Git Bash on Windows) and in PowerShell, so use whichever shell tool you have. They need `uv`.
+- `uv run --directory` runs each command inside the calculator folder, so no `cd` is needed.
+- `python -X utf8` makes Python read and write files as UTF-8. Without it, Python on Windows uses the local code page: names with accents come out garbled, and writing the report can fail.
 
 ## Instructions
 
@@ -35,7 +43,7 @@ Be specific. Use real MW capacities, real project names, real grid regions.
 
 ### Step 2: Build Activity JSON
 
-Create a JSON file at `~/ghg-calculator/<scenario_slug>.json` with activity records. Each record needs:
+Create a JSON file at `${CLAUDE_PROJECT_DIR}/ghg-calculator/<scenario_slug>.json` with activity records. Each record needs:
 
 ```json
 {
@@ -70,7 +78,7 @@ Create a JSON file at `~/ghg-calculator/<scenario_slug>.json` with activity reco
 Run the full inventory calculation using Python for detailed output:
 
 ```bash
-cd ~/ghg-calculator && uv run python -c "
+uv run --directory "${CLAUDE_PROJECT_DIR}/ghg-calculator" python -X utf8 -c "
 import json
 from ghg_calculator.engine.calculator import GHGCalculator
 from ghg_calculator.models.activity import ActivityRecord
@@ -89,17 +97,26 @@ print(f'  Scope 3: {inv.scope3.total_co2e_tonnes:,.0f} tCO2e')
 for r in inv.all_results:
     if r.scope2_method and r.scope2_method.value == 'market_based':
         continue
-    print(f'    {(r.activity_name or r.activity_id or \"\")[:55]:55s} {r.total_co2e_tonnes:>10,.0f} tCO2e')
+    name = r.activity_name or r.activity_id or ''
+    print(f'    {name[:55]:55s} {r.total_co2e_tonnes:>10,.0f} tCO2e')
 "
 ```
+
+The Python code contains no double quotes, `$` or backticks, so the same command works in Bash and PowerShell. Keep it that way (use single quotes inside it), and keep apostrophes and double quotes out of `<Title>`.
 
 ### Step 4: Generate Report
 
 ```bash
-cd ~/ghg-calculator && uv run ghg report <scenario_slug>.json --output <scenario_slug>_report.html --title "<Report Title>"
+uv run --directory "${CLAUDE_PROJECT_DIR}/ghg-calculator" python -X utf8 -m ghg_calculator.cli.app report <scenario_slug>.json --output <scenario_slug>_report.html --title "<Report Title>"
 ```
 
-Then open it: `open <scenario_slug>_report.html`
+`python -X utf8 -m ghg_calculator.cli.app` is the `ghg` command (`uv run ghg report ...`) with UTF-8 turned on.
+
+Then open it in the default browser. The command prints the report's full path; give that to the user if no browser opens (for example on a remote machine):
+
+```bash
+uv run --directory "${CLAUDE_PROJECT_DIR}/ghg-calculator" python -X utf8 -c "import pathlib, webbrowser; p = pathlib.Path('<scenario_slug>_report.html').resolve(); print(p); webbrowser.open(p.as_uri())"
+```
 
 ### Step 5: Summarize
 
