@@ -328,7 +328,7 @@ def main() -> None:
                        "flags": flags, "examples": examples})
         print(f"  {src:52} {n:>9,}  {dict(res)}" + (f"  FLAG: {'; '.join(flags)}" if flags else ""), flush=True)
     checked = sum(r["checked"] for r in report)
-    summary = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "library": str(args.library.relative_to(ROOT))
+    summary = {"checked_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "library": args.library.relative_to(ROOT).as_posix()
                if args.library.is_relative_to(ROOT) else str(args.library),
                "library_built_at": dict(con.execute("SELECT key, value FROM meta")).get("built_at"),
                "sources": len(report), "factors": totals["factors"], "located": totals["located"],

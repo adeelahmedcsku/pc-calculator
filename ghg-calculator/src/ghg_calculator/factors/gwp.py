@@ -32,13 +32,14 @@ AR5_GWP: dict[str, float] = {
     "c4f10": 9200.0,
     "c5f12": 8550.0,
     "c6f14": 7910.0,
-    # Refrigerant blends (weighted averages)
-    "r-404a": 3922.0,
-    "r-407a": 2107.0,
-    "r-407c": 1774.0,
-    "r-410a": 2088.0,
+    # Refrigerant blends: mass-weighted averages of the component values above (R-410A = 50% HFC-32
+    # + 50% HFC-125), rounded as in the US EPA GHG Emission Factors Hub 2025. See DECISIONS.md D-001.
+    "r-404a": 3943.0,
+    "r-407a": 1923.0,
+    "r-407c": 1624.0,
+    "r-410a": 1924.0,
     "r-507a": 3985.0,
-    "r-508b": 13396.0,
+    "r-508b": 11698.0,
 }
 
 # AR6 (2021) - 100-year GWP values (latest science)
@@ -47,7 +48,7 @@ AR6_GWP: dict[str, float] = {
     "co2": 1.0,
     "ch4": 27.9,  # Slightly revised from AR5
     "n2o": 273.0,
-    "sf6": 25200.0,
+    "sf6": 24300.0,
     "nf3": 17400.0,
     # Common HFCs
     "hfc-23": 14600.0,
@@ -70,11 +71,11 @@ AR6_GWP: dict[str, float] = {
     "c6f14": 8620.0,
     # Refrigerant blends (recalculated with AR6 component values)
     "r-404a": 4728.0,
-    "r-407a": 2446.0,
-    "r-407c": 2088.0,
+    "r-407a": 2262.0,
+    "r-407c": 1908.0,
     "r-410a": 2256.0,
-    "r-507a": 4728.0,
-    "r-508b": 14760.0,
+    "r-507a": 4775.0,
+    "r-508b": 13412.0,
 }
 
 _GWP_TABLES: dict[GWPAssessment, dict[str, float]] = {

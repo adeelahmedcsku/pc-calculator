@@ -448,8 +448,8 @@ add UBA, ADEME or Open CEDA the same way.
 
 All free sources found so far are catalogued in
 [ghg-calculator/data/free_sources/README.md](ghg-calculator/data/free_sources/README.md)
-(219 datasets: 161 from governments and agencies, 58 from research, NGO and open-data projects).
-Of these, 185 are downloaded into `ghg-calculator/data/raw/<folder>/` (41.8 GB, of which EXIOBASE is 40.8 GB: one
+(226 datasets: 166 from governments and agencies, 60 from research, NGO and open-data projects).
+Of these, 199 are downloaded into `ghg-calculator/data/raw/<folder>/` (41.8 GB, of which EXIOBASE is 40.8 GB: one
 input-output zip per year and table, 56 in all), each checked as a complete file and recorded with a SHA-256 hash in
 `data/raw/MANIFEST.json`.
 
@@ -469,9 +469,9 @@ redistributing factors derived from it.
 
 [ghg-calculator/data/free_sources/factor_explorer.html](ghg-calculator/data/free_sources/factor_explorer.html)
 is one self-contained page (open it in any browser, ≈ 46 MB; the data inside is gzip-compressed and the page keeps it
-in compact columns, so it opens in about 6 seconds and needs about 600 MB of browser memory) with 2,932,878 factors
-from 170 of the downloaded sources: 1,383,278 read from 148 machine-readable files (xlsx, csv, json, ods, parquet,
-xls, zip, one web table) and 22 PDF reports whose tables were extracted into
+in compact columns, so it opens in about 6 seconds and needs about 600 MB of browser memory) with 2,933,628 factors
+from 179 of the downloaded sources: 1,384,028 read from 148 machine-readable files (xlsx, csv, json, ods, parquet,
+xls, zip, one web table) and 32 tables extracted from PDF reports, regulations and small workbooks into
 `ghg-calculator/data/free_sources/curated/*.csv` (with page numbers), plus 1,549,600 Open CEDA price-year rows that
 the page makes from Watershed's own tables when it opens (see below).
 
@@ -575,7 +575,7 @@ What is still missing:
 Every factor of the explorer is also in `ghg-calculator/data/factor_library/factors.sqlite` (620 MB), which the
 calculator reads. `scripts/build_factor_library.py` makes it from the explorer page in about a minute (DECISIONS.md,
 D-005), and the explorer build runs it, and the CSV export below, every time it writes the page, so the library never
-falls behind the explorer. It holds the same 2,932,878 factors: the 1,383,278 published rows and the 1,549,600 Open
+falls behind the explorer. It holds the same 2,933,628 factors: the 1,384,028 published rows and the 1,549,600 Open
 CEDA price-year conversions. The 967 factors built into the calculator stay its defaults. A library factor is used
 when an activity names it:
 
@@ -626,9 +626,9 @@ library every time the explorer is built (`uv run ghg library export-csv` does i
 | Type of factor | Factors | Files |
 |---|---:|---:|
 | Spend-based (Open CEDA price years included) | 2,241,189 | 14 |
-| Activity-based | 416,487 | 16 |
+| Activity-based | 416,927 | 16 |
 | Life-cycle (LCA) | 129,697 | 15 |
-| Grid intensity | 95,249 | 6 |
+| Grid intensity | 95,559 | 6 |
 | Intensity per value added | 50,256 | 12 |
 
 #### NACE Rev. 2.1
@@ -657,6 +657,15 @@ The factor library uses the official NACE Rev. 2.1 list as its NACE. Each factor
 and its Rev. 2 division is kept in `nace_rev2`. The library holds the whole official list: all 1,047 headings with
 their titles in the 24 EU languages, Eurostat's explanatory notes (what each heading includes and excludes), and the
 official correspondence table to Rev. 2. The same tables are written as CSV in `ghg-calculator/data/factor_csv/nace/`.
+Where a source is detailed enough, the factor is also linked to the 4-digit NACE Rev. 2.1 classes it describes
+(`nace_classes`, D-014): 1,007,738 of the 1,384,028 published factors. Of the 651 classes, 499 have at least one factor
+of their own, 98 only share factors with other classes, and 54 have none; for those, use the division.
+`nace/nace_rev2_1_class_coverage.csv` lists every class. To find the factors of one class:
+
+```bash
+uv run ghg library search --nace 23.51          # cement; 23.5 finds the whole group
+```
+
 To look a heading up, with its German title and notes:
 
 ```bash
@@ -707,7 +716,7 @@ each carried the title of the section before them. 30 of its 78 labels changed.
   passenger or freight transport, food, materials, construction, waste & water, refrigerants, ICT, services…).
 - Further filters cover method, source, region, year (and "latest year only"), scope, unit and value. The page
   also has free-text search (including NACE codes like "24.1"), a detail panel with the source file, licence and an
-  "amount × factor" calculator, CSV export of the filtered rows, and a Sources tab with all 219 catalogued sources.
+  "amount × factor" calculator, CSV export of the filtered rows, and a Sources tab with all 226 catalogued sources.
 - **Negative values** (7,616 factors) each carry a note in the detail panel that says why they are negative.
   - **Removals and credits (7,322):** EN 15804 module D, carbon stored in wood or taken up by concrete, forest
     growth, and recycling and fuel-standard credits. Their note says to report them separately and never subtract
@@ -752,7 +761,7 @@ The build takes about 3 minutes and 2.5 GB of memory. Parsers live in `scripts/b
 added on 2026-12-06); the NACE mapping is in `scripts/nace_mapping.py`. Downloaded but not parsed: model
 databases (USLCI), inventories rather than factors (OWID), duplicates, and a few PDFs without factor tables.
 
-#### What was downloaded (185), by theme
+#### What was downloaded (199), by theme
 
 **All-round national factor sets (fuels, electricity, transport, waste, …)** (50)
 
@@ -926,7 +935,28 @@ databases (USLCI), inventories rather than factors (OWID), duplicates, and a few
 | [OWID CO2 and Greenhouse Gas Emissions dataset](https://github.com/owid/co2-data) | Our World in Data | Global | 2026 | CC BY 4.0 | `owid_co2_data` |
 | [ADEME DPE certificates: average GHG per m2 of French dwellings, by building type x label, heating energy, period, climate zone and département](https://data.ademe.fr/datasets/dpe03existant) | ADEME (Observatoire DPE) | France (national, by département) | certificates July 2021 - November 2026 | Licence Ouverte / Open Licence 2.0 (Etalab) | `fr_ademe_dpe_aggregates` (six API aggregations over 16.1 million certificates; no single records) |
 
-#### Found but not downloaded (34)
+**Added on 2026-12-26** (process emissions by industry, more grid factors)
+
+| Dataset | Publisher | Region | Year | Licence | Folder |
+|---|---|---|---|---|---|
+| [2006 IPCC Guidelines Vol.3 Ch.2 - Mineral Industry Emissions](https://www.ipcc-nggip.iges.or.jp/guidelines/2006gl/vol3) | IPCC TFI | Global | 2006 | IPCC copyright | `ipcc_2006_gl_v3_ch2_mineral` |
+| [2006 IPCC Guidelines Vol.3 Ch.3 - Chemical Industry Emissions](https://www.ipcc-nggip.iges.or.jp/guidelines/2006gl/vol3) | IPCC TFI | Global | 2006 | IPCC copyright | `ipcc_2006_gl_v3_ch3_chemical` |
+| [2006 IPCC Guidelines Vol.3 Ch.4 - Metal Industry Emissions](https://www.ipcc-nggip.iges.or.jp/guidelines/2006gl/vol3) | IPCC TFI | Global | 2006 | IPCC copyright | `ipcc_2006_gl_v3_ch4_metal` |
+| [SEAI Conversion Factors](https://www.seai.ie/data-and-insights/seai-statistics/conversion-factors) | Sustainable Energy Authority of Ireland | Ireland | 2025 | unknown | `ie_seai_conversion_factors` |
+| [Singapore Energy Statistics Chapter 2 – Grid Emission Factor](https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2) | Energy Market Authority (Singapore) | Singapore | 2025 | unknown | `sg_ema_grid_ef` |
+| [Electricity Grid Emission Factors and Upstream Fugitive Methane Emission Factor](https://data.gov.sg/datasets/d_3de362b580b2dd2fd50cc1006d4edd4f/view) | EMA via data.gov.sg | Singapore | 2020 | Singapore Open Data Licence | `sg_datagov_grid_ef_2005_2020` |
+| [40 CFR Part 98 - Mandatory Greenhouse Gas Reporting (process emission factor tables)](https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98) | US EPA / Office of the Federal Register (eCFR) | United States | 2026 | US federal work (public domain) | `us_ecfr_40cfr98` |
+| [EU ETS Monitoring and Reporting Regulation (EU) 2018/2066 - Annex VI reference factors](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R2066-20250101) | European Commission (EUR-Lex) | EU | 2025 | © European Union (reuse per Commission Decision 2011/833/EU) | `eu_mrr_2018_2066` |
+| [Green-e Residual Mix Emissions Rates, 2017-2025 editions (2015-2023 data)](https://www.green-e.org/residual-mix) | Center for Resource Solutions (Green-e) | United States (eGRID subregions) | 2025 | unknown | `us_green_e_residual_mix` |
+| [IPCC Global Warming Potential Values (v2.0, August 2024)](https://ghgprotocol.org/) | GHG Protocol (WRI/WBCSD) | Global | 2024 | unknown (free download; GHG Protocol terms) | `ghg_protocol_gwp_values` |
+| [Emission factors and reference values – Canada's GHG Offset Credit System](https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/output-based-pricing-system/federal-greenhouse-gas-offset-system/emission-factors-reference-values.html) | ECCC | Canada | 2026 | unknown | `ca_eccc_offset_ef_reference_values` |
+| [CBAM benchmarks (2026-02-06)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en) | European Commission, DG TAXUD | EU | 2026 | © European Union | `eu_cbam_benchmarks` |
+| [Energi Data Service – DeclarationGridEmission (hourly environmental declaration)](https://www.energidataservice.dk/) | Energinet (Danish TSO, state-owned) | Denmark (DK1, DK2) | 2026 | unknown | `dk_energinet_declaration_grid_emission` |
+| [OECD Greenhouse Gas Footprints (GHGFP) 2025 edition, ICIO-based (successor of TECO2)](https://www.oecd.org/en/data/datasets/carbon-dioxide-emissions-embodied-in-international-trade.html) | OECD | Global (~76 economies) | 2025 | OECD terms (generally CC BY 4.0 for OECD data) | `oecd_ghg_footprints_2025` |
+
+The last five are kept for reference and give no factors to the explorer.
+
+#### Found but not downloaded (27)
 
 Opt-in files can be fetched with `python3 scripts/download_free_sources.py --only <id>`.
 The rest need someone to register, fill in a form, get an API key or open the page in a browser.
@@ -934,18 +964,12 @@ The rest need someone to register, fill in a form, get an API key or open the pa
 | Dataset | Region | Why not downloaded |
 |---|---|---|
 | [DEWA Sustainability Report 2025 (contains grid emission factor)](https://www.dewa.gov.ae/en/consumer/Sustainability/sustainability-reports) | UAE (Dubai) | web page only / blocks scripts |
-| [Emission factors and reference values - Canada's GHG Offset Credit System](https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/output-based-pricing-system/federal-greenhouse-gas-offset-system/emission-factors-reference-values.html) | Canada | web page only / blocks scripts |
 | [ProBas - Prozessorientierte Basisdaten für Umweltmanagementsysteme](https://www.probas.umweltbundesamt.de/) | Germany / international | web page only / blocks scripts |
-| [Energi Data Service - DeclarationGridEmission (hourly environmental declaration)](https://www.energidataservice.dk/) | Denmark (DK1, DK2) | API (key or query needed) |
-| [CBAM benchmarks (2026-02-06)](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en) | EU | benchmarks, not emission factors |
 | [Statistics Finland - Fuel Classification 2026](https://stat.fi/en/luokitukset/polttoaineet/polttoaineet_1_20260101) | Finland | API (key or query needed) |
 | [Base Empreinte®](https://base-empreinte.ademe.fr/) | France | web page only / blocks scripts |
-| [SEAI Conversion Factors](https://www.seai.ie/data-and-insights/seai-statistics/conversion-factors) | Ireland | web page only / blocks scripts |
 | [IGES List of Grid Emission Factors](https://www.iges.or.jp/en/pub/list-grid-emission-factor/en) | Global (CDM/JCM host countries) | registration or form |
 | [IPCC Emission Factor Database (EFDB)](https://www.ipcc-nggip.iges.or.jp/EFDB/main.php) | Global | web page only / blocks scripts |
 | [Naturvårdsverket - emissionsfaktorer luftföroreningar 2026-03-02](https://www.naturvardsverket.se/vagledning-och-stod/luft-och-klimat/berakna-utslapp-av-luftfororeningar/) | Sweden | mostly air pollutants; URL not verified |
-| [Electricity Grid Emission Factors and Upstream Fugitive Methane Emission Factor](https://data.gov.sg/datasets/d_3de362b580b2dd2fd50cc1006d4edd4f/view) | Singapore | API (key or query needed) |
-| [Singapore Energy Statistics Chapter 2 - Grid Emission Factor](https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2) | Singapore | web page only / blocks scripts |
 | [TGO Emission Factors for Carbon Footprint for Organization (CFO)](https://thaicarbonlabel.tgo.or.th/) | Thailand | web page only / blocks scripts |
 | [Harmonized IFI Default Grid Factors (v3.2, 2021 data)](https://unfccc.int/node/183488) | Global (country grids) | web page only / blocks scripts |
 | [AusLCI (V48) Carbon Emission Factors](https://www.auslci.com.au/emission-factors/) | Australia | registration or form |
@@ -963,7 +987,6 @@ The rest need someone to register, fill in a form, get an API key or open the pa
 | [GLORIA Global MRIO database (Release 060)](https://ielab.info/resources/gloria) | Global (164 regions, 120 sectors) | registration or form |
 | [Google Travel Impact Model (TIM)](https://github.com/google/travel-impact-model) | Global flights | API (key or query needed) |
 | [ICE Database Educational V5.0 (Inventory of Carbon & Energy)](https://circularecology.com/embodied-carbon-footprint-database.html) | UK / global | registration or form |
-| [OECD Greenhouse Gas Footprints (GHGFP) 2025 edition, ICIO-based (successor of TECO2)](https://www.oecd.org/en/data/datasets/carbon-dioxide-emissions-embodied-in-international-trade.html) | Global (~76 economies) | API (key or query needed) |
 | [OECD Inter-Country Input-Output (ICIO) tables](https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html) | Global | web page only / blocks scripts |
 | [PCAF European Building Emission Factor Database](https://building-db.carbonaccountingfinancials.com) | EU27 + NO, CH, UK | registration or form |
 | [World Input-Output Database (WIOD) Release 2016](https://www.rug.nl/ggdc/valuechain/wiod/wiod-2016-release) | 43 countries + RoW | 640 MB and has no emissions data |
@@ -1005,7 +1028,7 @@ Every serious standard covers all seven:
 | Nitrous oxide (N₂O) | Fertiliser, manure, some combustion | 265 | 273 |
 | HFCs (e.g. HFC-134a) | Fridges, air conditioning, car AC | 1,300 | 1,530 |
 | PFCs | Aluminium smelting, electronics | thousands | thousands |
-| Sulphur hexafluoride (SF₆) | Electrical switchgear | 23,500 | 25,200 |
+| Sulphur hexafluoride (SF₆) | Electrical switchgear | 23,500 | 24,300 |
 | Nitrogen trifluoride (NF₃) | Making screens and chips | 16,100 | 17,400 |
 
 **[GWP100](#g-gwp) (Global Warming Potential over 100 years)** says how much more one kg of a gas warms
@@ -1235,7 +1258,7 @@ Points to note from the example:
 | EU rules: EU ETS, CBAM, CSRD | [Section 11](#eu-rules) |
 | Every term with an example | [Section 12, glossary](#glossary) |
 
-#### How to download the 34 missing sources yourself
+#### How to download the 27 missing sources yourself
 
 None of these are hidden or paid, but a script can't fetch them: each needs a click in a
 browser, a free sign-up, a form or an API key. After you save a file, register it so
@@ -1258,7 +1281,6 @@ the explorer.
 | `kbob_oekobilanzdaten_v9` | Swiss KBOB building LCA list v9.0 | `--only kbob_oekobilanzdaten_v9`. Free file, but reproduction needs KBOB's written consent; local use only |
 | `exiobase_3_11_2` | EXIOBASE 3.11.2, newest | Same with `--only exiobase_3_11_2`. **Non-commercial only**, and publishing derived factors is not allowed |
 | `wiod_2016` | World Input-Output tables 2000-2014 | `--only wiod_2016 --max-mb 1000`. No emissions in it; low value |
-| `eu_cbam_benchmarks` | CBAM benchmarks | `--only eu_cbam_benchmarks`. Benchmarks, not emission factors |
 | `se_naturvardsverket_ef_luft` | Swedish air-pollutant factors | `--only se_naturvardsverket_ef_luft`. Mostly non-greenhouse pollutants |
 
 **B. Free, no account: open in a normal browser and save the file** (these sites block scripts
@@ -1270,19 +1292,13 @@ or build their download links with JavaScript)
 | `ghg_protocol_calculation_tools` | [ghgprotocol.org/calculation-tools-and-guidance](https://ghgprotocol.org/calculation-tools-and-guidance): "Emission Factors from Cross-Sector Tools" (xlsx) |
 | `glec_framework` | [smartfreightcentre.org/page/glec](https://smartfreightcentre.org/page/glec): download the GLEC Framework PDF (default factors are in its annex tables) |
 | `oecd_icio_tables` | [OECD ICIO page](https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html): download the zip for the years you need |
-| `ie_seai_conversion_factors` | [SEAI conversion factors](https://www.seai.ie/data-and-insights/seai-statistics/conversion-factors): copy the table or save the page |
 | `ae_dewa_sustainability_report_2025` | [DEWA sustainability reports](https://www.dewa.gov.ae/en/consumer/Sustainability/sustainability-reports): download the 2025 PDF; the grid factor is in the text |
-| `sg_ema_grid_ef` | [EMA Singapore Energy Statistics, chapter 2](https://www.ema.gov.sg/resources/singapore-energy-statistics/chapter2): grid emission factor table (download button on the page) |
-| `ca_eccc_offset_ef_reference_values` | [canada.ca emission factors and reference values](https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/output-based-pricing-system/federal-greenhouse-gas-offset-system/emission-factors-reference-values.html): save the page or its PDF |
 | `th_tgo_cfo_ef` | [Thailand Greenhouse Gas Management Organization](https://thaicarbonlabel.tgo.or.th/): "Emission factor CFO" document |
 
 **C. Free with an API but no key: one URL in the browser gives a CSV/JSON**
 
 | id | URL to open (then save) |
 |---|---|
-| `oecd_ghg_footprints_2025` | `https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_ICIO_GHG_MAIN_2025@DF_ICIO_GHG_MAIN_2025,1.0/all?format=csvfilewithlabels` (large; country GHG footprints, not factors) |
-| `dk_energinet_declaration_grid_emission` | `https://api.energidataservice.dk/dataset/DeclarationGridEmission?limit=10000&format=csv` (hourly Danish grid factors) |
-| `sg_datagov_grid_ef_2005_2020` | `https://data.gov.sg/api/action/datastore_search?resource_id=d_3de362b580b2dd2fd50cc1006d4edd4f&limit=100` (Singapore 2005-2020) |
 | `cdp_open_data` | [data.cdp.net](https://data.cdp.net/): each dataset has "Export → CSV" (city disclosures, not factors) |
 | `fi_statfi_fuel_classification_2026` | Codes only, no factors: skip |
 

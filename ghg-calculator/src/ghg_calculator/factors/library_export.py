@@ -27,7 +27,7 @@ MAX_ROWS = 1_048_000  # spreadsheet limit (1,048,576) minus a margin for the hea
 
 COLUMNS = [
     "factor_id", "type", "topic", "nace_rev2_1_section", "nace_rev2_1_division", "nace_rev2_1_title",
-    "nace_rev2_1_other", "nace_rev2_division", "nace_rev2_title",
+    "nace_rev2_1_classes", "nace_rev2_1_classes_basis", "nace_rev2_1_other", "nace_rev2_division", "nace_rev2_title",
     "source_id", "source_name", "category", "activity", "region", "year", "kg_co2e_per_unit", "unit",
     "gas_basis", "gwp_set", "scope", "co2_kg_per_unit", "ch4_kg_per_unit", "n2o_kg_per_unit",
     "use_with_care", "negative", "negative_note", "reporting_note", "based_on", "licence",
@@ -55,7 +55,7 @@ def _short_details(detail: dict[str, Any]) -> str:
 _QUERY = """
 SELECT f.rowid, f.id, s.value AS src, f.nace_rev2, f.nace, c.value AS category, a.value AS activity, r.value AS region,
        f.year, f.value, u.value AS unit, sc.value AS scope, f.gas_basis, f.gwp_set, f.gases, f.negative, f.detail,
-       {place}
+       {place}, {class_set}
 FROM factors f
 JOIN combos cb ON cb.id = f.combo
 JOIN dict s ON s.kind = 'src' AND s.id = f.src
@@ -95,21 +95,25 @@ def export_csv(library: FactorLibrary, out_dir: Path, log: Callable[[str], None]
     place_join = ("LEFT JOIN source_files sf ON sf.id = f.source_file\n"
                   "LEFT JOIN dict tb ON tb.kind = 'table' AND tb.id = f.source_table") if library._has_place else ""
 
+    class_set = "f.class_set" if library._has_classes else "NULL"
+
     def write(path: Path, method: int, topic: int, src_ids: list[int] | None) -> tuple[int, set[str]]:
         n, seen = 0, set()
         src_filter = f"AND f.src IN ({','.join(str(i) for i in src_ids)})" if src_ids else ""
         with path.open("w", newline="", encoding="utf-8-sig") as fh:
             w = csv.writer(fh)
             w.writerow(COLUMNS)
-            for r in con.execute(_QUERY.format(src_filter=src_filter, place=place, place_join=place_join),
+            for r in con.execute(_QUERY.format(src_filter=src_filter, place=place, place_join=place_join,
+                                               class_set=class_set),
                                  (method, topic)):
                 detail = library._detail(r[16])
                 gases = json.loads(r[14]) if r[14] else {}
                 s = sources.get(r[2], {})
                 rev2 = r[3] if r[3] and r[3] != "–" else ""
                 n21 = r[4] or ""
+                classes, classes_basis = library._class_sets.get(r[20], ([], ""))
                 base = [r[1], d["method"][method], d["topic"][topic], parent.get(("2.1", n21), "") if n21 else "", n21,
-                        titles.get(("2.1", n21), "") if n21 else "",
+                        titles.get(("2.1", n21), "") if n21 else "", " ".join(classes), classes_basis,
                         " ".join(t for t in nace_map.get(rev2, []) if t != n21), rev2,
                         titles.get(("2", rev2), "") if rev2 else "", r[2], s.get("name") or "",
                         r[5], r[6], r[7], r[8], f"{r[9]:.6g}", r[10], r[12] or "not recorded", r[13] or "", r[11],
@@ -142,12 +146,14 @@ def export_csv(library: FactorLibrary, out_dir: Path, log: Callable[[str], None]
         for path, src_ids in parts:
             rows, seen = write(path, method, topic, src_ids)
             written.add(path)
-            index_rows.append({"file": str(path.relative_to(out_dir)), "type": d["method"][method],
+            index_rows.append({"file": path.relative_to(out_dir).as_posix(), "type": d["method"][method],
                                "topic": d["topic"][topic], "factors": rows, "sources": len(seen),
                                "source_ids": " ".join(sorted(seen)), "bytes": path.stat().st_size})
             log(f"  {path.relative_to(out_dir)}: {rows:,} factors")
 
     nace_written = _write_nace_files(con, out_dir / "nace", log)
+    if nace_written and library._has_classes:
+        nace_written.add(_write_class_coverage(library, out_dir / "nace", log))
     if nace_written and nace_list_check:
         path = out_dir / "nace" / "nacecode_list_check.csv"
         with path.open("w", newline="", encoding="utf-8-sig") as fh:
@@ -192,6 +198,7 @@ NACE_FILES = {
     "nace_rev2_1_notes.csv": "Eurostat's explanatory notes for every NACE Rev. 2.1 heading: what it includes, also "
                              "includes and excludes, and implementation rules.",
     "nace_rev2.csv": "The official NACE Rev. 2 list (used until 2024), read from Eurostat's correspondence table.",
+    "nace_rev2_1_class_coverage.csv": "Each of the NACE Rev. 2.1 classes with the number of factors linked to it.",
     "nace_rev2_to_rev2_1.csv": "Eurostat's official correspondence table NACE Rev. 2 -> Rev. 2.1, every level.",
 }
 
@@ -248,6 +255,44 @@ def _write_nace_files(con: sqlite3.Connection, folder: Path, log: Callable[[str]
     return written
 
 
+def class_coverage(library: FactorLibrary) -> list[dict[str, Any]]:
+    """Every NACE Rev. 2.1 class with the number of factors that reach it, published rows only (DECISIONS.md D-014).
+
+    ``coverage`` is "own factors" (at least one factor linked to this class alone), "shared factors" (only factors
+    that cover other classes too), "division only" (the class has none, its division does) or "none".
+    """
+    per_set = {r["id"]: (r["classes"].split(), r["factors"]) for r in library._q("SELECT * FROM class_sets")}
+    types: dict[str, set[str]] = {}
+    for r in library._q("SELECT DISTINCT f.class_set AS s, d.value AS type FROM factors f JOIN dict d ON "
+                        "d.kind = 'method' AND d.id = f.method WHERE f.class_set IS NOT NULL"):
+        for c in per_set[r["s"]][0]:
+            types.setdefault(c, set()).add(r["type"])
+    divisions = {r["nace"]: r["n"] for r in library._q("SELECT nace, COUNT(*) AS n FROM factors GROUP BY nace")}
+    out = []
+    for r in library._q("SELECT code, title FROM nace WHERE rev = '2.1' AND level = 'class' ORDER BY code"):
+        c = r["code"]
+        alone = sum(n for cc, n in per_set.values() if cc == [c])
+        shared = sum(n for cc, n in per_set.values() if c in cc and len(cc) > 1)
+        div = divisions.get(c[:2], 0)
+        out.append({"code": c, "title": r["title"],
+                    "coverage": "own factors" if alone else "shared factors" if shared else "division only" if div else "none",
+                    "factors_for_this_class_only": alone, "factors_shared_with_other_classes": shared,
+                    "factors_in_the_division": div, "types": "; ".join(sorted(types.get(c, ())))})
+    return out
+
+
+def _write_class_coverage(library: FactorLibrary, folder: Path, log: Callable[[str], None]) -> Path:
+    rows = class_coverage(library)
+    path = folder / "nace_rev2_1_class_coverage.csv"
+    with path.open("w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["code"])
+        w.writeheader()
+        w.writerows(rows)
+    log(f"  nace/{path.name}: {len(rows):,} classes, {sum(r['coverage'] in ('own factors', 'shared factors') for r in rows):,} "
+        "with linked factors")
+    return path
+
+
 _COLUMN_NOTES = {
     "factor_id": "Stable id. Use it as `factor_id` in an activity record. `<id>@<year>` is an Open CEDA price-year conversion.",
     "type": "Type of factor (the explorer's Method).",
@@ -255,6 +300,10 @@ _COLUMN_NOTES = {
     "nace_rev2_1_section": "Section of the official NACE Rev. 2.1 (Eurostat), the NACE of the factor library.",
     "nace_rev2_1_division": "NACE Rev. 2.1 division (two digits); empty when no activity fits.",
     "nace_rev2_1_title": "Official title of the NACE Rev. 2.1 division.",
+    "nace_rev2_1_classes": "NACE Rev. 2.1 classes (four digits) the source's own code or name points to; several when the "
+                           "source covers several, empty when it is too general (DECISIONS.md D-014).",
+    "nace_rev2_1_classes_basis": "How the classes were found: official tables, official tables with a reviewed choice, "
+                                 "reviewed category or name, words, or the only class of the division.",
     "nace_rev2_1_other": "Other NACE Rev. 2.1 divisions that part of the factor's Rev. 2 division moved to.",
     "nace_rev2_division": "The factor's NACE Rev. 2 division (the version used until 2024).",
     "nace_rev2_title": "Official title of the NACE Rev. 2 division.",

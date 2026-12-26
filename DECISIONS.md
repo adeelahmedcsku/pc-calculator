@@ -30,7 +30,7 @@ a standard or regulator requires it. The panel explains what a GWP is and why th
 | Nitrous oxide (N₂O) | Fertiliser, manure, some combustion | 265 | 273 |
 | HFCs, e.g. HFC-134a | Fridges, air conditioning, car AC | 1,300 | 1,530 |
 | PFCs, e.g. CF₄ / C₂F₆ | Aluminium smelting, electronics | 6,630 / 11,100 | 7,380 / 12,400 |
-| Sulphur hexafluoride (SF₆) | Electrical switchgear | 23,500 | 25,200 |
+| Sulphur hexafluoride (SF₆) | Electrical switchgear | 23,500 | 24,300 (25,200 until 2026-12-26, see the correction below) |
 | Nitrogen trifluoride (NF₃) | Making screens and chips | 16,100 | 17,400 |
 
 The full per-gas lists (all HFCs, PFCs and refrigerant blends such as R-410A and R-404A) are in
@@ -102,6 +102,29 @@ The full per-gas lists (all HFCs, PFCs and refrigerant blends such as R-410A and
     weighted gas columns, as in 2026. The California LCFS and Oregon CFP carbon intensities come from
     their GREET models (life-cycle g CO₂e per MJ; the files do not state the GWP set). Statistics Canada's
     intensity table does not state its GWP set; RIVM 2019 uses ReCiPe.
+
+**Correction (2026-12-26, asked for by the project owner: "Fix and rebuild")**
+
+- Most refrigerant blends in `gwp.py` did not match their own components. R-410A had 2,088, its AR4 value, in
+  the AR5 table. The blends are now the mass-weighted averages of the component values in the same table. The AR5
+  ones equal the blend table of the US EPA GHG Emission Factors Hub 2025.
+
+  | Blend | AR5 before | AR5 now | AR6 before | AR6 now |
+  |---|---:|---:|---:|---:|
+  | R-404A | 3,922 | 3,943 | 4,728 | 4,728 |
+  | R-407A | 2,107 | 1,923 | 2,446 | 2,262 |
+  | R-407C | 1,774 | 1,624 | 2,088 | 1,908 |
+  | R-410A | 2,088 | 1,924 | 2,256 | 2,256 |
+  | R-507A | 3,985 | 3,985 | 4,728 | 4,775 |
+  | R-508B | 13,396 | 11,698 | 14,760 | 13,412 |
+
+- SF₆ under AR6 is now 24,300, the value in the GHG Protocol's GWP list of August 2024 (was 25,200).
+- The same blend values were corrected in the built-in factors (`scripts/build_factors.py` and
+  `factors/data/epa_hub/v2025.json`, 8 entries).
+- Results that used these gases change: 10 kg of leaked R-410A is 19,240 kg CO₂e under AR5, not 20,880.
+- The library build keeps 25,200 in its check of published gas splits (`library_build.py`), because publishers
+  used the first AR6 tables. No library value depends on it.
+- `tests/unit/test_gwp.py` now checks every blend against its components in both sets.
 
 **Open points**
 
@@ -536,11 +559,25 @@ SHA-256 hashes in `PROVENANCE.json` there)
   "parts"), and 3 ADEME mopeds from 28 to 49 ("moteur" inside "Cyclomoteur"). 302 factors moved in all, the
   same in both versions, and no id changed. Division 93 now holds 5,022 factors, none of them transport.
 
+**Update (2026-12-26): process emissions are sorted by their table, not by keywords**
+
+- Tables of process emissions (`PROCESS_SOURCES` in `nace_mapping.py`: Canada's NIR Annex 6, the EU monitoring
+  regulation, US 40 CFR 98 and the three IPCC 2006 Volume 3 chapters) have their own rules. The general keywords
+  sent lime to farming, soda ash to beverages and primary aluminium to chemicals.
+- They now go to: coal mining 05, pulping liquor 17, coke and non-energy fuel use 19, chemicals 20, cement, lime,
+  glass and carbonates 23, metals 24, industrial wastewater 37.
+- One older factor moved: Canada's "Spent Pulping Liquor, Industrial Combustion", from 16 (wood) to 17 (paper).
+- The rebuild of that day added 750 factors (1,383,278 to 1,384,028 published, 2,933,628 with the Open CEDA price
+  years, 179 sources). A comparison with the library of 2026-12-08 found every old id, value and citation
+  unchanged. The row check flagged no source.
+- It was the first build on Windows. Source paths are now always stored with forward slashes, so ids and
+  citations do not depend on the system. Run the scripts there with `PYTHONUTF8=1`.
+
 **Open points**
 
 1. ~~Add NACE Rev. 2.1 to the explorer page.~~ Done 2026-12-08 (a switch between the two versions).
-2. A division-level mapping is coarse for the 32 split divisions. Where a source gives finer codes (NAICS,
-   NACE classes, CPA), a class-level mapping would place its factors exactly.
+2. ~~A division-level mapping is coarse for the 32 split divisions. Where a source gives finer codes (NAICS,
+   NACE classes, CPA), a class-level mapping would place its factors exactly.~~ Done 2026-12-26 (D-014).
 3. Add Eurostat's air emissions accounts under NACE Rev. 2.1 as a source once 2026 data appears.
 4. ~~Decide which NACE list the future database uses.~~ Decided 2026-12-08: the official NACE Rev. 2.1 list
    (see "Update" above). Still to do in the owner's own database: replace the 129 Rev. 2 codes and the 3
@@ -820,7 +857,8 @@ AIB's 2025 results give "NA" for the Netherlands.
    this table. Since 2026-12-17 the table is public in the GitHub repository with the code (D-012), credited
    to AIB; the terms are still to be checked.
 3. Outside Europe there is no residual mix yet. For the US, Green-e publishes residual mix rates; they are
-   not in the factor library.
+   in the factor library since 2026-12-26 (`us_green_e_residual_mix`, 239 rates by eGRID subregion), but the
+   calculator does not use them as a default yet.
 4. Decided in D-011 (2026-12-14): a record can carry certificates or a supplier rate next to the automatic
    grid average (`market_factor`).
 
@@ -977,3 +1015,74 @@ to Windows and asked for it)
    still unchecked (D-010, open point 2).
 4. The curated tables have no copy outside this machine, and the downloads can be fetched again only while
    their sources keep them online.
+
+---
+
+## D-013 The Windows copy is the main copy
+
+Decided: 2026-12-26 (by the project owner, answering "Should this Windows copy be the main one from now on,
+instead of the Kubuntu copy?": "Yes, use Windows")
+
+**Decision.** Work continues in `D:\PersonalCarboncalculator` on the Windows laptop. The copy on the Kubuntu
+laptop is the state before 2026-12-26 and is not developed further.
+
+**Consequences**
+
+- The corrected GWP values, the sorting rules and the 750 factors of 2026-12-26 exist only in the Windows copy
+  until they are committed. The data itself stays out of git (D-012), so the new curated tables need their own
+  backup.
+- The `.venv` that came with the copy is a Linux one and does not run on Windows. Scripts run there in a separate
+  Python environment with `PYTHONUTF8=1` and `PYTHONPATH=src`.
+
+---
+
+## D-014 Factors are linked to the 4-digit NACE Rev. 2.1 classes
+
+Decided: 2026-12-26 (by the project owner: "Link the codes")
+
+**Decision.** Next to its division, a factor carries the NACE Rev. 2.1 classes (four digits, e.g. 23.51 cement) that
+its source's own code or wording points to. Several classes are kept when the source covers several. No class is given
+when the source is too general: a guess would look more exact than it is. This closes open point 2 of D-006.
+
+**How a link is made** (`ghg-calculator/scripts/nace_classes.py`; the reviewed tables are in `nace_class_tables.py`).
+The library stores the basis with every link:
+
+| Basis | Meaning | Factors |
+|---|---|---:|
+| official tables | The source's NAICS code, followed through the official tables: NAICS 2017 → ISIC Rev. 4 (US Census Bureau) → NACE Rev. 2 (Regulation (EC) 1893/2006, Annex I) → NACE Rev. 2.1 (Eurostat) | 64,055 |
+| official tables, reviewed choice | The same chain gives several classes, and a reviewed table keeps those that fit the title | 202,917 |
+| reviewed category | The source's own category tree or product code (CBAM goods, ÖKOBAUDAT, Climate TRACE) | 168,075 |
+| reviewed name | A reviewed list of the source's product or sector names (EXIOBASE, OpenIO-Canada, FAOSTAT, food, chemicals) | 535,675 |
+| words | Words in the activity, only within the division the factor already had | 36,526 |
+| only class of its division | The division has a single class | 490 |
+
+**Result** (library of 2026-12-26, schema 4)
+
+- 1,007,738 of 1,384,028 published factors (73%) have at least one class; 768,138 have exactly one.
+- Of the 651 classes, 499 have a factor of their own, 98 only have factors shared with other classes, and 54 have no
+  linked factor. For 51 of the 54 the division still has factors; the other three (98.10, 98.20 and 99.00) have none.
+- `data/factor_csv/nace/nace_rev2_1_class_coverage.csv` lists all 651 classes with their counts.
+- 20,323 factors moved to another division, because the source's own code or category contradicts the division that
+  keywords had found. Examples: ball bearings 25 → 28, asphalt 19 → 23, and power plants whose names contain "Metro" or
+  "Barge" from transport to 35. Where the topic only followed from the division, it moved too.
+- No factor was added or lost. No id, value, unit, year, gas or citation changed.
+
+**Consequences**
+
+- `ghg library search --nace 23.51` (or a group, 23.5) finds the linked factors; those for that class alone come first.
+  A class without links finds nothing, so use its division.
+- A link says which activity a factor describes. Many countries, years and sources repeat the same class, so a high
+  count does not mean good quality, and a shared factor is an average over all its classes.
+- Seven reviewed choices leave the official chain because its class does not fit the title. They are marked "!" in
+  `nace_class_tables.py`.
+- The explorer page shows divisions only.
+
+**Open points**
+
+1. The 54 classes without a factor: intermediation services (new in Rev. 2.1), wholesale agents (46.11 to 46.19), several
+   repair, public administration and construction classes. No source in the library is that detailed.
+2. The name and word rules were checked on samples, not factor by factor. Add a case to `test_nace_classes.py` when a wrong
+   link is found.
+3. The topic follows the division, so ice making (35.30) now has the topic "Electricity" and parking (52.21) "Freight
+   transport". Six factors for blinds and gaskets have classes outside their division (31 and 32), because their NAICS code
+   spreads over several divisions.

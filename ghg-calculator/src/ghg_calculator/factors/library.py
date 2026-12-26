@@ -109,6 +109,11 @@ class LibraryFactor(BaseModel):
     topic: str = ""
     nace: str | None = Field(None, description="Official NACE Rev. 2.1 division (Eurostat), e.g. '23'")
     nace_title: str | None = None
+    nace_classes: list[str] = Field(
+        default_factory=list,
+        description="NACE Rev. 2.1 classes (4 digits) the source's own code or name points to; several when the source "
+                    "covers several, empty when it is too general (DECISIONS.md D-014)")
+    nace_classes_basis: str | None = Field(None, description="How the classes were found, e.g. 'official tables'")
     nace_section: str | None = Field(None, description="NACE Rev. 2.1 section letter, e.g. 'C'")
     nace_section_title: str | None = None
     nace_other: list[str] = Field(
@@ -223,9 +228,14 @@ class FactorLibrary:
 
     @cached_property
     def _select(self) -> str:
+        if self._has_classes:
+            return _SELECT.replace("f.code, ", "f.code, f.class_set, ")
         if self._has_place:
             return _SELECT
         return _SELECT.replace(_PLACE_COLS, "NULL AS source_file, NULL AS source_table, NULL AS source_row, ")
+
+    def _classes_of(self, r: sqlite3.Row) -> tuple[list[str], str | None]:
+        return self._class_sets.get(r["class_set"], ([], None)) if self._has_classes else ([], None)
 
     @cached_property
     def _files(self) -> dict[int, tuple[str, str | None]]:
@@ -244,7 +254,8 @@ class FactorLibrary:
 
     def nace_heading(self, code: str, rev: str = "2.1") -> dict[str, Any] | None:
         """One official NACE heading: level, parent, title in every language, Eurostat's explanatory notes,
-        its links in the Rev. 2 <-> Rev. 2.1 correspondence table, and how many factors the division has."""
+        its links in the Rev. 2 <-> Rev. 2.1 correspondence table, and how many factors it has: a division's
+        factors, or the factors linked to a Rev. 2.1 group or class (``factors_only_here``: linked to nothing else)."""
         c = code.strip().upper()
         if re.fullmatch(r"[A-V]\d{2}.*", c):
             c = c[1:]
@@ -270,7 +281,27 @@ class FactorLibrary:
         if h["level"] == "division":
             col = "nace" if rev == "2.1" else "nace_rev2"
             h["factors"] = self._q(f"SELECT COUNT(*) AS n FROM factors WHERE {col} = ?", (c,))[0]["n"]
+        elif h["level"] in ("group", "class") and rev == "2.1" and self._has_classes:
+            sets = self.class_sets(c)
+            h["factors"] = sum(n for _, n, _ in sets)
+            h["factors_only_here"] = sum(n for _, n, only in sets if only)
         return h
+
+    @cached_property
+    def _has_classes(self) -> bool:  # a library built before schema 4 has no class links
+        return bool(self._q("SELECT 1 FROM sqlite_master WHERE name = 'class_links'"))
+
+    @cached_property
+    def _class_sets(self) -> dict[int, tuple[list[str], str]]:
+        if not self._has_classes:
+            return {}
+        return {r["id"]: (r["classes"].split(), r["basis"]) for r in self._q("SELECT id, classes, basis FROM class_sets")}
+
+    def class_sets(self, code: str) -> list[tuple[int, int, bool]]:
+        """Sets of classes that touch a Rev. 2.1 group ("23.5") or class ("23.51"): (id, factors, only this code)."""
+        return [(r["id"], r["factors"], all(c.startswith(code) for c in r["classes"].split())) for r in self._q(
+            "SELECT id, classes, factors FROM class_sets WHERE id IN (SELECT class_set FROM class_links WHERE class LIKE ?)",
+            (code + "%",))]
 
     @cached_property
     def _nace_map(self) -> dict[str, list[str]]:
@@ -336,6 +367,10 @@ class FactorLibrary:
         ``year`` also finds Open CEDA factors converted to that price year. ``price_years=True`` lists all the
         conversions of the matching Open CEDA factors as well. Filters are case-insensitive and exact, except
         ``source`` and ``type``, which also match a prefix ("open_ceda", "spend").
+
+        ``nace`` takes a section, division, group or class. A group ("23.5") or class ("23.51") finds the factors
+        linked to it (DECISIONS.md D-014); factors linked to that code only come before those that cover more.
+        ``nace_rev2`` stops at divisions.
         """
         where, args = [], []
         for word in query.lower().split():
@@ -361,6 +396,15 @@ class FactorLibrary:
                 return []
             where.append(f"f.region IN ({','.join('?' * len(ids))})")
             args += ids
+        only_here: list[int] = []
+        m = re.fullmatch(r"[A-V]?(\d{2}\.\d{1,2})", nace.strip().upper()) if nace else None
+        if m and self._has_classes:
+            sets = self.class_sets(m.group(1))
+            if not sets:
+                return []
+            where.append(f"f.class_set IN ({','.join(str(k) for k, _, _ in sets)})")
+            only_here = [k for k, _, only in sets if only]
+            nace = None
         for rev, value, col in (("2.1", nace, "f.nace"), ("2", nace_rev2, "f.nace_rev2")):
             if value:
                 codes = self.nace_divisions(value, rev)
@@ -377,7 +421,8 @@ class FactorLibrary:
         rank = " + ".join("(instr(' ' || translate_text, ' ' || ?) > 0)" for _ in words)
         rank = rank.replace("translate_text", "replace(replace(replace(cb.text, '>', ' '), '(', ' '), ',', ' ')")
         # (a bare constant in ORDER BY would be read as a column number, so no rank term without words)
-        order = " ORDER BY " + (f"({rank}) DESC, " if words else "") + "length(cb.text), f.src, f.region, f.year DESC"
+        first = f"(f.class_set IN ({','.join(map(str, only_here))})) DESC, " if only_here else ""
+        order = " ORDER BY " + first + (f"({rank}) DESC, " if words else "") + "length(cb.text), f.src, f.region, f.year DESC"
         out: list[LibraryFactor] = []
         sql = self._select + f" WHERE {base}" + (" AND f.year = ?" if year is not None else "") + order + " LIMIT ?"
         for r in self._q(sql, args + ([year] if year is not None else []) + words + [limit]):
@@ -465,10 +510,12 @@ class FactorLibrary:
         nace, rev2 = r["nace"], r["nace_rev2"] if r["nace_rev2"] and r["nace_rev2"] != "–" else None
         section = self._nace_parent.get(("2.1", nace)) if nace else None
         file, sha = self._files.get(r["source_file"], (None, None)) if r["source_file"] is not None else (None, None)
+        classes, classes_basis = self._classes_of(r)
         f = LibraryFactor(
             id=r["id"], source=src, source_name=s.get("name"), publisher=s.get("publisher"), license=s.get("license"),
             link=s.get("link"), type=d["method"][r["method"]], topic=d["topic"][r["topic"]], nace=nace,
             nace_title=self._nace_titles.get(("2.1", nace)) if nace else None, nace_section=section,
+            nace_classes=classes, nace_classes_basis=classes_basis,
             nace_section_title=self._nace_titles.get(("2.1", section)) if section else None,
             nace_other=[t for t in self._nace_map.get(rev2 or "", []) if t != nace],
             nace_rev2=rev2, nace_rev2_title=self._nace_titles.get(("2", rev2)) if rev2 else None,

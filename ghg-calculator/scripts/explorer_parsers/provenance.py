@@ -37,11 +37,14 @@ _last_file: str | None = None  # the last data file opened, for readers that are
 
 
 def rel(path) -> str:
-    """A data file's path relative to ghg-calculator/, with "!" before a member of a zip archive."""
+    """A data file's path relative to ghg-calculator/, with "!" before a member of a zip archive.
+
+    Always with forward slashes, so a build on Windows cites the same paths as one on Linux.
+    """
     s = str(path)
     for root in _ROOTS:
         if s.startswith(root):
-            return s[len(root):]
+            return s[len(root):].replace(os.sep, "/")
     return s
 
 

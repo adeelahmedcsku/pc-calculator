@@ -39,7 +39,8 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 3  # 3 (2026-12-08): factors.source_file, source_table, source_row and the source_files table
+SCHEMA_VERSION = 4  # 4 (2026-12-26): factors.class_set, class_sets and class_links: NACE Rev. 2.1 classes (D-014)
+# 3 (2026-12-08): factors.source_file, source_table, source_row and the source_files table
 # 2 (2026-12-08): factors.nace is the official NACE Rev. 2.1 division, nace_rev2 the Rev. 2 one
 
 # Payload row layout (build_factor_explorer.py): every text column is an index into payload["dicts"][column].
@@ -55,7 +56,8 @@ NOTE_KEYS = ("Use with care", "Negative value", "Reporting")
 GWP_KEYS = ("GWP", "GWP basis of the total", "GWP of the total")
 
 # GWP100 sets used only to check that a gas split explains the published total (the calculator's own
-# tables are in gwp.py). The check decides whether the calculator may recompute CO2e from the gases.
+# tables are in gwp.py). SF6 stays at 25,200 in the AR6 sets here: that is the value of the first AR6 tables, which
+# publishers used; gwp.py has the 24,300 of the GHG Protocol's list of August 2024. The check decides whether the calculator may recompute CO2e from the gases.
 CHECK_SETS: dict[str, dict[str, float]] = {
     "AR5": {"ch4": 28.0, "n2o": 265.0, "sf6": 23500.0, "nf3": 16100.0},
     "AR6": {"ch4": 27.9, "n2o": 273.0, "sf6": 25200.0, "nf3": 17400.0},
@@ -262,7 +264,9 @@ CREATE TABLE factors (
     nace TEXT, nace_rev2 TEXT, region INTEGER, year INTEGER, unit INTEGER, value REAL NOT NULL,
     scope INTEGER, method INTEGER, topic INTEGER, gas_basis TEXT, gwp_set TEXT, gases TEXT,
     care INTEGER NOT NULL DEFAULT 0, negative TEXT, code TEXT, detail TEXT,
-    source_file INTEGER, source_table INTEGER, source_row INTEGER);
+    source_file INTEGER, source_table INTEGER, source_row INTEGER, class_set INTEGER);
+CREATE TABLE class_sets (id INTEGER PRIMARY KEY, classes TEXT NOT NULL, basis TEXT NOT NULL, factors INTEGER);
+CREATE TABLE class_links (class TEXT NOT NULL, class_set INTEGER NOT NULL, PRIMARY KEY (class, class_set)) WITHOUT ROWID;
 CREATE TABLE source_files (id INTEGER PRIMARY KEY, path TEXT NOT NULL, sha256 TEXT, bytes INTEGER, modified TEXT,
     factors INTEGER);
 CREATE TABLE price_years (
@@ -293,6 +297,7 @@ CREATE INDEX factors_src ON factors (src);
 CREATE INDEX factors_combo ON factors (combo);
 CREATE INDEX factors_nace ON factors (nace);
 CREATE INDEX factors_nace_rev2 ON factors (nace_rev2);
+CREATE INDEX factors_class_set ON factors (class_set) WHERE class_set IS NOT NULL;
 CREATE INDEX nace_correspondence_rev2 ON nace_correspondence (rev2_code);
 CREATE INDEX nace_correspondence_rev21 ON nace_correspondence (rev21_code);
 CREATE INDEX factors_method_topic ON factors (method, topic);
@@ -307,7 +312,7 @@ SELECT f.id AS id, s.value AS source, m.value AS type, t.value AS topic, f.nace 
        c.value AS category, a.value AS activity, r.value AS region, f.year AS year, f.value AS kg_per_unit,
        u.value AS unit, sc.value AS scope, f.gas_basis AS gas_basis, f.gwp_set AS gwp_set, f.care AS use_with_care,
        f.negative AS negative, NULL AS based_on, sf.path AS source_file, tb.value AS source_table,
-       f.source_row AS source_row
+       f.source_row AS source_row, cs.classes AS nace_rev2_1_classes, cs.basis AS nace_classes_basis
 FROM factors f
 JOIN combos cb ON cb.id = f.combo
 JOIN dict s ON s.kind = 'src' AND s.id = f.src
@@ -320,9 +325,11 @@ JOIN dict u ON u.kind = 'unit' AND u.id = f.unit
 JOIN dict sc ON sc.kind = 'scope' AND sc.id = f.scope
 LEFT JOIN source_files sf ON sf.id = f.source_file
 LEFT JOIN dict tb ON tb.kind = 'table' AND tb.id = f.source_table
+LEFT JOIN class_sets cs ON cs.id = f.class_set
 UNION ALL
 SELECT f.id || '@' || p.year, s.value, m.value, t.value, f.nace, f.nace_rev2, c.value, a.value, r.value, p.year, p.value,
-       u.value, sc.value, f.gas_basis, f.gwp_set, f.care, f.negative, f.id, sf.path, tb.value, f.source_row
+       u.value, sc.value, f.gas_basis, f.gwp_set, f.care, f.negative, f.id, sf.path, tb.value, f.source_row,
+       cs.classes, cs.basis
 FROM price_years p
 JOIN factors f ON f.rowid = p.factor
 JOIN combos cb ON cb.id = f.combo
@@ -335,7 +342,8 @@ JOIN dict r ON r.kind = 'region' AND r.id = f.region
 JOIN dict u ON u.kind = 'unit' AND u.id = f.unit
 JOIN dict sc ON sc.kind = 'scope' AND sc.id = f.scope
 LEFT JOIN source_files sf ON sf.id = f.source_file
-LEFT JOIN dict tb ON tb.kind = 'table' AND tb.id = f.source_table;
+LEFT JOIN dict tb ON tb.kind = 'table' AND tb.id = f.source_table
+LEFT JOIN class_sets cs ON cs.id = f.class_set;
 """
 
 
@@ -347,6 +355,7 @@ def build(
     report_kinds: dict[str, str] | None = None,
     rounding_texts: Iterable[str] = (),
     nace21: dict | None = None,
+    class_linker: Callable[..., tuple[tuple[str, ...], str] | None] | None = None,
     region_codes: dict[str, str] | None = None,
     file_facts: dict[str, dict[str, Any]] | None = None,
     origin: dict[str, Any] | None = None,
@@ -360,6 +369,8 @@ def build(
         source_gas_basis: Source id -> (gas basis, evidence), used where no row-level note records the basis.
         report_kinds: Exact "Reporting" note -> one of NEGATIVE_KINDS (from scripts/negative_values.py).
         rounding_texts: "Negative value" notes that mean rounding noise.
+        class_linker: Optional (source, category, activity, Rev. 2.1 division, topic, sector code) -> (NACE Rev. 2.1
+            classes, how the link was made) or None (scripts/nace_classes.py ClassLinker.link).
         nace21: Optional official NACE data (scripts/nace_rev2_1.py load()): {"nodes": Rev. 2.1 headings
             [(code, level, title, parent)], "rev2_nodes": the same for Rev. 2, "titles": [(code, language, title)],
             "notes": [(code, rule, includes, includes also, excludes)], "correspondence": Eurostat's table rows,
@@ -428,6 +439,24 @@ def build(
     files, tables = d.get("file") or [], d.get("table") or []
     per_file: Counter = Counter()  # factors per source file
 
+    class_sets: dict[tuple[tuple[str, ...], str], int] = {}
+    class_cache: dict[tuple, int | None] = {}
+    per_set: Counter = Counter()
+
+    def class_set(r, n21: str | None, code: str | None) -> int | None:
+        """The id of the factor's set of NACE classes, made on first use."""
+        if class_linker is None:
+            return None
+        key = (r[SRC], r[CATEGORY], r[ACTIVITY], n21, r[TOPIC])
+        if key not in class_cache:
+            hit = class_linker(d["src"][r[SRC]], d["category"][r[CATEGORY]], d["activity"][r[ACTIVITY]], n21,
+                               d["topic"][r[TOPIC]], code)
+            class_cache[key] = class_sets.setdefault(hit, len(class_sets) + 1) if hit else None
+        k = class_cache[key]
+        if k is not None:
+            per_set[k] += 1
+        return k
+
     def factor_rows():
         for i, r in enumerate(rows):
             key = (r[CATEGORY], r[ACTIVITY])
@@ -460,12 +489,19 @@ def build(
             if f_id is not None:
                 per_file[f_id] += 1
                 stats["located"] += 1
+            code = code_of.get(r[SRC], {}).get(r[ACTIVITY])
             yield (i + 1, ids[i], r[SRC], combo, n21, None if nace == NOT_MAPPED else nace, r[REGION], r[YEAR], r[UNIT], value,
                    r[SCOPE], r[METHOD], r[TOPIC], basis, gwp_set(detail, gases),
                    json.dumps(gases, separators=(",", ":")) if gases else None, care, neg,
-                   code_of.get(r[SRC], {}).get(r[ACTIVITY]), r[DETAIL] or None, f_id, t_id, row_no)
+                   code, r[DETAIL] or None, f_id, t_id, row_no, class_set(r, n21, code))
 
-    con.executemany("INSERT INTO factors VALUES (" + ",".join("?" * 23) + ")", factor_rows())
+    con.executemany("INSERT INTO factors VALUES (" + ",".join("?" * 24) + ")", factor_rows())
+    con.executemany("INSERT INTO class_sets VALUES (?, ?, ?, ?)",
+                    ((k, " ".join(classes), basis, per_set[k]) for (classes, basis), k in class_sets.items()))
+    con.executemany("INSERT INTO class_links VALUES (?, ?)",
+                    ((c, k) for (classes, _), k in class_sets.items() for c in classes))
+    stats["class_linked"] = sum(per_set.values())
+    stats["classes_with_factors"] = len({c for classes, _ in class_sets for c in classes})
     file_facts = file_facts or {}
     con.executemany("INSERT INTO source_files VALUES (?, ?, ?, ?, ?, ?)",
                     ((k, files[k], file_facts.get(files[k], {}).get("sha256"), file_facts.get(files[k], {}).get("bytes"),

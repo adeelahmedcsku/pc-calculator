@@ -93,8 +93,8 @@ All factors are embedded as versioned JSON — no external API calls, no rate li
 
 ## Factor Library (2.9 million factors)
 
-Besides the 967 built-in factors, the calculator can use any of the 2,932,878 factors of the Emission Factor
-Explorer (170 free sources: EXIOBASE 1995-2022, Open CEDA for every price year, eGRID, UK conversion factors,
+Besides the 967 built-in factors, the calculator can use any of the 2,933,628 factors of the Emission Factor
+Explorer (179 free sources: EXIOBASE 1995-2022, Open CEDA for every price year, eGRID, UK conversion factors,
 ÖKOBAUDAT, FAOSTAT and more). They live in one SQLite file, `data/factor_library/factors.sqlite`, built from the
 explorer page. Every explorer build rebuilds the library and the CSV files by type at the end, so they never fall
 behind, and then re-opens a sample of the cited source rows (`--no-downstream` skips all three; `--reuse-data`
@@ -107,6 +107,7 @@ uv run python scripts/build_factor_library.py    # only the library, from the cu
 uv run ghg library stats                          # what is in it
 uv run ghg library search "diesel" --region GB --year 2026
 uv run ghg library search "" --type spend --nace C23 --region DE --year 2022
+uv run ghg library search --nace 23.51             # factors linked to one 4-digit class (cement)
 uv run ghg library nace C23 --lang de             # a heading of the official NACE Rev. 2.1 list
 uv run ghg library show <factor id>
 uv run ghg library export-csv                     # every factor as CSV, grouped by type and topic
@@ -132,7 +133,9 @@ to it:
   (`InventoryResult.separate_results`, `removals_co2e_kg`, `avoided_co2e_kg`).
 - **NACE**: the library uses Eurostat's official NACE Rev. 2.1 list. A factor's `nace` is its Rev. 2.1 division
   (`nace_rev2` keeps the Rev. 2 one), and the library holds the whole official list: titles in 24 languages,
-  explanatory notes and the Rev. 2 → Rev. 2.1 correspondence table (`ghg library nace`).
+  explanatory notes and the Rev. 2 → Rev. 2.1 correspondence table (`ghg library nace`). `nace_classes` holds the
+  4-digit classes the source points to, for 73% of the published factors: 597 of the 651 classes have at least one
+  (`data/factor_csv/nace/nace_rev2_1_class_coverage.csv`, `../DECISIONS.md` D-014).
 - **Source rows**: every factor records the file, sheet (or table) and row its value comes from
   (`source_file`, `source_table`, `source_row`; `source_place` in words), with the file's SHA-256 in the
   `source_files` table. Results note it ("Read from …", `factor_place`), so anyone can find the number again.
@@ -232,7 +235,7 @@ uv run ghg factors "electricity" --source egrid
 ```bash
 uv run ghg gwp co2        # → 1
 uv run ghg gwp ch4        # → 28 (AR5)
-uv run ghg gwp r-410a     # → 2088
+uv run ghg gwp r-410a     # → 1924
 ```
 
 ### `ghg convert` — Convert between units
@@ -351,7 +354,7 @@ For each activity, the calculator:
 | CH4 | 28 |
 | N2O | 265 |
 | HFC-134a | 1,300 |
-| R-410A | 2,088 |
+| R-410A | 1,924 |
 | SF6 | 23,500 |
 
 Both AR5 and AR6 assessment reports are supported. AR5 is the default per current GHG Protocol guidance.

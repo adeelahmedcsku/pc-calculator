@@ -231,7 +231,8 @@ def search_factor_library(
         type: "Activity-based", "Life-cycle (LCA)", "Spend-based", "Grid intensity",
             "Intensity per value added" (the start is enough)
         topic: e.g. "Fuels (combustion)", "Electricity", "Freight transport"
-        nace: Official NACE Rev. 2.1 division ("23" or "C23") or section ("C")
+        nace: Official NACE Rev. 2.1 section ("C"), division ("23" or "C23"), group ("23.5") or class ("23.51");
+            a group or class finds the factors linked to it, so try the division when there are none
         nace_rev2: NACE Rev. 2 division or section (the version used until 2024)
         unit: Unit label, e.g. "kWh", "litres", "EUR (basic price)"
         limit: Maximum results

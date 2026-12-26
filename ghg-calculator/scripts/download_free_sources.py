@@ -137,7 +137,7 @@ def download(entry: dict, max_bytes: int, force: bool, manifest: dict) -> str:
             "license": entry.get("license"),
             "url": url,
             "final_url": resp.geturl(),
-            "file": str(dest.relative_to(ROOT)),
+            "file": dest.relative_to(ROOT).as_posix(),
             "size_bytes": size,
             "sha256": sha.hexdigest(),
             "content_type": resp.headers.get("Content-Type"),
@@ -172,7 +172,7 @@ def add_manual(catalog: list[dict], source_id: str, file: str) -> int:
     manifest[source_id] = {
         "name": entry.get("name"), "publisher": entry.get("publisher"), "license": entry.get("license"),
         "url": entry.get("landing_url") or entry.get("url"), "final_url": None,
-        "file": str(dest.relative_to(ROOT)), "size_bytes": dest.stat().st_size, "sha256": sha,
+        "file": dest.relative_to(ROOT).as_posix(), "size_bytes": dest.stat().st_size, "sha256": sha,
         "content_type": None, "downloaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "added_manually": True,
     }

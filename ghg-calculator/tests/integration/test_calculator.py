@@ -133,7 +133,7 @@ class TestScope1Mobile:
 
 class TestScope1Fugitive:
     def test_r410a_leak(self, calc):
-        """10 kg R-410A leaked = 10 × 2088 = 20,880 kg CO2e."""
+        """10 kg R-410A leaked = 10 × 1924 = 19,240 kg CO2e."""
         activity = ActivityRecord(
             scope=Scope.SCOPE_1,
             scope1_category=Scope1Category.FUGITIVE_EMISSIONS,
@@ -142,7 +142,7 @@ class TestScope1Fugitive:
             refrigerant_type="r-410a",
         )
         results = calc.calculate_single(activity)
-        assert results[0].total_co2e_kg == pytest.approx(20880, rel=0.01)
+        assert results[0].total_co2e_kg == pytest.approx(19240, rel=0.01)
 
     def test_hfc134a(self, calc):
         activity = ActivityRecord(

@@ -56,6 +56,7 @@ import outliers
 import openpyxl
 from nace_mapping import NOT_MAPPED, TOPICS, load_nace
 from nace_mapping import classify as nace_classify
+from nace_mapping import topic_for_division
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -842,22 +843,44 @@ def add_nace_versions(payload: dict) -> None:
         return
     d, rows = payload["dicts"], payload["rows"]
     assign = nace_rev2_1.assigner(n21)
+    try:
+        import nace_classes
+
+        linker = nace_classes.ClassLinker(RAW)
+    except (ImportError, FileNotFoundError) as exc:
+        print(f"  divisions not checked against the sources' own codes: {exc}")
+        linker = None
     codes: list[str] = []
     index: dict[str, int] = {}
-    cache: dict[tuple[int, int, int], int] = {}
-    moved = 0
+    cache: dict[tuple[int, int, int, int, int], tuple[int, int, int]] = {}
+    moved = corrected = 0
+
+    def index_in(values: list[str], value: str) -> int:
+        if value not in values:
+            values.append(value)
+        return values.index(value)
+
     for r in rows:
-        key = (r[1], r[2], r[3])  # NACE Rev. 2, category, activity
-        k = cache.get(key)
-        if k is None:
-            code2 = d["nace"][r[1]]
+        key = (r[0], r[1], r[2], r[3], r[11])  # source, NACE Rev. 2, category, activity, topic
+        if key not in cache:
+            code2, topic = d["nace"][r[1]], d["topic"][r[11]]
             code = NOT_MAPPED if code2 == NOT_MAPPED else (assign(code2, d["category"][r[2]], d["activity"][r[3]])
                                                            or NOT_MAPPED)
+            # The source's own sector code or category tree beats the division found by words (DECISIONS.md D-014).
+            new = linker and linker.division(d["src"][r[0]], d["category"][r[2]], d["activity"][r[3]],
+                                             None if code == NOT_MAPPED else code)
+            if new:
+                if topic == topic_for_division(code2):  # a topic that only follows from the division moves with it
+                    topic = topic_for_division(new[1])
+                code, code2 = new
             k = index.get(code)
             if k is None:
                 k = index[code] = len(codes)
                 codes.append(code)
-            cache[key] = k
+            cache[key] = (index_in(d["nace"], code2), k, index_in(d["topic"], topic))
+        r_nace, k, r_topic = cache[key]
+        corrected += r_nace != r[1]
+        r[1], r[11] = r_nace, r_topic
         if len(r) > 12:
             r[12] = k
         else:
@@ -869,7 +892,7 @@ def add_nace_versions(payload: dict) -> None:
     payload["nace21_map"] = {rev2_code: [t for t, _, _ in targets] for rev2_code, targets in n21["map"].items()}
     print(f"  NACE: {sum(len(s['divisions']) for s in payload['nace'])} Rev. 2 and "
           f"{sum(len(s['divisions']) for s in payload['nace21'])} Rev. 2.1 tree entries; {moved:,} rows change "
-          "division code between the versions")
+          f"division code between the versions; {corrected:,} rows moved to the division of their source's own code")
 
 
 def write_page(payload: dict, summary: str) -> None:

@@ -347,8 +347,28 @@ ELECTRICITY_SOURCES = {
     "jp_moe_denki_coefficient_r07", "jp_moe_denki_coefficient_r06", "jp_moe_denki_coefficient_r05",
     "jp_moe_denki_coefficient_r04", "aib_european_residual_mix_2024", "aib_european_residual_mix_2023",
     "aib_european_residual_mix_2022", "au_cer_designated_generation_2024_25", "au_cer_designated_generation_2023_24",
-    "es_miteco_calculadora_hc",
+    "es_miteco_calculadora_hc", "us_green_e_residual_mix", "sg_datagov_grid_ef_2005_2020", "sg_ema_grid_ef",
 }
+
+# Process emissions by industry (regulation annexes and national inventories): the table says which industry it is
+# about, and single words in the activity would mislead the keyword rules ("lime" the fruit, "soda ash" the drink,
+# "straw" pulping liquor, "aluminium ... PFC"). First match wins, on "category | activity" in lower case.
+PROCESS_SOURCES = {"ca_eccc_nir_annex6_ef", "eu_mrr_2018_2066", "us_ecfr_40cfr98",
+                   "ipcc_2006_gl_v3_ch2_mineral", "ipcc_2006_gl_v3_ch3_chemical", "ipcc_2006_gl_v3_ch4_metal"}
+_M = "Materials & products"
+PROCESS_RULES = [(re.compile(p), d, t) for p, d, t in [
+    (r"coal mining", "05", "Mining & extraction"),
+    (r"wastewater", "37", "Waste & water"),
+    (r"pulping liquor", "17", "Fuels (combustion)"),
+    (r"glass production|glass furnace", "23", _M),
+    (r"other process uses of carbonates|carbonate decomposition", "23", _M),
+    (r"non-energy use.*\| *(?:petrochemical|naphtha|lubricat|petroleum|ethane|propane|butane)", "19", _M),
+    (r"\| *coke production", "19", _M),
+    (r"iron and steel|ferroalloy|metals \(|metal industry", "24", _M),
+    (r"soda ash|urea", "20", _M),
+    (r"mineral products|mineral industry|lime production", "23", _M),
+    (r"chemical|caprolactam|glyox", "20", _M),
+]]
 
 
 # Container headings that name several things at once ("food, ready meals and drinks")
@@ -770,6 +790,12 @@ def classify(row: dict) -> tuple[str, str]:
         if m:
             div = f"{int(m.group(1)):02d}"
             return div, topic_for_division(div)
+
+    if src in PROCESS_SOURCES:
+        name = f"{row.get('category') or ''} | {row.get('activity') or ''}".lower()
+        for rx, div, topic in PROCESS_RULES:
+            if rx.search(name):
+                return div, topic
 
     # EXIOBASE products: exact lookup (their codes are NACE 1.1, not Rev. 2.1).
     if src.startswith("exiobase_"):

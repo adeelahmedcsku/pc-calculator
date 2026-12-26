@@ -188,8 +188,15 @@ def main() -> None:
         nace21 = nace_rev2_1.load(ROOT / "data" / "raw" / "nace_rev2_1")
     except (ImportError, FileNotFoundError) as exc:
         print(f"  NACE Rev. 2.1 not added: {exc}")
+    linker = None
+    try:
+        import nace_classes
+
+        linker = nace_classes.ClassLinker(ROOT / "data" / "raw").link
+    except (ImportError, FileNotFoundError) as exc:
+        print(f"  no links to NACE classes: {exc}")
     origin = {
-        "explorer_page": str(PAGE.relative_to(ROOT)),
+        "explorer_page": PAGE.relative_to(ROOT).as_posix(),
         "explorer_page_bytes": len(raw),
         "explorer_page_sha256": hashlib.sha256(raw).hexdigest(),
         "explorer_page_modified": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(PAGE.stat().st_mtime)),
@@ -197,14 +204,15 @@ def main() -> None:
     del raw
     facts = file_facts(payload["dicts"].get("file") or [])
     summary = build(payload, OUT, source_gas_basis=SOURCE_GAS_BASIS, report_kinds=REPORT_KINDS,
-                    rounding_texts=(nv.WHY_ROUNDING,), nace21=nace21, region_codes=region_codes(),
+                    rounding_texts=(nv.WHY_ROUNDING,), nace21=nace21, class_linker=linker,
+                    region_codes=region_codes(),
                     file_facts=facts, origin=origin)
     size = OUT.stat().st_size
     print(f"Wrote {OUT.relative_to(ROOT)}: {summary['total']:,} factors ({summary['factors']:,} published rows + "
           f"{summary['price_year_conversions']:,} Open CEDA price-year conversions), {size / 1e6:.0f} MB, "
           f"{time.time() - t0:.0f} s")
     for k, v in summary.items():
-        if k.startswith(("basis_", "negative_", "id_", "source_files")) or k in ("gases", "care", "located"):
+        if k.startswith(("basis_", "negative_", "id_", "source_files", "class")) or k in ("gases", "care", "located"):
             print(f"  {k}: {v:,}" if isinstance(v, int) else f"  {k}: {v}")
 
 

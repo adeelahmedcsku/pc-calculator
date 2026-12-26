@@ -2,769 +2,829 @@
  "data/free_sources/curated/at_uba_thg_ef_rep0948.csv": {
   "bytes": 13931,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274710621780,
+  "mtime_ns": 1794516274710621700,
   "sha256": "72aae452fb4c314b0b15620516a25b4f11933f86eeee0657e4da02b707f2ce4d"
  },
  "data/free_sources/curated/at_uba_verkehrsmittel_fzkm.csv": {
   "bytes": 9720,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368078363679,
+  "mtime_ns": 1794516368078363600,
   "sha256": "34996afb13c78726f99e38aa032069fa2587fd254f17115bba1af6c76cf048ca"
  },
  "data/free_sources/curated/be_vlaanderen_veka_ef.csv": {
   "bytes": 3383,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274710621780,
+  "mtime_ns": 1794516274710621700,
   "sha256": "e070a3cb06cfac8140012e04faaff9908b473d9c56c9aaccada60537208b9f12"
+ },
+ "data/free_sources/curated/ca_eccc_nir_annex6_ef.csv": {
+  "bytes": 13081,
+  "modified": "2026-12-26T01:06:35",
+  "mtime_ns": 1798243595755039300,
+  "sha256": "9f52305cd70ada1f320882cbbc443a6387e0f0c88616f8ba33f006c37d4ed2d2"
  },
  "data/free_sources/curated/ch_bafu_co2_ef_thg_inventar.csv": {
   "bytes": 12497,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274711621788,
+  "mtime_ns": 1794516274711621700,
   "sha256": "17112cb89036cdc0fe7745dd3866b3f6683760210487926070c1a7b25b1235ce"
  },
  "data/free_sources/curated/cn_mee_electricity_carbon_footprint_2024.csv": {
   "bytes": 2282,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368065363579,
+  "mtime_ns": 1794516368065363500,
   "sha256": "fd5f34ee0b6bc2c69f2ac4e988cbc0c27be2bad06013522146ae9300464b30ef"
  },
  "data/free_sources/curated/cn_mee_electricity_co2_ef_2023.csv": {
   "bytes": 8727,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368065363579,
+  "mtime_ns": 1794516368065363500,
   "sha256": "6d88118370f17fef6a1bafe7d0b81267811b03944edea9b86c952c25cef394fd"
  },
  "data/free_sources/curated/de_bafa_eew_co2_factors.csv": {
   "bytes": 45032,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274709621772,
+  "mtime_ns": 1794516274709621700,
   "sha256": "0e6f53e34359ceb0cccebadbaa26e6430988dad4614a31283a9171b954e299cd"
  },
  "data/free_sources/curated/de_uba_co2_ef_fossil_fuels_2022.csv": {
   "bytes": 8098,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274709621772,
+  "mtime_ns": 1794516274709621700,
   "sha256": "25a199b8ebd63e65ba07336fe755bfc827c32ca9da6a1be31ca01d542363dd3d"
  },
  "data/free_sources/curated/de_uba_strommix_cc16_2026.csv": {
   "bytes": 43295,
   "modified": "2026-11-12T21:44:33",
-  "mtime_ns": 1794516273528612125,
+  "mtime_ns": 1794516273528612100,
   "sha256": "82e7241ce2f2dd37e7aac5ccee396322561b5c018e1ebd76faf06a68353cd764"
  },
  "data/free_sources/curated/de_uba_tremod_freight_2024.csv": {
   "bytes": 2561,
   "modified": "2026-11-12T21:44:33",
-  "mtime_ns": 1794516273529612133,
+  "mtime_ns": 1794516273529612100,
   "sha256": "df9ae812564458df3f71f25d99ddcfd1258777d63b146a8a635cd4b7b28e8a3e"
  },
  "data/free_sources/curated/de_uba_tremod_passenger_2024.csv": {
   "bytes": 5268,
   "modified": "2026-11-12T21:44:33",
-  "mtime_ns": 1794516273529612133,
+  "mtime_ns": 1794516273529612100,
   "sha256": "785da314a07fa405a9bf69ac13dbce20b7fc5b5f40e37a3d658d346a0525338a"
  },
  "data/free_sources/curated/dk_ens_standardfaktorer_2025.csv": {
   "bytes": 4979,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274710621780,
+  "mtime_ns": 1794516274710621700,
   "sha256": "c5c77d4a26cfc65407fa2d56af3c5b3ad86664b53713f0c58552757574d8b70e"
+ },
+ "data/free_sources/curated/eu_mrr_2018_2066.csv": {
+  "bytes": 10744,
+  "modified": "2026-12-26T01:06:35",
+  "mtime_ns": 1798243595756543800,
+  "sha256": "2a522e2c2cf1d6b3c7286f7e519abd844115522d02483d3757ae0167acd161c3"
  },
  "data/free_sources/curated/hk_carbon_audit_guidelines_buildings_2026.csv": {
   "bytes": 7980,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368068363602,
+  "mtime_ns": 1794516368068363600,
   "sha256": "7a0628843c2991dc0d9c2ebfc361a4b6559ae7d87e37fcb8c74b6587775afc12"
+ },
+ "data/free_sources/curated/ie_seai_conversion_factors.csv": {
+  "bytes": 84176,
+  "modified": "2026-12-26T01:31:33",
+  "mtime_ns": 1798245093139556000,
+  "sha256": "619e6d1dd8091a9aa981aad31d3ff8f42f6c64804dd0f670aab9e8f460c62359"
  },
  "data/free_sources/curated/in_cea_co2_baseline_v22_guide.csv": {
   "bytes": 6427,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368066363586,
+  "mtime_ns": 1794516368066363500,
   "sha256": "a2ddcaf8f53c6bc723021ef17ac6c2c2ca180e6bb8197e88d2f051a6a9aa79ae"
  },
  "data/free_sources/curated/ipcc_2006_gl_v2_ch2_stationary.csv": {
   "bytes": 13656,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274711621788,
+  "mtime_ns": 1794516274711621700,
   "sha256": "4c725c2d7fb60adef894533b52e9bb60592338a1e138ac6e77b8e519245e3f0a"
+ },
+ "data/free_sources/curated/ipcc_2006_gl_v3_ch2_mineral.csv": {
+  "bytes": 8327,
+  "modified": "2026-12-26T01:33:43",
+  "mtime_ns": 1798245223697736300,
+  "sha256": "197f3ef4916d4720c9dc5ae948290d6dbf866490e75633e62d2286f37cea33fd"
+ },
+ "data/free_sources/curated/ipcc_2006_gl_v3_ch3_chemical.csv": {
+  "bytes": 26302,
+  "modified": "2026-12-26T01:33:43",
+  "mtime_ns": 1798245223746363900,
+  "sha256": "2bf03481dfb77682e121c97f37327943b7f88520b7c0fcceabad10dbd7b1e5e6"
+ },
+ "data/free_sources/curated/ipcc_2006_gl_v3_ch4_metal.csv": {
+  "bytes": 12953,
+  "modified": "2026-12-26T01:33:43",
+  "mtime_ns": 1798245223791960100,
+  "sha256": "6d2140ae589d2adb22cb755e2b9323a7babc5214fb649ddec2b5df97d01bc4da"
  },
  "data/free_sources/curated/it_ispra_settore_elettrico_2026.csv": {
   "bytes": 15297,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368077363671,
+  "mtime_ns": 1794516368077363600,
   "sha256": "37839436b172b5b077fece73781bb6d9ebe6dbab1161993e0407f51072592eea"
  },
  "data/free_sources/curated/jp_moe_santei_ichiran.csv": {
   "bytes": 8089,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368078363679,
+  "mtime_ns": 1794516368078363600,
   "sha256": "91ad05bc41c43a6bfdc75243b79979e3c78dcaa554e07ff3160af087c6ff4df3"
  },
  "data/free_sources/curated/mx_semarnat_fesen_2025.csv": {
   "bytes": 337,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368065363579,
+  "mtime_ns": 1794516368065363500,
   "sha256": "3e948342c274eda1d4f97e5d3a417e53229f1b47a2d45737c670fce945250b5c"
  },
  "data/free_sources/curated/my_st_grid_ef_2022_2024.csv": {
   "bytes": 2436,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368065363579,
+  "mtime_ns": 1794516368065363500,
   "sha256": "bf43c391600d25be0c83ea0efd88e74d6049e6cf7fa0b5547b807ba75793242a"
  },
  "data/free_sources/curated/nl_rvo_energiedragerlijst_2026.csv": {
   "bytes": 13220,
   "modified": "2026-11-12T21:44:34",
-  "mtime_ns": 1794516274710621780,
+  "mtime_ns": 1794516274710621700,
   "sha256": "104c1f89272fdab29f8be5c6a5917e0407d3ff9697bbfc408c3f711f4680921f"
+ },
+ "data/free_sources/curated/sg_datagov_grid_ef_2005_2020.csv": {
+  "bytes": 3833,
+  "modified": "2026-12-26T01:06:35",
+  "mtime_ns": 1798243595760576300,
+  "sha256": "27244a6de6a79fd7cb354123ac7d18d40c5904cda522bc56df5423830619980d"
+ },
+ "data/free_sources/curated/sg_ema_grid_ef.csv": {
+  "bytes": 1533,
+  "modified": "2026-12-26T01:30:43",
+  "mtime_ns": 1798245043711595100,
+  "sha256": "13b9632fa971234e716abfe8ef8e1a583c5eadb12a2471c86924818221bd4798"
  },
  "data/free_sources/curated/tr_menr_electricity_ef_2023.csv": {
   "bytes": 5334,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368065363579,
+  "mtime_ns": 1794516368065363500,
   "sha256": "3a5e5962898358ae443945761a8a4c5a216a146ef6f66038662cf6d7384356df"
  },
  "data/free_sources/curated/tw_moenv_ghg_emission_factors.csv": {
   "bytes": 15179,
   "modified": "2026-11-12T21:46:08",
-  "mtime_ns": 1794516368067363594,
+  "mtime_ns": 1794516368067363500,
   "sha256": "896659e324a304ddeb0534d148063deabd5d6708674af13341bc021596cb9aed"
+ },
+ "data/free_sources/curated/us_ecfr_40cfr98.csv": {
+  "bytes": 12001,
+  "modified": "2026-12-26T01:06:35",
+  "mtime_ns": 1798243595758058700,
+  "sha256": "172db18858440810d5905f9e437763c1072aebfdc8b3250ac6072912195d0324"
+ },
+ "data/free_sources/curated/us_green_e_residual_mix.csv": {
+  "bytes": 81064,
+  "modified": "2026-12-26T01:06:35",
+  "mtime_ns": 1798243595760576300,
+  "sha256": "8ea759331ab274f96b862d75978af48d0805ca856b67f3244f9a436802c262f2"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_1995.csv": {
   "bytes": 2751198,
   "modified": "2026-12-06T18:51:32",
-  "mtime_ns": 1796579492469276374,
+  "mtime_ns": 1796579492469276300,
   "sha256": "2a090d0e90bb86b8b3317ececc06b358b5ecc810a2c8d2d1cab5c7d6c5e2dae7"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_1996.csv": {
   "bytes": 2744502,
   "modified": "2026-12-06T18:50:45",
-  "mtime_ns": 1796579445472450508,
+  "mtime_ns": 1796579445472450500,
   "sha256": "9588feb4845a21dac6f0732727558215b3e26ba4ea09aa0d59418b458f1ac87e"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_1997.csv": {
   "bytes": 2745332,
   "modified": "2026-12-06T18:47:57",
-  "mtime_ns": 1796579277197079363,
+  "mtime_ns": 1796579277197079300,
   "sha256": "63615ab2e1e875e9fd8d21c179bab3faa28ae97894ae9a2bf4d65ad37630550d"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_1998.csv": {
   "bytes": 2745481,
   "modified": "2026-12-06T18:47:38",
-  "mtime_ns": 1796579258805148686,
+  "mtime_ns": 1796579258805148600,
   "sha256": "0099cd6f58b2ae78ebd6b36fe07470ff2ad2c5a899348285beb553f84d176db0"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_1999.csv": {
   "bytes": 2744262,
   "modified": "2026-12-06T18:43:20",
-  "mtime_ns": 1796579000015140694,
+  "mtime_ns": 1796579000015140600,
   "sha256": "8f7895b63ccdce668ac9468ab7e1e6afc76efd9de1f5bc6b6f0310f57253205c"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2000.csv": {
   "bytes": 2746170,
   "modified": "2026-12-06T18:43:01",
-  "mtime_ns": 1796578981631212591,
+  "mtime_ns": 1796578981631212500,
   "sha256": "eb4eedcafb1430121df7b1b4488c5059343d98c212a4c8435c17959d115d8718"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2001.csv": {
   "bytes": 2749134,
   "modified": "2026-12-06T18:42:13",
-  "mtime_ns": 1796578933365402461,
+  "mtime_ns": 1796578933365402400,
   "sha256": "7c26f4f58e9856893203f8569b5c69d8463d8ce02b758f4dae7b9cd432690eaa"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2002.csv": {
   "bytes": 2748620,
   "modified": "2026-12-06T18:35:24",
-  "mtime_ns": 1796578524588099895,
+  "mtime_ns": 1796578524588099800,
   "sha256": "a1e8d7b53aa5e9e3b9b1b371acc0f77eeadb915cbc2a0d921bfbcd326e434fa5"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2003.csv": {
   "bytes": 2746314,
   "modified": "2026-12-06T18:33:36",
-  "mtime_ns": 1796578416461587611,
+  "mtime_ns": 1796578416461587600,
   "sha256": "91297607b50c2e7a6129f1b43c9e9eb0f4d3b647248ab7fee7d7f79bf9f3c70b"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2004.csv": {
   "bytes": 2749786,
   "modified": "2026-12-06T18:28:16",
-  "mtime_ns": 1796578096752192078,
+  "mtime_ns": 1796578096752192000,
   "sha256": "b7251f0bf26e28f0184fec5aeae295c2c3ffd85887c56f0241a415447907313d"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2005.csv": {
   "bytes": 2748327,
   "modified": "2026-12-06T18:27:57",
-  "mtime_ns": 1796578077508298966,
+  "mtime_ns": 1796578077508298900,
   "sha256": "ee13711a692a495191c334d3c73ed367beb587dddc973e7bd7e47896846234ed"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2006.csv": {
   "bytes": 2749514,
   "modified": "2026-12-06T18:27:38",
-  "mtime_ns": 1796578058769404454,
+  "mtime_ns": 1796578058769404400,
   "sha256": "0d6803a1b284a771e4a73d8140ff1215347ae669fb42f00b61b2d3faff035410"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2007.csv": {
   "bytes": 2751500,
   "modified": "2026-12-06T18:18:49",
-  "mtime_ns": 1796577529997817948,
+  "mtime_ns": 1796577529997817900,
   "sha256": "05e699c9adc70c279d93eff1d0f86fe71f274d8fa55e10080d5d17e0e00bdc5b"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2008.csv": {
   "bytes": 2750144,
   "modified": "2026-12-06T18:18:01",
-  "mtime_ns": 1796577481492201105,
+  "mtime_ns": 1796577481492201100,
   "sha256": "bf6960788171716b675da7d87c3a11e087f34b2a155069698200b3331646ff16"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2009.csv": {
   "bytes": 2749077,
   "modified": "2026-12-06T18:12:12",
-  "mtime_ns": 1796577132724341983,
+  "mtime_ns": 1796577132724341900,
   "sha256": "5f52f81288096ffde6c212079367bed3f36d0fcd3c670f2d328b5f74d50a35bf"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2010.csv": {
   "bytes": 2749660,
   "modified": "2026-12-06T18:11:53",
-  "mtime_ns": 1796577113041011237,
+  "mtime_ns": 1796577113041011200,
   "sha256": "d165e5fa091744b1593e9bbf89fc136fbd0e91d9f949a332741c9ece48fefde1"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2011.csv": {
   "bytes": 2750335,
   "modified": "2026-12-06T18:11:34",
-  "mtime_ns": 1796577094160630119,
+  "mtime_ns": 1796577094160630100,
   "sha256": "c0f9e3b252e171abcd7c89ddc274209f7c57ffdfa9d299720df3574950d34c93"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2012.csv": {
   "bytes": 2749551,
   "modified": "2026-12-06T18:02:45",
-  "mtime_ns": 1796576565203628798,
+  "mtime_ns": 1796576565203628700,
   "sha256": "f02b8093c2405c38c437fd0a560ac31a2abd9f9c5fc8e951560860cb328641c0"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2013.csv": {
   "bytes": 2749791,
   "modified": "2026-12-06T18:00:56",
-  "mtime_ns": 1796576456660638179,
+  "mtime_ns": 1796576456660638100,
   "sha256": "2a4570d28b49bd6c455c0b1063bb4a288c6b1fa5c15cef40993cd295661ab0d1"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2014.csv": {
   "bytes": 2751727,
   "modified": "2026-12-06T18:52:16",
-  "mtime_ns": 1796579536026115478,
+  "mtime_ns": 1796579536026115400,
   "sha256": "c09c501da9c9b60d84d7cbafcd13d6a3da60d49dabc1787355e5af1e241af53c"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2015.csv": {
   "bytes": 2750717,
   "modified": "2026-12-06T17:38:52",
-  "mtime_ns": 1796575132399052499,
+  "mtime_ns": 1796575132399052400,
   "sha256": "d3cf182f73314d357ec0417d6d66575e5391a52c36b1a47c057afdff664772e1"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2016.csv": {
   "bytes": 2750028,
   "modified": "2026-12-06T17:27:02",
-  "mtime_ns": 1796574422299169570,
+  "mtime_ns": 1796574422299169500,
   "sha256": "be069627d4d172dad6a5dc268ac5760b3d8fc11a9d38f4f72066e24b40236efb"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2017.csv": {
   "bytes": 2749937,
   "modified": "2026-12-06T17:23:11",
-  "mtime_ns": 1796574191074142458,
+  "mtime_ns": 1796574191074142400,
   "sha256": "284dd5be6acaa80d8159b768c54bbfb890ad8452b507be98af36386e93688b6e"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2018.csv": {
   "bytes": 2750262,
   "modified": "2026-12-06T17:10:20",
-  "mtime_ns": 1796573420192427010,
+  "mtime_ns": 1796573420192427000,
   "sha256": "7d586583627bc795c72134f538a167f7536e5ad59cc2d14cf7c6edeb220b0efd"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2019.csv": {
   "bytes": 2750548,
   "modified": "2026-12-06T17:09:29",
-  "mtime_ns": 1796573369253643253,
+  "mtime_ns": 1796573369253643200,
   "sha256": "c76d32099474572dd6c06d13eef49ee9c1b7c6afc778a03e2c6b69806612af5a"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2020.csv": {
   "bytes": 2750142,
   "modified": "2026-12-06T16:55:07",
-  "mtime_ns": 1796572507393815542,
+  "mtime_ns": 1796572507393815500,
   "sha256": "c1c76302b89b9fca42292fa4aac08318fbb245bff4412c67b8b4aee7e635d8b4"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2021.csv": {
   "bytes": 2751163,
   "modified": "2026-12-06T16:54:44",
-  "mtime_ns": 1796572484203719525,
+  "mtime_ns": 1796572484203719500,
   "sha256": "86b2dbefedf4fafa656d9eea52f800ae3d1f8dca3e83a6696cb8357e5b59226c"
  },
  "data/free_sources/derived/exiobase_3_8_2_ixi_2022.csv": {
   "bytes": 2751251,
   "modified": "2026-12-06T16:35:22",
-  "mtime_ns": 1796571322771931916,
+  "mtime_ns": 1796571322771931900,
   "sha256": "3534a5207ef4bcb0eaf0884977c6ea0c184d9628474e875450c8794168a84063"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_1995.csv": {
   "bytes": 3285260,
   "modified": "2026-12-06T18:08:48",
-  "mtime_ns": 1796576928017631459,
+  "mtime_ns": 1796576928017631400,
   "sha256": "ce171bf1f4d77fa4e62dba77106fed39f34922b9a8184b5ed3d18442196f240e"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_1996.csv": {
   "bytes": 3279816,
   "modified": "2026-12-06T18:06:26",
-  "mtime_ns": 1796576786452403679,
+  "mtime_ns": 1796576786452403600,
   "sha256": "a4daa969a4377ac06ed9c24e235ab5022d07e425b86d7e078cb33926f25825cc"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_1997.csv": {
   "bytes": 3279025,
   "modified": "2026-12-06T18:00:32",
-  "mtime_ns": 1796576432363495138,
+  "mtime_ns": 1796576432363495100,
   "sha256": "df92fbd4bbf41dbfbf4bee9abd717c37a2d8cf723dc990a9de30e813cc0a7fd5"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_1998.csv": {
   "bytes": 3278033,
   "modified": "2026-12-06T17:54:08",
-  "mtime_ns": 1796576048562914883,
+  "mtime_ns": 1796576048562914800,
   "sha256": "81a5c1f5b1e0a5c4710810e4e856e72aa5f902ea6ad252521d8247a811f77177"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_1999.csv": {
   "bytes": 3277488,
   "modified": "2026-12-06T17:46:43",
-  "mtime_ns": 1796575603533365842,
+  "mtime_ns": 1796575603533365800,
   "sha256": "23e7f1c8002fd690f765010044d6de53fa59e18bc546cfc946ecbf4c49a18201"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2000.csv": {
   "bytes": 3278456,
   "modified": "2026-12-06T17:42:17",
-  "mtime_ns": 1796575337743847977,
+  "mtime_ns": 1796575337743847900,
   "sha256": "f4449f72938bd007442a97774598369e8fd0bd2daf6c9d4821598e6a0a0db368"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2001.csv": {
   "bytes": 3278076,
   "modified": "2026-12-06T17:40:51",
-  "mtime_ns": 1796575251657180725,
+  "mtime_ns": 1796575251657180700,
   "sha256": "bc5016072fda14af33eddee6ee605d24f9c396b6f06e6c6079c55e18ec42e247"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2002.csv": {
   "bytes": 3275284,
   "modified": "2026-12-06T17:32:55",
-  "mtime_ns": 1796574775918716308,
+  "mtime_ns": 1796574775918716300,
   "sha256": "8c52c2269e3ed487b17644b051b4ac386bf66e747e1d128e97970958e4aa1ae9"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2003.csv": {
   "bytes": 3272596,
   "modified": "2026-12-06T17:29:25",
-  "mtime_ns": 1796574565695215918,
+  "mtime_ns": 1796574565695215900,
   "sha256": "c0a67690f355cb9cdb03af28a90f741dc9a7a9d0be13f775247fe6bfeca8d714"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2004.csv": {
   "bytes": 3270440,
   "modified": "2026-12-06T17:28:56",
-  "mtime_ns": 1796574536343252816,
+  "mtime_ns": 1796574536343252800,
   "sha256": "b1939af5b2f58e0250ecad28e669e018b215b3fb983af3c5144c8852ca6ca264"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2005.csv": {
   "bytes": 3265065,
   "modified": "2026-12-06T17:17:55",
-  "mtime_ns": 1796573875879571052,
+  "mtime_ns": 1796573875879571000,
   "sha256": "e4e79888d321adfc67c1f71a8ae578d59f7632cc6aa8d559318945b20bd390ed"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2006.csv": {
   "bytes": 3268008,
   "modified": "2026-12-06T17:14:58",
-  "mtime_ns": 1796573698296746663,
+  "mtime_ns": 1796573698296746600,
   "sha256": "45796d5944add2e67ac54d69a55dc97e6f7b39de58eed172591fba58e0745d88"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2007.csv": {
   "bytes": 3254454,
   "modified": "2026-12-06T17:14:27",
-  "mtime_ns": 1796573667419565339,
+  "mtime_ns": 1796573667419565300,
   "sha256": "7c870ef4acbb1ad29144edcbc052ffc49b70e819ecaaa85a2213b30af701d199"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2008.csv": {
   "bytes": 3280381,
   "modified": "2026-12-06T17:01:58",
-  "mtime_ns": 1796572918418396796,
+  "mtime_ns": 1796572918418396700,
   "sha256": "46dfbd5b22f1281d295acb7bf7e70f415096698fbbf89d07279906545b1db269"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2009.csv": {
   "bytes": 3280279,
   "modified": "2026-12-06T17:00:59",
-  "mtime_ns": 1796572859139503136,
+  "mtime_ns": 1796572859139503100,
   "sha256": "657e3e15dbdbc276536abb1208a11358eb6dda5cacc7af18b9aab2882e73060c"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2010.csv": {
   "bytes": 3284567,
   "modified": "2026-12-06T16:59:29",
-  "mtime_ns": 1796572769510901215,
+  "mtime_ns": 1796572769510901200,
   "sha256": "88cb982dbd45f4ae94c1bd0a19515287fa460604fe9fdcb947076e918abff9f0"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2011.csv": {
   "bytes": 3287283,
   "modified": "2026-12-06T16:48:00",
-  "mtime_ns": 1796572080706050271,
+  "mtime_ns": 1796572080706050200,
   "sha256": "6f18a2e196b2e779071606d8411ef333467d14ec0d7cc4e4bd49980c54cf053e"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2012.csv": {
   "bytes": 3287271,
   "modified": "2026-12-06T16:46:32",
-  "mtime_ns": 1796571992381685376,
+  "mtime_ns": 1796571992381685300,
   "sha256": "3df3b877ea5c12fbe3b5ab225a458fe9408a01f05ab5ba13cb6b12345bd2d0cc"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2013.csv": {
   "bytes": 3287886,
   "modified": "2026-12-06T16:44:34",
-  "mtime_ns": 1796571874302197963,
+  "mtime_ns": 1796571874302197900,
   "sha256": "7788fc269c3ee1379e812ec817005e8962036592f3ce68ad1c73b7134f49ab03"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2014.csv": {
   "bytes": 3288015,
   "modified": "2026-12-06T16:35:03",
-  "mtime_ns": 1796571303199851997,
+  "mtime_ns": 1796571303199851900,
   "sha256": "19b76dca948037f22b6c9e137c0d0be2b1d8dee4ca980b718466d9dd169c6fd6"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2015.csv": {
   "bytes": 3288533,
   "modified": "2026-12-06T16:33:31",
-  "mtime_ns": 1796571211023476298,
+  "mtime_ns": 1796571211023476200,
   "sha256": "72ec23ce9d0ce52202b5e602be9f4ec74016edb1a531805c1ef62827edf044ca"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2016.csv": {
   "bytes": 3288396,
   "modified": "2026-12-06T16:30:02",
-  "mtime_ns": 1796571002544631722,
+  "mtime_ns": 1796571002544631700,
   "sha256": "c934a3716e48a9c231f0cf227c8a50fe8185ffd6d25b636df3ff1459ad26c97e"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2017.csv": {
   "bytes": 3288386,
   "modified": "2026-12-06T16:22:32",
-  "mtime_ns": 1796570552386849055,
+  "mtime_ns": 1796570552386849000,
   "sha256": "23cbb6905195d47d7ec26113c9df6d832f3ace159fc27ed7269a3431369bb2d1"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2018.csv": {
   "bytes": 3288879,
   "modified": "2026-12-06T16:21:31",
-  "mtime_ns": 1796570491832615996,
+  "mtime_ns": 1796570491832615900,
   "sha256": "3cb4ed2a299064a951d843ed6ac54dc0cbaf750814efa9db497d45cae39f1985"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2019.csv": {
   "bytes": 3289642,
   "modified": "2026-12-06T16:19:30",
-  "mtime_ns": 1796570370994157976,
+  "mtime_ns": 1796570370994157900,
   "sha256": "a54a74b76cc02d527598cac080bcd54fce135ba7593fb356a4ea3ffdae814d77"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2020.csv": {
   "bytes": 3288862,
   "modified": "2026-12-06T16:14:58",
-  "mtime_ns": 1796570098119170702,
+  "mtime_ns": 1796570098119170700,
   "sha256": "1a33d3ab1e6a5819613349948c3a3b152a6983221c4b9a9e2bd2969af5039add"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2021.csv": {
   "bytes": 3290445,
   "modified": "2026-12-06T16:14:24",
-  "mtime_ns": 1796570064956056556,
+  "mtime_ns": 1796570064956056500,
   "sha256": "ad3ba9548b471be249b5ee5947009218cfabe7ba0de3e64c14207063a869e0b5"
  },
  "data/free_sources/derived/exiobase_3_8_2_pxp_2022.csv": {
   "bytes": 3290587,
   "modified": "2026-12-06T13:42:48",
-  "mtime_ns": 1796560968062733508,
+  "mtime_ns": 1796560968062733500,
   "sha256": "26a98bb4205c2082fc7191d880c5816758e17defb93ebda8402aae688eae7562"
  },
  "data/free_sources/derived/openio_canada_v2_1_2016.csv": {
   "bytes": 1309867,
   "modified": "2026-12-06T21:45:02",
-  "mtime_ns": 1796589902727747877,
+  "mtime_ns": 1796589902727747800,
   "sha256": "7641aa52dc56c311b3db3b68e0f3ae4bf5d9a83665b5e671e1389b1dc800da6d"
  },
  "data/free_sources/derived/openio_canada_v2_1_2017.csv": {
   "bytes": 1310439,
   "modified": "2026-12-06T21:45:23",
-  "mtime_ns": 1796589923564863966,
+  "mtime_ns": 1796589923564863900,
   "sha256": "00252c7cd8c444c190626480b9a25746512c0493f14a58c71d235f9537f195fb"
  },
  "data/raw/agribalyse_3_2_etapes/agribalyse_detail_par_etape.csv": {
   "bytes": 5346324,
   "modified": "2026-12-06T11:14:08",
-  "mtime_ns": 1796552048564448593,
+  "mtime_ns": 1796552048564448500,
   "sha256": "d8395d470ef6230706db93c26770b3a701081ced66c245797fae8097e541fd93"
  },
  "data/raw/agribalyse_3_2_synthese/agribalyse_synthese.csv": {
   "bytes": 1170508,
   "modified": "2026-11-12T20:48:01",
-  "mtime_ns": 1794512881431491960,
+  "mtime_ns": 1794512881431491900,
   "sha256": "0c85fdf1a257e27e7ea771789a2b973b8c2fe946aa2bc43a1fcc906c2f565cc4"
  },
  "data/raw/aib_european_residual_mix_2022/2022_Residual_mix_calculation_results_Tables.xlsx": {
   "bytes": 67758,
   "modified": "2026-12-06T17:04:00",
-  "mtime_ns": 1796573040664186873,
+  "mtime_ns": 1796573040664186800,
   "sha256": "c46bcaa4e3ad5ab2bb921a8cc69e58a8e2203a1d514bce6f107a9ba04ee9f835"
  },
  "data/raw/aib_european_residual_mix_2023/RM_calculation_results.xlsx": {
   "bytes": 72179,
   "modified": "2026-12-06T17:03:58",
-  "mtime_ns": 1796573038964314898,
+  "mtime_ns": 1796573038964314800,
   "sha256": "aafba506afcc4ab33f04a556330b60beb54223ed8b18e2438b8bd0f13b1bcafe"
  },
  "data/raw/aib_european_residual_mix_2024/2024_Final__Residual_mix_calculation_results_30052025.xlsx": {
   "bytes": 88928,
   "modified": "2026-12-06T17:03:57",
-  "mtime_ns": 1796573037319388659,
+  "mtime_ns": 1796573037319388600,
   "sha256": "e7c828b5d947a28c4e96e8b6828d70aaeae3145683d0d1cab51dff8de52c697d"
  },
  "data/raw/aib_european_residual_mix_2025/2025_Final__Residual_mix_calculation_results_25052026.xlsx": {
   "bytes": 79337,
   "modified": "2026-11-12T20:46:36",
-  "mtime_ns": 1794512796323570202,
+  "mtime_ns": 1794512796323570200,
   "sha256": "0933ebb4c348442a238ef7174fcb968516bf1ce7f4e94b0b8548149528fe20f2"
  },
  "data/raw/au_cer_designated_generation_2023_24/greenhouse-and-energy-information-designated-generation-facility-2023-24": {
   "bytes": 97101,
   "modified": "2026-12-06T17:04:08",
-  "mtime_ns": 1796573048755738919,
+  "mtime_ns": 1796573048755738900,
   "sha256": "43e3a18b6711cd841ec44e7091f02b40852be2bc58fe4b6bd5c904d7b4e24f71"
  },
  "data/raw/au_cer_designated_generation_2024_25/greenhouse-and-energy-information-designated-generation-facility-2024-25": {
   "bytes": 89570,
   "modified": "2026-12-06T17:04:07",
-  "mtime_ns": 1796573047109372931,
+  "mtime_ns": 1796573047109372900,
   "sha256": "44c23444cb5474336d6fd24f35138d83cb13a23589bde7c970597d749a4a9d32"
  },
  "data/raw/au_dcceew_nga_factors/national-greenhouse-accounts-factors-2026.xlsx": {
   "bytes": 120727,
   "modified": "2026-12-06T16:51:00",
-  "mtime_ns": 1796572260821795017,
+  "mtime_ns": 1796572260821795000,
   "sha256": "f61bf751e72c9cdcf15a00599984f071f1cfea8fd3b2c95e7a0326b12b0f0665"
  },
  "data/raw/au_dcceew_nga_factors_2023/national-greenhouse-account-factors-2023.xlsx": {
   "bytes": 86295,
   "modified": "2026-12-06T22:00:07",
-  "mtime_ns": 1796590807791582063,
+  "mtime_ns": 1796590807791582000,
   "sha256": "329fe93c94174ee48564590470e696fce0467f7bff5e049b4ee8b8cca702c752"
  },
  "data/raw/au_dcceew_nga_factors_2024/national-greenhouse-account-factors-2024.xlsx": {
   "bytes": 96566,
   "modified": "2026-12-06T22:00:02",
-  "mtime_ns": 1796590802479587706,
+  "mtime_ns": 1796590802479587700,
   "sha256": "ff029695206c55ec60bd1e94fef6c59629bea4010268dce19258578bedb52fc7"
  },
  "data/raw/au_dcceew_nga_factors_2025/national-greenhouse-account-factors-2025.xlsx": {
   "bytes": 95440,
   "modified": "2026-12-06T21:59:54",
-  "mtime_ns": 1796590794757596342,
+  "mtime_ns": 1796590794757596300,
   "sha256": "8dd0386a1a5a275d0f8c19e1de9e6d788d2ca3edcdb2108b24644ffafb1f6914"
  },
  "data/raw/boavizta_footprint_data/boavizta-data-us.csv": {
   "bytes": 375704,
   "modified": "2026-12-06T16:37:00",
-  "mtime_ns": 1796571420136330142,
+  "mtime_ns": 1796571420136330100,
   "sha256": "eaeb19cc36308c8759deeea496d270d9d6ed0e46c3f113099844c3f9bf6cca9c"
  },
  "data/raw/boverket_klimatdatabas/boverkets-climate-database-version-02.07.000-en-gb.xlsx": {
   "bytes": 115448,
   "modified": "2026-12-06T16:36:55",
-  "mtime_ns": 1796571415640311731,
+  "mtime_ns": 1796571415640311700,
   "sha256": "ce7391afcc0f8652893eca40a2e19777c0f4387f81abf71e904000fd7ecefb64"
  },
  "data/raw/ca_eccc_nir_annex6_ef/EN_Annex6_Emission_Factors_Tables.xlsx": {
   "bytes": 953601,
   "modified": "2026-11-12T20:46:42",
-  "mtime_ns": 1794512802145563852,
+  "mtime_ns": 1794512802145563800,
   "sha256": "e7cacbfb24d95a43816fce4f008068e99917c03cda9b2f53cfa6ca405251adf9"
  },
  "data/raw/ca_eccc_nir_annex7_electricity/EN_Annex7_Electricity_Intensity.xlsx": {
   "bytes": 681111,
   "modified": "2026-11-12T20:46:46",
-  "mtime_ns": 1794512806746558942,
+  "mtime_ns": 1794512806746558900,
   "sha256": "206ebf72ed44a6dad2f986b553345ee432c2fd4f0cdeba0cbede814b202d87bd"
  },
  "data/raw/ca_nrcan_fuel_consumption_ratings/my1995-2014-fuel-consumption-ratings-5-cycle.csv": {
   "bytes": 1432995,
   "modified": "2026-12-06T21:58:52",
-  "mtime_ns": 1796590732087686359,
+  "mtime_ns": 1796590732087686300,
   "sha256": "a99334ab5e08f32ad8cb5c378eb6a9620b7a202853259f89ffa655dcf11e0f5a"
  },
  "data/raw/ca_nrcan_fuel_consumption_ratings/my2012-2026-plug-in-hybrid-electric-vehicles.csv": {
   "bytes": 53663,
   "modified": "2026-12-06T21:59:10",
-  "mtime_ns": 1796590750802655634,
+  "mtime_ns": 1796590750802655600,
   "sha256": "4093cb5edad631210d7957a84967566b6b1196decdfbbdc0c345dea9a78c5c8a"
  },
  "data/raw/ca_nrcan_fuel_consumption_ratings/my2015-2024-fuel-consumption-ratings.csv": {
   "bytes": 827253,
   "modified": "2026-12-06T21:58:56",
-  "mtime_ns": 1796590736078679522,
+  "mtime_ns": 1796590736078679500,
   "sha256": "adb157dccde5d954d34b8a068f9dd604ad28b0050d2bb3ba17d26678761d2cb7"
  },
  "data/raw/ca_nrcan_fuel_consumption_ratings/my2025-fuel-consumption-ratings.csv": {
   "bytes": 60700,
   "modified": "2026-12-06T21:58:59",
-  "mtime_ns": 1796590739537673723,
+  "mtime_ns": 1796590739537673700,
   "sha256": "46088cd4853987ef7a684f0b0af86e93e83dfaa378607a4750958c996248639c"
  },
  "data/raw/ca_nrcan_fuel_consumption_ratings/my2026-fuel-consumption-ratings.csv": {
   "bytes": 53702,
   "modified": "2026-12-06T21:59:03",
-  "mtime_ns": 1796590743937666512,
+  "mtime_ns": 1796590743937666500,
   "sha256": "88144b951172df0251b4049ea560ed30c765f418298ed459484f3b906f661991"
  },
  "data/raw/ca_statcan_ghg_intensity_by_industry/38100098-eng.zip": {
   "bytes": 51626,
   "modified": "2026-12-06T21:59:19",
-  "mtime_ns": 1796590759965641811,
+  "mtime_ns": 1796590759965641800,
   "sha256": "91c0d506c27145bd898a615e74d0721a04ce9276d15a46af9a9afb43aeaea628"
  },
  "data/raw/carbon_catalogue/PublicTablesForCarbonCatalogueDataDescriptor_v30Oct2021.xlsx": {
   "bytes": 277162,
   "modified": "2026-12-06T16:36:58",
-  "mtime_ns": 1796571418280322542,
+  "mtime_ns": 1796571418280322500,
   "sha256": "8afd88896bab4a16b5b681e91814ada222a97cd2ef4dfd70ebbb9e39711e071a"
  },
  "data/raw/chsb_hotel_index_2026/CHSB_2026.xlsx": {
   "bytes": 1053861,
   "modified": "2026-11-12T20:48:03",
-  "mtime_ns": 1794512883391490508,
+  "mtime_ns": 1794512883391490500,
   "sha256": "ae6e1b07299bb2fe459982678ea5dbde28410b25bd31b16f696961567fa60494"
  },
  "data/raw/climate_trace/power.zip": {
   "bytes": 26525723,
   "modified": "2026-11-12T20:48:06",
-  "mtime_ns": 1794512886018488584,
+  "mtime_ns": 1794512886018488500,
   "sha256": "b943ede1924633740775abfaeb24617a48039ff5f68eb34020cb07e9ac01305d"
  },
  "data/raw/climate_trace_fossil_fuel_operations/fossil_fuel_operations.zip": {
   "bytes": 14015463,
   "modified": "2026-12-06T17:18:43",
-  "mtime_ns": 1796573923021801004,
+  "mtime_ns": 1796573923021801000,
   "sha256": "0594d155aba14bf55dd81bd992b6238890705078b5bbedd99db6b3886b8c1f71"
  },
  "data/raw/climate_trace_manufacturing/manufacturing.zip": {
   "bytes": 45852775,
   "modified": "2026-12-06T17:18:34",
-  "mtime_ns": 1796573914591332048,
+  "mtime_ns": 1796573914591332000,
   "sha256": "51dd3003112986d7167689147794871425798ed3ae8926297c964f72234e3186"
  },
  "data/raw/climate_trace_mineral_extraction/mineral_extraction.zip": {
   "bytes": 2913908,
   "modified": "2026-12-06T17:18:56",
-  "mtime_ns": 1796573936777906051,
+  "mtime_ns": 1796573936777906000,
   "sha256": "1b6e5468bfe8ea8603c42174f0e98655895b17970d26c5f1cb238995bc5451c5"
  },
  "data/raw/climatiq_open_emission_factors_db/OpenEmissionFactorsDB.csv": {
   "bytes": 548515,
   "modified": "2026-11-12T20:48:06",
-  "mtime_ns": 1794512886782488031,
+  "mtime_ns": 1794512886782488000,
   "sha256": "af6bbdd5f3178aee7acce269adbdb3fe1521655caed6d0fafb473b2a29ce9c80"
  },
  "data/raw/cloud_carbon_footprint_coefficients/coefficients-aws-embodied.csv": {
   "bytes": 29515,
   "modified": "2026-12-06T17:40:13",
-  "mtime_ns": 1796575213643790096,
+  "mtime_ns": 1796575213643790000,
   "sha256": "b57b088cb210c2e9fede885d406a8ae215d35a3767e41ff96f957f3d02740281"
  },
  "data/raw/cloud_carbon_footprint_coefficients/coefficients-azure-embodied.csv": {
   "bytes": 40014,
   "modified": "2026-12-06T17:40:14",
-  "mtime_ns": 1796575214708876295,
+  "mtime_ns": 1796575214708876200,
   "sha256": "a5c224fadebdf49275df04fd4ec15877b89de747b9e21f2cc30b9f2b0b32b2c1"
  },
  "data/raw/cloud_carbon_footprint_coefficients/coefficients-gcp-embodied.csv": {
   "bytes": 17517,
   "modified": "2026-12-06T17:40:15",
-  "mtime_ns": 1796575215605113011,
+  "mtime_ns": 1796575215605113000,
   "sha256": "b2f33eabc5ac8aacfcdcd983c7befb57850f760bdda6b1368c99b433589b2a8d"
  },
  "data/raw/co2data_fi_construction/co2data_construction.json": {
   "bytes": 1306953,
   "modified": "2026-12-06T16:37:04",
-  "mtime_ns": 1796571424756349064,
+  "mtime_ns": 1796571424756349000,
   "sha256": "39dfd9dd77ac8d95f6869fd696b6e9948c4980c8f1f74d76b2391f191724b66e"
  },
  "data/raw/co2data_fi_infra/co2data_infra.json": {
   "bytes": 2085451,
   "modified": "2026-12-06T16:37:08",
-  "mtime_ns": 1796571428122362851,
+  "mtime_ns": 1796571428122362800,
   "sha256": "52a369dc1b34b5702ef00a31f449ea21b7eea44b644659325e6258671c22af33"
  },
  "data/raw/co2js_electricity_maps_yearly/yearly_2025.json": {
   "bytes": 85658,
   "modified": "2026-11-12T20:48:08",
-  "mtime_ns": 1794512888313486927,
+  "mtime_ns": 1794512888313486900,
   "sha256": "90848fbe38a38d3805c2c12be99e5e165843b98d63e1f53a255aba163c5ca9b1"
  },
  "data/raw/concito_big_climate_database/Version_1.2_DK_ENG_rev_18122025_0.xlsx": {
   "bytes": 1501286,
   "modified": "2026-11-12T20:48:09",
-  "mtime_ns": 1794512889463486103,
+  "mtime_ns": 1794512889463486100,
   "sha256": "c747049139e10488ba09be4475cd1b92b9fb37d2b394d5e9f69e6936ec94c753"
  },
  "data/raw/concito_big_climate_database_web/thebigclimatedatabase_home.html": {
   "bytes": 2667946,
   "modified": "2026-12-06T16:37:31",
-  "mtime_ns": 1796571451495458615,
+  "mtime_ns": 1796571451495458600,
   "sha256": "e55328088a7ef515b19aa17136de2dc1355846887439d3a41c9ceb5ec4b3718b"
  },
  "data/raw/cornerstone_emission_factors_hub_2026/Emission_Factors_Hub_2026_machine.xlsx": {
   "bytes": 88953,
   "modified": "2026-11-12T20:48:10",
-  "mtime_ns": 1794512890171485599,
+  "mtime_ns": 1794512890171485500,
   "sha256": "8861ca5c9aa5e6ccd4da4985409942d5957895c34537703758e325015da203a4"
  },
  "data/raw/cullen_chemicals_country_efs/countryEF_CO2e_100a.csv": {
   "bytes": 34010706,
   "modified": "2026-12-06T16:50:25",
-  "mtime_ns": 1796572225613649380,
+  "mtime_ns": 1796572225613649300,
   "sha256": "389f70ef9c395699f404e1cf95d8f31447e6f25234de1ea761a1f79b65524c59"
  },
  "data/raw/cullen_chemicals_process_efs/processEFs_CO2e_100a_massAllocation.csv": {
   "bytes": 551887,
   "modified": "2026-12-06T16:49:10",
-  "mtime_ns": 1796572150076337014,
+  "mtime_ns": 1796572150076337000,
   "sha256": "e838e28a6d621f777f9392bb4eddfafc6fdcd3283040a26866e2d66f2155feab"
  },
  "data/raw/de_iinas_gemis_5_2_results/IINAS-2025-GEMIS-5.2-Ergebnisse.xlsx": {
   "bytes": 135137,
   "modified": "2026-11-12T20:46:50",
-  "mtime_ns": 1794512810836554658,
+  "mtime_ns": 1794512810836554600,
   "sha256": "8c9b35509597e3b73f9451faa970f0518dd6c7c19dd02f93d9610561da4d9938"
  },
  "data/raw/dk_br18_table7_2025/tabel-7-2025.xlsx": {
   "bytes": 87254,
   "modified": "2026-12-06T16:37:09",
-  "mtime_ns": 1796571429417368155,
+  "mtime_ns": 1796571429417368100,
   "sha256": "3ac0babdd803cc688e058c9b1096c9871c849362014d4da80564000b73bcdb18"
  },
  "data/raw/eea_ghg_intensity_electricity/eea_ener038_ghg_intensity_electricity_countries.csv": {
   "bytes": 4382,
   "modified": "2026-12-06T16:47:14",
-  "mtime_ns": 1796572034905861027,
+  "mtime_ns": 1796572034905861000,
   "sha256": "e7f4af6fe3ba1a92eae00771c2de71629e802ab4a13668ff6f1813b9eb173cd3"
  },
  "data/raw/ember_monthly_electricity/release_generation_monthly_global.csv": {
   "bytes": 29104746,
   "modified": "2026-11-12T20:48:14",
-  "mtime_ns": 1794512894663482444,
+  "mtime_ns": 1794512894663482400,
   "sha256": "e9814d266356024ef4327fa19cc0fabc6a8bd8552d7be85b43405910cefefa38"
  },
  "data/raw/ember_yearly_electricity/release_generation_yearly_global.csv": {
   "bytes": 16120810,
   "modified": "2026-11-12T20:48:16",
-  "mtime_ns": 1794512896067481473,
+  "mtime_ns": 1794512896067481400,
   "sha256": "08932763076fa781634371dd1b75d8156f76592710c7e984836ed56a663d5688"
  },
  "data/raw/es_miteco_calculadora_hc/calculadora_hc_tcm30-485617.xlsx": {
   "bytes": 1367514,
   "modified": "2026-11-12T20:46:55",
-  "mtime_ns": 1794512815711549648,
+  "mtime_ns": 1794512815711549600,
   "sha256": "076c8b0597aa998dadc5afe1ff348bd68b64812b5c9c47ae3d49cd5e25f16299"
  },
  "data/raw/es_miteco_factores_emision/factoresemision_tcm30-542746.xlsx": {
   "bytes": 743481,
   "modified": "2026-11-12T20:46:56",
-  "mtime_ns": 1794512816291549059,
+  "mtime_ns": 1794512816291549000,
   "sha256": "de203e2038b90c4652f1a1d82b844719e6dc47e719d4aa07cce765cd6ba73af8"
  },
  "data/raw/eu_cbam_default_values_definitive/DV_correcting_act_final_update_06.08.xlsx": {
   "bytes": 642541,
   "modified": "2026-11-12T20:46:56",
-  "mtime_ns": 1794512816982548359,
+  "mtime_ns": 1794512816982548300,
   "sha256": "900583811c7e1194799eb9bdbad2d6d7e1100f5a7d80a664c1584a8fce6f9f35"
  },
  "data/raw/eurostat_env_ac_aeint_r2/env_ac_aeint_r2_GHG_G_EUR_CP.csv": {
@@ -776,13 +836,13 @@
  "data/raw/faostat_emissions_crops/Emissions_crops_E_All_Data__Normalized_.zip": {
   "bytes": 6970976,
   "modified": "2026-12-06T17:22:23",
-  "mtime_ns": 1796574143629943207,
+  "mtime_ns": 1796574143629943200,
   "sha256": "66ec7fcaef2fab0a18b5a6d39273857ebf256a61db4b15c4c5c77ad9ab8cb2a7"
  },
  "data/raw/faostat_emissions_intensities/Environment_Emissions_intensities_E_All_Data__Normalized_.zip": {
   "bytes": 3720129,
   "modified": "2026-12-06T16:36:50",
-  "mtime_ns": 1796571410994292707,
+  "mtime_ns": 1796571410994292700,
   "sha256": "f6e54bae4b548e2629529937564b104f40eb73011da3f07d762f07b2965213f9"
  },
  "data/raw/faostat_emissions_livestock/Emissions_livestock_E_All_Data__Normalized_.zip": {
@@ -794,601 +854,601 @@
  "data/raw/fr_ademe_base_carbone/Base_Carbone.csv": {
   "bytes": 10761452,
   "modified": "2026-11-12T20:47:01",
-  "mtime_ns": 1794512821168544165,
+  "mtime_ns": 1794512821168544100,
   "sha256": "01472bc24743c0265b649407508dfce896f15a5c11c0f612f6b47a5625b02653"
  },
  "data/raw/fr_ademe_car_labelling/ademe-car-labelling.csv": {
   "bytes": 1133403,
   "modified": "2026-12-06T21:59:18",
-  "mtime_ns": 1796590758624643785,
+  "mtime_ns": 1796590758624643700,
   "sha256": "3e1c25363bebcd910327f617a392fb1bceb9f7a027317a03114d93de70136a0b"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_code_departement_ban_type_batiment.json": {
   "bytes": 35000,
   "modified": "2026-12-06T17:35:42",
-  "mtime_ns": 1796574942100544768,
+  "mtime_ns": 1796574942100544700,
   "sha256": "a340601e7997741d8c99282d913eb0857e8d91019314805034f1e6a318653576"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_type_batiment_etiquette_dpe.json": {
   "bytes": 1877,
   "modified": "2026-12-06T17:35:28",
-  "mtime_ns": 1796574928786033947,
+  "mtime_ns": 1796574928786033900,
   "sha256": "6f390d8468a21284b57b2ea94bee0f56d3abd22a1dffc8c8b5a18e35c95f8b42"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_type_batiment_etiquette_ges.json": {
   "bytes": 1871,
   "modified": "2026-12-06T17:35:31",
-  "mtime_ns": 1796574931329329366,
+  "mtime_ns": 1796574931329329300,
   "sha256": "2797e946f66de8f6abdc65a540ee21bc0265596d8b0880911348167754895e6b"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_type_batiment_periode_construction.json": {
   "bytes": 2752,
   "modified": "2026-12-06T17:35:36",
-  "mtime_ns": 1796574936329900674,
+  "mtime_ns": 1796574936329900600,
   "sha256": "b7a0b8c494929e68cc2e9f9fafc13a9d8be8ee0e78fcfb2edb72d5c440a92308"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_type_batiment_type_energie_principale_chauffage.json": {
   "bytes": 4038,
   "modified": "2026-12-06T17:35:33",
-  "mtime_ns": 1796574933963631937,
+  "mtime_ns": 1796574933963631900,
   "sha256": "5b4c0914ff159716a45c71e66444049986423c7ecc6f972b73756220327d5723"
  },
  "data/raw/fr_ademe_dpe_aggregates/dpe03existant_type_batiment_zone_climatique.json": {
   "bytes": 2357,
   "modified": "2026-12-06T17:35:38",
-  "mtime_ns": 1796574938942194254,
+  "mtime_ns": 1796574938942194200,
   "sha256": "b2d5d6ae87880a4dd0639252b1a45e85cd2e2bd9326b90c6922114979b492473"
  },
  "data/raw/google_cloud_region_carbon/2025.csv": {
   "bytes": 1713,
   "modified": "2026-11-12T20:48:26",
-  "mtime_ns": 1794512906632474407,
+  "mtime_ns": 1794512906632474400,
   "sha256": "07c2214944264362e7a9fcf703de3602ec1b5a965859fe0688be87b91ef59777"
  },
  "data/raw/hestia_aggregated/impacts.parquet": {
   "bytes": 429417,
   "modified": "2026-11-12T20:48:27",
-  "mtime_ns": 1794512907362473934,
+  "mtime_ns": 1794512907362473900,
   "sha256": "abdffa81ec5ce8e1160bf92e254826e99d3980a687641c98712a61dc4af8f8c6"
  },
  "data/raw/ifi_default_grid_factors/IFI_Default_Grid_Factors_2021_v3.1_unfccc.csv": {
   "bytes": 8744,
   "modified": "2026-11-12T20:48:29",
-  "mtime_ns": 1794512909195472755,
+  "mtime_ns": 1794512909195472700,
   "sha256": "67a7fc159ed64636e125a027afe7dee2eb42acbdb3fbaeea2adeb69888d6f369"
  },
  "data/raw/in_cea_co2_baseline_v22_db/CEA_CO2_Baseline_Database_v22.xlsx": {
   "bytes": 1009854,
   "modified": "2026-11-12T20:47:09",
-  "mtime_ns": 1794512829262536271,
+  "mtime_ns": 1794512829262536200,
   "sha256": "f2341efe03d2fce4177a4a7090b8a946a5ac5ae32b41d784882d0226f2eb4860"
  },
  "data/raw/jp_moe_denki_coefficient_r04/r04_coefficient_rev4.xlsx": {
   "bytes": 103635,
   "modified": "2026-12-06T17:03:55",
-  "mtime_ns": 1796573035309887831,
+  "mtime_ns": 1796573035309887800,
   "sha256": "5dcbfb1199bc5f77d4819c5b9cdcadbdf837789133515b78088256816c8bc754"
  },
  "data/raw/jp_moe_denki_coefficient_r05/r05_coefficient_rev4.xlsx": {
   "bytes": 117267,
   "modified": "2026-12-06T17:03:52",
-  "mtime_ns": 1796573032809528167,
+  "mtime_ns": 1796573032809528100,
   "sha256": "847d2843aaf1a9655918564fb6bab6890c63cf53d57054afdfb51fa538955cca"
  },
  "data/raw/jp_moe_denki_coefficient_r06/r06_denki_coefficient_rev10.xlsx": {
   "bytes": 202914,
   "modified": "2026-12-06T17:03:50",
-  "mtime_ns": 1796573030279823728,
+  "mtime_ns": 1796573030279823700,
   "sha256": "6b69b9b4f2ed5262885825869febbd884d44d1cba28915892b5f41648bc6c2c0"
  },
  "data/raw/jp_moe_denki_coefficient_r07/r07_denki_coefficient_rev4.xlsx": {
   "bytes": 112844,
   "modified": "2026-12-06T17:03:47",
-  "mtime_ns": 1796573027460304582,
+  "mtime_ns": 1796573027460304500,
   "sha256": "0c6d647bb7a48452d8cd12923b4913401c83809775502318a693f0b35d0e410a"
  },
  "data/raw/jp_moe_denki_coefficient_r08/r08_denki_coefficient_rev4.xlsx": {
   "bytes": 119874,
   "modified": "2026-11-12T20:47:19",
-  "mtime_ns": 1794512839151527009,
+  "mtime_ns": 1794512839151527000,
   "sha256": "a2d509a2b53eeb54c6807d39b0b948fc7daa96b6f881b35ed874bd96b474f889"
  },
  "data/raw/jp_moe_emission_unit_db_v361/DB_V3-61.xlsx": {
   "bytes": 5886335,
   "modified": "2026-12-06T17:07:59",
-  "mtime_ns": 1796573279630138834,
+  "mtime_ns": 1796573279630138800,
   "sha256": "3540b38ae80c07c1472238cd8c1bda9c22e79cf4be5b2fb940ea647407f2ecbd"
  },
  "data/raw/jp_moe_gas_coefficient_r06/r06_gas_coefficient_rev2.xlsx": {
   "bytes": 177686,
   "modified": "2026-12-06T17:37:31",
-  "mtime_ns": 1796575051643464814,
+  "mtime_ns": 1796575051643464800,
   "sha256": "d74834dbf00d83cd740f044c96d753c206d98bc6f54d4c95ea0c256943ff1bb9"
  },
  "data/raw/jp_moe_gas_coefficient_r07/r07_gas_coefficient.xlsx": {
   "bytes": 175515,
   "modified": "2026-12-06T17:37:28",
-  "mtime_ns": 1796575048873254192,
+  "mtime_ns": 1796575048873254100,
   "sha256": "252e59464fdcda8de0f2b36b4e0fbe20b1d86c694b4c13869dcca31248c551be"
  },
  "data/raw/jp_moe_gas_coefficient_r08/r08_gas_coefficient.xlsx": {
   "bytes": 31812,
   "modified": "2026-11-12T20:47:20",
-  "mtime_ns": 1794512840461525813,
+  "mtime_ns": 1794512840461525800,
   "sha256": "4a33475a91c90abccb6d1023b7e7b054c68f9862430c17c9101592e2b9f219d9"
  },
  "data/raw/jp_moe_heat_coefficient_r06/r06_heat_coefficient_rev3.xlsx": {
   "bytes": 176688,
   "modified": "2026-12-06T17:37:39",
-  "mtime_ns": 1796575059345042498,
+  "mtime_ns": 1796575059345042400,
   "sha256": "ad76d88a36e01a30a389f4d04425eb747fc0c351a6427311457aac807a59cfc6"
  },
  "data/raw/jp_moe_heat_coefficient_r07/r07_heat_coefficient.xlsx": {
   "bytes": 176646,
   "modified": "2026-12-06T17:37:36",
-  "mtime_ns": 1796575056742848589,
+  "mtime_ns": 1796575056742848500,
   "sha256": "06b9236484df42544ee03dda22222d68be58fde6636582adaf74bba7983304dc"
  },
  "data/raw/jp_moe_heat_coefficient_r08/r08_heat_coefficient.xlsx": {
   "bytes": 33980,
   "modified": "2026-12-06T17:37:33",
-  "mtime_ns": 1796575053639615645,
+  "mtime_ns": 1796575053639615600,
   "sha256": "dbc2da71f8945e2177ded1b2826561c73219e4173b1847bed97d36b7336aab86"
  },
  "data/raw/jrc_com_default_ef/CoM_Default_Emission_Factors.xlsx": {
   "bytes": 31246,
   "modified": "2026-11-12T20:47:22",
-  "mtime_ns": 1794512842533523936,
+  "mtime_ns": 1794512842533523900,
   "sha256": "d6e4daa20e4c3c3bb5fab632b1884431ba2d66e4806b990b35d052ba251f03cf"
  },
  "data/raw/jrc_com_ef_local_energy_2024/CoM-Emission-factors-for-local-energy-use-2024.xlsx": {
   "bytes": 19726,
   "modified": "2026-11-12T20:47:23",
-  "mtime_ns": 1794512843236523303,
+  "mtime_ns": 1794512843236523300,
   "sha256": "313a1228cdafd2d4c4a01847c2018c65283dab03fb05dd9422c33c308be7b7ed"
  },
  "data/raw/jrc_com_ef_national_electricity_2024/CoM-Emission-factors-for-national-electricity-2024.xlsx": {
   "bytes": 104081,
   "modified": "2026-11-12T20:47:24",
-  "mtime_ns": 1794512844003522615,
+  "mtime_ns": 1794512844003522600,
   "sha256": "0a3525cae8764ce159378f99966f4032c4fb06e91ad5705ea5d7513b7f76eb31"
  },
  "data/raw/jrc_com_ef_national_electricity_generation_2026/CoM-Emission-factors-for-national-electricity-generation-2026.xlsx": {
   "bytes": 91255,
   "modified": "2026-11-12T20:47:24",
-  "mtime_ns": 1794512844826521880,
+  "mtime_ns": 1794512844826521800,
   "sha256": "d0a55f52bb791752b1ee46dba25f0fb6927ba81ea728f36ea53e04b8ae80be58"
  },
  "data/raw/nl_cbs_road_fleet_emission_factors/85347NED_TypedDataSet.json": {
   "bytes": 225070,
   "modified": "2026-12-06T22:00:43",
-  "mtime_ns": 1796590843255550413,
+  "mtime_ns": 1796590843255550400,
   "sha256": "c4b667a45bceb123084e7b1968a8d3241d8cdd79254157515f2d0e8846e8372a"
  },
  "data/raw/nl_co2emissiefactoren_2026/CO2emissiefactoren_2026.xlsx": {
   "bytes": 41632,
   "modified": "2026-11-12T20:47:33",
-  "mtime_ns": 1794512853710514120,
+  "mtime_ns": 1794512853710514100,
   "sha256": "b80dd0df3391923fb686a8c91d080676dce82577e9c896fa76312b38ec1531c8"
  },
  "data/raw/nl_co2emissiefactoren_archive/CO2emissiefactoren-2026-2015_dd_01-01-2026_PhAPZtN.xlsx": {
   "bytes": 296996,
   "modified": "2026-11-12T20:47:34",
-  "mtime_ns": 1794512854382513546,
+  "mtime_ns": 1794512854382513500,
   "sha256": "c4505c9300f0a983de82c22c705d9dd2d800e7d897b8bea8bd3b62971568611f"
  },
  "data/raw/no_nve_stromdeklarasjoner/stromdeklarasjoner-faktorer.xlsx": {
   "bytes": 20850,
   "modified": "2026-11-12T20:47:35",
-  "mtime_ns": 1794512855958512208,
+  "mtime_ns": 1794512855958512200,
   "sha256": "33f585e7b12e726209ffc1128bd884d226d645c4b622f0830ebc769c24424036"
  },
  "data/raw/nz_mfe_ef_2022_flat/Emission-factors-flat-file-Measuring-emissions-guidance-August-2022.xlsx": {
   "bytes": 137047,
   "modified": "2026-12-06T17:47:29",
-  "mtime_ns": 1796575649729184262,
+  "mtime_ns": 1796575649729184200,
   "sha256": "b8074de5ae8d441635fd52e715b0562b7357787e7787906e1b08873b754e42a2"
  },
  "data/raw/nz_mfe_ef_2023_flat/Measuring-Emissions-Guidance_EmissionFactors_FlatFile-Aug2023.xlsx": {
   "bytes": 139590,
   "modified": "2026-12-06T17:47:27",
-  "mtime_ns": 1796575647249396024,
+  "mtime_ns": 1796575647249396000,
   "sha256": "36f1e2d5e42ea58664ae3edadabde9e37682871fce149b33aff66b32e374382c"
  },
  "data/raw/nz_mfe_ef_2024_flat/Measuring_Emissions_Flat_EmissionFactors_2024.xlsx": {
   "bytes": 190713,
   "modified": "2026-12-06T17:47:24",
-  "mtime_ns": 1796575644470634858,
+  "mtime_ns": 1796575644470634800,
   "sha256": "8f2b58e77a88ff703dbdee8033a844b8e161119b89e9cdb430b2666438597c07"
  },
  "data/raw/nz_mfe_ef_2025_long/EmissionFactors_2025_v3_long.csv": {
   "bytes": 951417,
   "modified": "2026-12-06T17:04:05",
-  "mtime_ns": 1796573045255733643,
+  "mtime_ns": 1796573045255733600,
   "sha256": "f23a42fb693d4bac66e32f7cd75be1de14f9f245c40ed94e30800815039c5ce0"
  },
  "data/raw/nz_mfe_ef_2026_long/emission_factors_2026_v2_long.csv": {
   "bytes": 670815,
   "modified": "2026-11-12T20:47:38",
-  "mtime_ns": 1794512858243510285,
+  "mtime_ns": 1794512858243510200,
   "sha256": "eea1835f3c6e9d05c210cefcebd91a1ae67a7f692ad62d0369947abd3ada519d"
  },
  "data/raw/oekobaudat/oekobaudat_OBD_2024_II.csv": {
   "bytes": 51516005,
   "modified": "2026-11-12T20:48:39",
-  "mtime_ns": 1794512919452466385,
+  "mtime_ns": 1794512919452466300,
   "sha256": "b501bf3c9a27b9a33ce613fd2945fd36ea9a788786292ac7f77c3a4484a488ab"
  },
  "data/raw/open_ceda_2024/Open_CEDA_2024_by_Watershed.xlsx": {
   "bytes": 1104164,
   "modified": "2026-11-12T20:48:43",
-  "mtime_ns": 1794512923226464137,
+  "mtime_ns": 1794512923226464100,
   "sha256": "c537cdb0ce456038eee4eb53fe45704e6d39f19451fffe3da92ca9c13dbfc2ef"
  },
  "data/raw/open_ceda_2025/Open_CEDA_2025_by_Watershed.xlsx": {
   "bytes": 4704329,
   "modified": "2026-11-12T20:48:53",
-  "mtime_ns": 1794512933187458448,
+  "mtime_ns": 1794512933187458400,
   "sha256": "fe299b531b9339f3ef840719d4c4ebf5eff288d0e19108de9c391b16d8b6c7fa"
  },
  "data/raw/openio_canada_ef/openiov2.11_emission_factors_purchaser_price_endogenized_2022.xlsx": {
   "bytes": 4278017,
   "modified": "2026-11-12T20:48:55",
-  "mtime_ns": 1794512935016457441,
+  "mtime_ns": 1794512935016457400,
   "sha256": "e63e2dd130da7bea1f277daa38a351f9572d6bc1b9c3972aba0ebe073995999f"
  },
  "data/raw/openio_canada_ef_v2_12/openiov2.12_emission_factors_purchaser_price_2023.xlsx": {
   "bytes": 22688988,
   "modified": "2026-12-06T17:07:05",
-  "mtime_ns": 1796573225302883635,
+  "mtime_ns": 1796573225302883600,
   "sha256": "fea50f9f75d4b7a2c6fbff112b5caf486c66883bdd1ee80be1f8f887782a5c03"
  },
  "data/raw/owid_poore_nemecek_food/food-emissions-supply-chain.csv": {
   "bytes": 4081,
   "modified": "2026-11-12T20:48:59",
-  "mtime_ns": 1794512939852454836,
+  "mtime_ns": 1794512939852454800,
   "sha256": "6c3dba3f6147fb4602ff24e5d4e975a99f607faea71440ca637f56a2fcaf836c"
  },
  "data/raw/plasticseurope_eco_profiles/PE-and-PP.zip": {
   "bytes": 1188442,
   "modified": "2026-11-12T20:49:00",
-  "mtime_ns": 1794512940492454497,
+  "mtime_ns": 1794512940492454400,
   "sha256": "0a4532c5619307f11943b43c4070af9eacb239b7f705d425d2d106e03d294b7b"
  },
  "data/raw/rivm_food_lca_2019/Database-milieubelasting-voedingsmiddelen-database-versie-4-oktober-2019.xlsx": {
   "bytes": 214143,
   "modified": "2026-12-06T22:00:09",
-  "mtime_ns": 1796590809330580473,
+  "mtime_ns": 1796590809330580400,
   "sha256": "996cb6162cf2ef6e1e8c012711ebc5ee62fab9095fb7f33a6479568cad270118"
  },
  "data/raw/rivm_food_lca_2024/Database-milieubelasting-voedingsmiddelen-database-versie-23-september-2024-met-tabblad-per-voedingsmiddelengroep.xlsx": {
   "bytes": 706086,
   "modified": "2026-12-06T16:36:54",
-  "mtime_ns": 1796571414201305839,
+  "mtime_ns": 1796571414201305800,
   "sha256": "b36bb8b124d23b160de5c20aa142049a16b023193860b75fb98c72ee705cd7ea"
  },
  "data/raw/se_naturvardsverket_ef_klimat/ef-bilaga-klimat-20260302.xlsx": {
   "bytes": 1110355,
   "modified": "2026-11-12T20:47:40",
-  "mtime_ns": 1794512860410508482,
+  "mtime_ns": 1794512860410508400,
   "sha256": "ce994f82e498fa301a0a9620481b4b6c9738f8a4e6eeb5d09be5b57ba4ec4f7f"
  },
  "data/raw/su_eatable_life/SuEatableLife_Food_Footprint_database.xlsx": {
   "bytes": 944580,
   "modified": "2026-11-12T20:49:01",
-  "mtime_ns": 1794512941326454058,
+  "mtime_ns": 1794512941326454000,
   "sha256": "5b2dfc77f120d4584c32b241017a225616a620c5fd0703f40331ee3c748faae1"
  },
  "data/raw/uk_defra_spend_multipliers_1997_2023/spend_based_emissions_multipliers_1997_to_2023.ods": {
   "bytes": 221219,
   "modified": "2026-12-06T16:50:40",
-  "mtime_ns": 1796572240464710808,
+  "mtime_ns": 1796572240464710800,
   "sha256": "f694d0e5bf7161bb01cb35eb7418dbf21af37fabc7df66ce4696b1dde364b389"
  },
  "data/raw/uk_desnz_ghg_cf_2014_flat/2014_flat_file_set.xls": {
   "bytes": 1175552,
   "modified": "2026-12-06T11:14:05",
-  "mtime_ns": 1796552045457436468,
+  "mtime_ns": 1796552045457436400,
   "sha256": "a338dd273b73710fb734bed6f87dfcd9ff3ed19fbb0e2c77c4fc03dcd81af9a0"
  },
  "data/raw/uk_desnz_ghg_cf_2015_flat/2015_flat_file_set.xls": {
   "bytes": 2190848,
   "modified": "2026-12-06T11:14:04",
-  "mtime_ns": 1796552044278431868,
+  "mtime_ns": 1796552044278431800,
   "sha256": "02b5eba78b440b314ad6c553f893a58ff382042f4249e5345ffbf78887edfdc4"
  },
  "data/raw/uk_desnz_ghg_cf_2016_flat/2016_Flat_format_file_v01-01.xlsx": {
   "bytes": 331982,
   "modified": "2026-12-06T11:14:02",
-  "mtime_ns": 1796552042852426306,
+  "mtime_ns": 1796552042852426300,
   "sha256": "1ef42c5ebb6e17a57769cf8274a71b348bb12815eb04b55196cfa8f7b8c0a81a"
  },
  "data/raw/uk_desnz_ghg_cf_2017_flat/Conversion_factors_2017_-_Flat_file__for_automatic_processing_only__v02-....xls": {
   "bytes": 1760768,
   "modified": "2026-12-06T11:14:01",
-  "mtime_ns": 1796552041933422721,
+  "mtime_ns": 1796552041933422700,
   "sha256": "e3465c553583234252aa4b44e4429b304e46a2f0fb8daea8b8e7eb57517aa001"
  },
  "data/raw/uk_desnz_ghg_cf_2018_flat/Conversion_factors_2018_-_Flat_file__for_automatic_processing_only__v01-01.xls": {
   "bytes": 1797120,
   "modified": "2026-12-06T11:14:00",
-  "mtime_ns": 1796552040447416927,
+  "mtime_ns": 1796552040447416900,
   "sha256": "52eaa49f8ad6c0eefab763accd2dbab8f7b588157a8ac23051698290857ddde8"
  },
  "data/raw/uk_desnz_ghg_cf_2019_flat/conversion-factors-2019-flat-file-v01-02.xls": {
   "bytes": 2849792,
   "modified": "2026-12-06T11:13:59",
-  "mtime_ns": 1796552039009411320,
+  "mtime_ns": 1796552039009411300,
   "sha256": "e3f26947f1107e34c012281232dfb639230b677478258d31054bfc081a26bc6e"
  },
  "data/raw/uk_desnz_ghg_cf_2020_flat/Conversion_Factors_2020_-_Flat_file__for_automatic_processing_only_.xlsx": {
   "bytes": 2156672,
   "modified": "2026-12-06T11:13:56",
-  "mtime_ns": 1796552036939403252,
+  "mtime_ns": 1796552036939403200,
   "sha256": "c47a39ecac3e7876b80d99e59b05b402bba068277d849ab53c522a3196d38146"
  },
  "data/raw/uk_desnz_ghg_cf_2021_flat/conversion-factors-2021-flat-file-automatic-processing.xls": {
   "bytes": 1520128,
   "modified": "2026-12-06T11:13:55",
-  "mtime_ns": 1796552035012395743,
+  "mtime_ns": 1796552035012395700,
   "sha256": "db4af6fdc0a0531f02379a8fcd4d914f7abaad0e206778f6856e29d4f16c7f40"
  },
  "data/raw/uk_desnz_ghg_cf_2022_flat/ghg-conversion-factors-2022-flat-format.xls": {
   "bytes": 1303040,
   "modified": "2026-12-06T11:13:53",
-  "mtime_ns": 1796552033699390627,
+  "mtime_ns": 1796552033699390600,
   "sha256": "7fd13a8abbfce55732f4e5f47039525ddf023a617d9a3cbfa3ab0e118d323fdc"
  },
  "data/raw/uk_desnz_ghg_cf_2023_flat/ghg-conversion-factors-2023-flat-file-update.xlsx": {
   "bytes": 512052,
   "modified": "2026-12-06T11:13:52",
-  "mtime_ns": 1796552032525386054,
+  "mtime_ns": 1796552032525386000,
   "sha256": "804885cb9d8f02bbb97dcd92b79ca294080ba892ba67e3c95fcfbae52af359a6"
  },
  "data/raw/uk_desnz_ghg_cf_2024_flat/ghg-conversion-factors-2024-FlatFormat_v1_1.xlsx": {
   "bytes": 543278,
   "modified": "2026-12-06T11:13:51",
-  "mtime_ns": 1796552031679382760,
+  "mtime_ns": 1796552031679382700,
   "sha256": "1b063892ad1f00c5bc73029c016e54bc4c3050a71219202b545f8aea2f9f75c4"
  },
  "data/raw/uk_desnz_ghg_cf_2025_flat/ghg-conversion-factors-2025-flat-format.xlsx": {
   "bytes": 505634,
   "modified": "2026-12-06T11:13:50",
-  "mtime_ns": 1796552030561378406,
+  "mtime_ns": 1796552030561378400,
   "sha256": "8bfdb45b81ec4a88e3bdf4584637330f62e6bd09ce1940e654c5d7b7f736de94"
  },
  "data/raw/uk_desnz_ghg_cf_2026_flat/ghg-conversion-factors-2026-flat-format-revised.xlsx": {
   "bytes": 515426,
   "modified": "2026-11-12T20:47:48",
-  "mtime_ns": 1794512868135502206,
+  "mtime_ns": 1794512868135502200,
   "sha256": "a9a455ab396dae226d510c7be6233748416d490c41a5d20f3dc7a0c45feecd5e"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2019_data_for_guide_2019.zip": {
   "bytes": 91844,
   "modified": "2026-12-06T22:00:23",
-  "mtime_ns": 1796590823216567027,
+  "mtime_ns": 1796590823216567000,
   "sha256": "9b4c128cb271cae20374631cca4e0a538c0872a0fd03a928f9cd81f76dbc6506"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2020_data_for_guide_2020.zip": {
   "bytes": 98490,
   "modified": "2026-12-06T22:00:21",
-  "mtime_ns": 1796590821673568442,
+  "mtime_ns": 1796590821673568400,
   "sha256": "758c1bc087e6231b74b38396ca9ad428b13bd513bf816bf479556334aa79fdc6"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2021_data_for_guide_2021.zip": {
   "bytes": 137473,
   "modified": "2026-12-06T22:00:20",
-  "mtime_ns": 1796590820089569914,
+  "mtime_ns": 1796590820089569900,
   "sha256": "8a25df118b949962401cdaacc314bb8320546ff0177cd7344203510031420ef2"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2022_data_for_guide_2022.zip": {
   "bytes": 104657,
   "modified": "2026-12-06T22:00:18",
-  "mtime_ns": 1796590818507571407,
+  "mtime_ns": 1796590818507571400,
   "sha256": "f43ecd7ccfdef9257343bf3cf3443231a41c88718ec65f1a3909f89df71425bb"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2023_data_for_guide_2023.zip": {
   "bytes": 112306,
   "modified": "2026-12-06T22:00:16",
-  "mtime_ns": 1796590816904572939,
+  "mtime_ns": 1796590816904572900,
   "sha256": "9e1bce6d69c0549c1a911b5e842be3f9101237502615ba3038bb19bdf77d2fa6"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2024_data_for_guide_2024.zip": {
   "bytes": 97084,
   "modified": "2026-12-06T22:00:15",
-  "mtime_ns": 1796590815342574454,
+  "mtime_ns": 1796590815342574400,
   "sha256": "5eb65206ec8784ee5fc2a087122df9dccfd5fc32e98c14663b2ef14e06f63961"
  },
  "data/raw/uk_vca_car_fuel_data/vca_2025_data_for_guide_2025.zip": {
   "bytes": 108928,
   "modified": "2026-12-06T22:00:13",
-  "mtime_ns": 1796590813762576006,
+  "mtime_ns": 1796590813762576000,
   "sha256": "68c53cd194ebfc9549a981e489cad23a787bc2d5037d61b6527f6f5ac0d0ddee"
  },
  "data/raw/uk_vca_car_fuel_data/vca_latest_Euro_6_latest_06-12-2026.zip": {
   "bytes": 124239,
   "modified": "2026-12-06T22:00:12",
-  "mtime_ns": 1796590812179577582,
+  "mtime_ns": 1796590812179577500,
   "sha256": "fd5d217b1adf36597f02ec4cf75da42aa5463551757d75bb518a2c5cc6350545"
  },
  "data/raw/us_carb_lcfs_certified_pathways/current-pathways_all.xlsx": {
   "bytes": 1809340,
   "modified": "2026-12-06T21:59:22",
-  "mtime_ns": 1796590762608637971,
+  "mtime_ns": 1796590762608637900,
   "sha256": "369b76bca31332dce16489c3a3036c9fcb519657fcc4937fcb161c688680cc66"
  },
  "data/raw/us_epa_egrid2014_data/egrid2014_data_v2.xlsx": {
   "bytes": 13684787,
   "modified": "2026-12-06T16:48:41",
-  "mtime_ns": 1796572121402218474,
+  "mtime_ns": 1796572121402218400,
   "sha256": "4a70a27207904c72cb26532f2b2cd5c55de231ddad3302e9287648ba41f39af8"
  },
  "data/raw/us_epa_egrid2016_data/egrid2016_data.xlsx": {
   "bytes": 10230529,
   "modified": "2026-12-06T16:48:31",
-  "mtime_ns": 1796572111604177973,
+  "mtime_ns": 1796572111604177900,
   "sha256": "21b8f7df0327eac3ff76d0240c92a328850d18a6ac5ba1469164374ba661f88f"
  },
  "data/raw/us_epa_egrid2018_data/egrid2018_data_v2.xlsx": {
   "bytes": 10748522,
   "modified": "2026-12-06T16:48:12",
-  "mtime_ns": 1796572092403098612,
+  "mtime_ns": 1796572092403098600,
   "sha256": "74369b758c76b31ace8e48e89a6c7beb68d40bbd868aa10e378059939f6717ad"
  },
  "data/raw/us_epa_egrid2019_data/egrid2019_data.xlsx": {
   "bytes": 11574903,
   "modified": "2026-12-06T16:48:05",
-  "mtime_ns": 1796572085871071616,
+  "mtime_ns": 1796572085871071600,
   "sha256": "7a20c0a5b7f71f2465728a4f4f0b0a19833b4318f020931e39d7b1fd9939bcb8"
  },
  "data/raw/us_epa_egrid2020_data/eGRID2020_Data_v2.xlsx": {
   "bytes": 11879492,
   "modified": "2026-12-06T16:47:55",
-  "mtime_ns": 1796572075570029046,
+  "mtime_ns": 1796572075570029000,
   "sha256": "d3bc01d8dd554e164cdf0fba4fa88e2523c7e233d26eb3be5446da8deb31dfce"
  },
  "data/raw/us_epa_egrid2021_data/eGRID2021_data.xlsx": {
   "bytes": 14097047,
   "modified": "2026-12-06T16:47:48",
-  "mtime_ns": 1796572068381999342,
+  "mtime_ns": 1796572068381999300,
   "sha256": "0bab3376509c79168ba19dff111e8a5ca7724043229af47af5cb5b6f71465644"
  },
  "data/raw/us_epa_egrid2022_data/egrid2022_data.xlsx": {
   "bytes": 15602850,
   "modified": "2026-12-06T16:47:24",
-  "mtime_ns": 1796572044608901114,
+  "mtime_ns": 1796572044608901100,
   "sha256": "c73fdc561aa402d0f6ed3cc35e5d961bee6af6e003c9c035b40f757f8480b76b"
  },
  "data/raw/us_epa_egrid2023_data/egrid2023_data_rev2.xlsx": {
   "bytes": 21213301,
   "modified": "2026-11-12T20:47:50",
-  "mtime_ns": 1794512870858500051,
+  "mtime_ns": 1794512870858500000,
   "sha256": "895cd81dd8662406189ad8adf5a2578dcb362cdb5cff7cca81b10ee6bd2447c6"
  },
  "data/raw/us_epa_egrid2023_summary_tables/summary_tables_rev2.xlsx": {
   "bytes": 985651,
   "modified": "2026-11-12T20:47:52",
-  "mtime_ns": 1794512872618498674,
+  "mtime_ns": 1794512872618498600,
   "sha256": "3c8c429110f08ccdc9b32707eb0784e3528a3ecd2706637168dc11457c5f1a47"
  },
  "data/raw/us_epa_egrid_historical_1996_2016/egrid_historical_files_1996-2016.zip": {
   "bytes": 157286946,
   "modified": "2026-12-06T22:06:25",
-  "mtime_ns": 1796591185827670526,
+  "mtime_ns": 1796591185827670500,
   "sha256": "14503dcdf10c3d61a819a82be358e1c118991a6cf7f1901be291990104b74857"
  },
  "data/raw/us_epa_ghg_ef_hub_2011/ghg-emission-factors-hub-2011.xlsx": {
   "bytes": 347055,
   "modified": "2026-12-06T21:59:29",
-  "mtime_ns": 1796590769487628277,
+  "mtime_ns": 1796590769487628200,
   "sha256": "139f6f864eec765d5e8f6a331707d8f0add7d1438a56aab29bae5bd849eac784"
  },
  "data/raw/us_epa_ghg_ef_hub_2014/ghg-emission-factors-hub-2014.xlsx": {
   "bytes": 318270,
   "modified": "2026-12-06T21:59:31",
-  "mtime_ns": 1796590771207625921,
+  "mtime_ns": 1796590771207625900,
   "sha256": "606e3ba00c8060a3070af8c8337c9a6799320fe63a983436940ee8965f166997"
  },
  "data/raw/us_epa_ghg_ef_hub_2015/ghg-emission-factors-hub-2015.xlsx": {
   "bytes": 3349455,
   "modified": "2026-12-06T21:59:34",
-  "mtime_ns": 1796590774590621366,
+  "mtime_ns": 1796590774590621300,
   "sha256": "ed7ba1b521b47ba9ad174a1f3b1c5c32f3208fe8bd85b394d3e4f4f68306ae7d"
  },
  "data/raw/us_epa_ghg_ef_hub_2018/ghg-emission-factors-hub-2018.xlsx": {
   "bytes": 299857,
   "modified": "2026-12-06T21:59:36",
-  "mtime_ns": 1796590776296619108,
+  "mtime_ns": 1796590776296619100,
   "sha256": "fce6a60683185d0367a62bd1301fc28246064f5184dd2165348fa86f2bdeee6e"
  },
  "data/raw/us_epa_ghg_ef_hub_2020/ghg-emission-factors-hub-2020.xlsx": {
   "bytes": 552520,
   "modified": "2026-12-06T21:59:38",
-  "mtime_ns": 1796590778092616759,
+  "mtime_ns": 1796590778092616700,
   "sha256": "b0cb4432436a0f741ba15c41b754b7c6730dc61cdfe04df3c4556813976bf10c"
  },
  "data/raw/us_epa_ghg_ef_hub_2021/ghg-emission-factors-hub-2021.xlsx": {
   "bytes": 707847,
   "modified": "2026-12-06T21:59:41",
-  "mtime_ns": 1796590781407612502,
+  "mtime_ns": 1796590781407612500,
   "sha256": "00524c7e59d7e5d38c044871e372da1180eaa19d93c72c23a6c937391eb76db8"
  },
  "data/raw/us_epa_ghg_ef_hub_2022/ghg-emission-factors-hub-2022.xlsx": {
   "bytes": 512007,
   "modified": "2026-12-06T21:59:44",
-  "mtime_ns": 1796590784272608901,
+  "mtime_ns": 1796590784272608900,
   "sha256": "2c0b06ff32e6a9681660ab38f58286b4d221b0ceefc548e216328670c1d26fd3"
  },
  "data/raw/us_epa_ghg_ef_hub_2023/ghg-emission-factors-hub-2023.xlsx": {
   "bytes": 476076,
   "modified": "2026-12-06T21:59:47",
-  "mtime_ns": 1796590787311605161,
+  "mtime_ns": 1796590787311605100,
   "sha256": "4035303fc041a70ae0815a68f6f8dc9632420b96bc20527527eb3516e1f2f9ac"
  },
  "data/raw/us_epa_ghg_ef_hub_2024/ghg-emission-factors-hub-2024.xlsx": {
   "bytes": 220450,
   "modified": "2026-12-06T21:59:49",
-  "mtime_ns": 1796590789401602636,
+  "mtime_ns": 1796590789401602600,
   "sha256": "e9eb5b3bf8ee6aae1153444f2d915b72d8c7b408c80269b4434a0422e33299c0"
  },
  "data/raw/us_epa_ghg_ef_hub_2025/ghg-emission-factors-hub-2025.xlsx": {
   "bytes": 1014275,
   "modified": "2026-11-12T20:47:53",
-  "mtime_ns": 1794512873236498193,
+  "mtime_ns": 1794512873236498100,
   "sha256": "43afb91d79b2ae765b3a447549d9e1021a144a407cec5eb804be9fcf69a668a7"
  },
  "data/raw/us_epa_smartway_carriers_2011/2011-carrier-performance-data-unformatted.xlsx": {
   "bytes": 409445,
   "modified": "2026-12-06T21:58:17",
-  "mtime_ns": 1796590697302752733,
+  "mtime_ns": 1796590697302752700,
   "sha256": "d8382cb4e2c409881eceff0be4a30134d63ebdb066acca4ac59c57731414b2c1"
  },
  "data/raw/us_epa_smartway_carriers_2012/2012-carrier-performance-data-unformatted.xlsx": {
   "bytes": 572878,
   "modified": "2026-12-06T21:58:19",
-  "mtime_ns": 1796590699752747650,
+  "mtime_ns": 1796590699752747600,
   "sha256": "0e5e3c9213546f261840ed817258ee570c35f68c81d430f9fa4913b755e4f0bb"
  },
  "data/raw/us_epa_smartway_carriers_2013/smartway_carrier_data_2013.xlsx": {
   "bytes": 564113,
   "modified": "2026-12-06T21:58:22",
-  "mtime_ns": 1796590702740741537,
+  "mtime_ns": 1796590702740741500,
   "sha256": "64895200f695b563ebffbc3d6abc2182d0ea4e6d33c17321a6e3c0c4b9abab42"
  },
  "data/raw/us_epa_smartway_carriers_2014/smartway_carrier_data_2014.xlsx": {
   "bytes": 607421,
   "modified": "2026-12-06T21:58:25",
-  "mtime_ns": 1796590705086736802,
+  "mtime_ns": 1796590705086736800,
   "sha256": "b02fe369b019e327afcff9f417ca28d7e661e5d54a7927cedc8e240f2e97f33d"
  },
  "data/raw/us_epa_smartway_carriers_2015/smartway_carrier_data_2015.xlsx": {
   "bytes": 677192,
   "modified": "2026-12-06T21:58:27",
-  "mtime_ns": 1796590707795731406,
+  "mtime_ns": 1796590707795731400,
   "sha256": "ea95db82e2f0df034811fb5999a2fd254f3935175687a39991425a02a1e672a8"
  },
  "data/raw/us_epa_smartway_carriers_2016/smartwaycarrierdata_2016.xlsx": {
   "bytes": 743036,
   "modified": "2026-12-06T21:58:30",
-  "mtime_ns": 1796590710708725689,
+  "mtime_ns": 1796590710708725600,
   "sha256": "c4d52e44f9815a7acd07893e172e5c1fe41cd8ebf82078e79aff55f373848fbd"
  },
  "data/raw/us_epa_smartway_carriers_2017/smartwaycarrierdata_2017_0.xlsx": {
   "bytes": 770374,
   "modified": "2026-12-06T21:58:32",
-  "mtime_ns": 1796590712946721354,
+  "mtime_ns": 1796590712946721300,
   "sha256": "e44fb92037a5c14a2f3b971fa914e4d36f0e614f890a77e1b5b676545ade144b"
  },
  "data/raw/us_epa_smartway_carriers_2018/smartwaycarrierdata2018.xlsx": {
   "bytes": 974930,
   "modified": "2026-12-06T21:58:35",
-  "mtime_ns": 1796590715569716341,
+  "mtime_ns": 1796590715569716300,
   "sha256": "499081920fcaf531f0ec9b8086b34381d46f93484af3851fb0943f0cc12f9706"
  },
  "data/raw/us_epa_smartway_carriers_2019/smartwaycarrierdata2019st.xlsx": {
   "bytes": 957666,
   "modified": "2026-12-06T21:58:38",
-  "mtime_ns": 1796590718150711475,
+  "mtime_ns": 1796590718150711400,
   "sha256": "65e1912a3de4ffc50022725abe009ee0615e5ad31a75039f6ae75f6511cb55e2"
  },
  "data/raw/us_epa_smartway_carriers_2020/2020-sw-carrier-perf-rank-data.xlsx": {
@@ -1400,61 +1460,61 @@
  "data/raw/us_epa_smartway_carriers_2021/2021_Carrier_Performance_.xlsx": {
   "bytes": 897702,
   "modified": "2026-12-06T21:58:46",
-  "mtime_ns": 1796590726843695582,
+  "mtime_ns": 1796590726843695500,
   "sha256": "5294c7a696bc16a96dfdeed6e9613c032dc159548aab8410519fe2526fea6008"
  },
  "data/raw/us_epa_smartway_carriers_2022/carrierperfdataepa_dy2022.xlsx": {
   "bytes": 1238648,
   "modified": "2026-12-06T16:48:54",
-  "mtime_ns": 1796572134757273682,
+  "mtime_ns": 1796572134757273600,
   "sha256": "518a92bee0ad9b20b41d775bd9d0dd13a4fac2e85bffba7ecb6a9fcd7d46c1ab"
  },
  "data/raw/us_epa_supply_chain_ef_v1_1_1/SupplyChainEmissionFactorsforUSIndustriesCommodities_v1.1.1.xlsx": {
   "bytes": 1351403,
   "modified": "2026-12-06T17:09:22",
-  "mtime_ns": 1796573362494952732,
+  "mtime_ns": 1796573362494952700,
   "sha256": "b6e7212be107637dbfe3b573a3d030726b16ac407ccf29bb8559e412604eb83e"
  },
  "data/raw/us_epa_supply_chain_ef_v1_2_co2e/SupplyChainGHGEmissionFactors_v1.2_NAICS_CO2e_USD2021.csv": {
   "bytes": 123247,
   "modified": "2026-12-06T16:50:28",
-  "mtime_ns": 1796572228260660329,
+  "mtime_ns": 1796572228260660300,
   "sha256": "792fbce179b10539c04b70e94ac71a634853b0bae4027b513c55672f96cacb36"
  },
  "data/raw/us_epa_supply_chain_ef_v1_3_co2e/SupplyChainGHGEmissionFactors_v1.3.0_NAICS_CO2e_USD2022.csv": {
   "bytes": 123481,
   "modified": "2026-11-12T20:47:58",
-  "mtime_ns": 1794512878488494168,
+  "mtime_ns": 1794512878488494100,
   "sha256": "6025a14c4fe16675735efba1683030e4d36011e3973f3c4261f8231aa69c002f"
  },
  "data/raw/us_epa_warm_v16/warm_v16.xls": {
   "bytes": 3610624,
   "modified": "2026-11-12T20:47:59",
-  "mtime_ns": 1794512879605493326,
+  "mtime_ns": 1794512879605493300,
   "sha256": "5886bef6721735efdb95ffd904c1c50ff1d6f0ea567b2c8c7f8ee4633d519f22"
  },
  "data/raw/us_fueleconomy_vehicles/vehicles.csv.zip": {
   "bytes": 2233015,
   "modified": "2026-12-06T16:48:48",
-  "mtime_ns": 1796572128840249221,
+  "mtime_ns": 1796572128840249200,
   "sha256": "5aedc6ba26b38ffbfa7c5995a3c686b51af7151b7becc63e350a4d94ca4e25b4"
  },
  "data/raw/us_or_deq_cfp_carbon_intensities/cfp-All-CIs.xlsx": {
   "bytes": 97364,
   "modified": "2026-12-06T21:59:24",
-  "mtime_ns": 1796590764625635083,
+  "mtime_ns": 1796590764625635000,
   "sha256": "595f7182dcb895e13c2e0415580e49c4df6c2a84a1213d7ab942f0a4741be126"
  },
  "data/raw/us_supply_chain_ef_v1_4/SupplyChainGHGEmissionFactorsv1.4.0.xlsx": {
   "bytes": 834887,
   "modified": "2026-11-12T20:48:00",
-  "mtime_ns": 1794512880447492694,
+  "mtime_ns": 1794512880447492600,
   "sha256": "e47f19ba7330d4adfb77bd4663a2964af1c7b77197a74ea17a76434c9434f6b2"
  },
  "data/raw/wrap_emission_factor_database_v2/WRAP-Emission-Factor-Database-v2.0.xlsx": {
   "bytes": 18089903,
   "modified": "2026-11-12T20:49:44",
-  "mtime_ns": 1794512984081434669,
+  "mtime_ns": 1794512984081434600,
   "sha256": "f4e956d5aeb7ca5318092e89fbbcbb848848f32b3f1ef37522a38c9cea8ffba3"
  }
 }

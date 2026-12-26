@@ -5,6 +5,16 @@ import pytest
 from ghg_calculator.factors.gwp import get_gwp, list_gases, to_co2e
 from ghg_calculator.models.enums import GasType, GWPAssessment
 
+# Mass shares of the refrigerant blends (ASHRAE Standard 34)
+BLENDS = {
+    "r-404a": {"hfc-125": 0.44, "hfc-143a": 0.52, "hfc-134a": 0.04},
+    "r-407a": {"hfc-32": 0.20, "hfc-125": 0.40, "hfc-134a": 0.40},
+    "r-407c": {"hfc-32": 0.23, "hfc-125": 0.25, "hfc-134a": 0.52},
+    "r-410a": {"hfc-32": 0.50, "hfc-125": 0.50},
+    "r-507a": {"hfc-125": 0.50, "hfc-143a": 0.50},
+    "r-508b": {"hfc-23": 0.46, "c2f6": 0.54},
+}
+
 
 class TestGetGWP:
     def test_co2_is_one(self):
@@ -29,8 +39,23 @@ class TestGetGWP:
     def test_hfc_134a(self):
         assert get_gwp("hfc-134a", GWPAssessment.AR5) == 1300.0
 
+    def test_sf6_ar6(self):
+        # GHG Protocol GWP list (August 2024)
+        assert get_gwp("sf6", GWPAssessment.AR6) == 24300.0
+
     def test_refrigerant_blend(self):
-        assert get_gwp("r-410a", GWPAssessment.AR5) == 2088.0
+        assert get_gwp("r-410a", GWPAssessment.AR5) == 1924.0
+
+    @pytest.mark.parametrize("assessment", list(GWPAssessment))
+    @pytest.mark.parametrize("blend, parts", BLENDS.items())
+    def test_blend_is_the_weighted_average_of_its_components(self, blend, parts, assessment):
+        assert sum(parts.values()) == pytest.approx(1.0)
+        expected = sum(share * get_gwp(gas, assessment) for gas, share in parts.items())
+        assert get_gwp(blend, assessment) == pytest.approx(expected, abs=1.0)
+
+    def test_every_blend_is_checked(self):
+        for assessment in GWPAssessment:
+            assert {g for g in list_gases(assessment) if g.startswith("r-")} == set(BLENDS)
 
     def test_case_insensitive(self):
         assert get_gwp("CO2") == 1.0

@@ -258,7 +258,7 @@ def library_search(
     year: Annotated[Optional[int], typer.Option(help="Year (for Open CEDA: any price year 2018-2025)")] = None,
     type: Annotated[Optional[str], typer.Option("--type", help="Activity-based, Life-cycle, Spend-based, Grid intensity, Intensity per value added (start is enough)")] = None,
     topic: Annotated[Optional[str], typer.Option(help="Topic, e.g. 'Fuels (combustion)', 'Freight transport'")] = None,
-    nace: Annotated[Optional[str], typer.Option(help="NACE Rev. 2.1 division (23, C23) or section (C), official list")] = None,
+    nace: Annotated[Optional[str], typer.Option(help="NACE Rev. 2.1 section (C), division (23), group (23.5) or class (23.51), official list")] = None,
     nace_rev2: Annotated[Optional[str], typer.Option("--nace-rev2", help="NACE Rev. 2 division or section (until 2024)")] = None,
     unit: Annotated[Optional[str], typer.Option(help="Unit label, e.g. kWh, litres, 'EUR (basic price)'")] = None,
     gas_basis: Annotated[Optional[str], typer.Option(help="CO2e, 'CO2 only', ...")] = None,
@@ -275,6 +275,8 @@ def library_search(
         return
     if not hits:
         console.print("[yellow]No factors found.[/yellow]")
+        if nace and "." in nace:
+            console.print(f"No factor is linked to NACE {nace}; try its division: --nace {nace.partition('.')[0]}")
         raise typer.Exit(0)
     table = Table(title=f"Factor library ({len(hits)} shown)")
     table.add_column("ID", style="cyan", no_wrap=True)
@@ -288,7 +290,8 @@ def library_search(
     table.add_column("Flags", max_width=14)
     for h in hits:
         flags = ", ".join(x for x in (h.negative and f"negative: {h.negative}", h.use_with_care and "use with care") if x)
-        table.add_row(h.id, f"{h.nace_section or ''}{h.nace or '-'}", h.activity, h.region, str(h.year or ""),
+        table.add_row(h.id, (" ".join(h.nace_classes[:2]) + (" ..." if len(h.nace_classes) > 2 else "")) or
+                      f"{h.nace_section or ''}{h.nace or '-'}", h.activity, h.region, str(h.year or ""),
                       f"{h.value:.6g}", h.unit, h.gas_basis or "?", flags)
     console.print(table)
 
